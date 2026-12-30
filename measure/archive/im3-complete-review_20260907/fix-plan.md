@@ -14,6 +14,6 @@ Use tests before runtime changes. Run lint and relevant tests before commits. Ru
 
 ## Integration status
 
-- [ ] Separate the verified changes from overlapping work. Make the Measure task commits and attach their notes.
+- [x] Commit `8142bd70d` integrated all 38 verified corrections. The Git note records the overlapping tracks. See [the integration record](./plan.md#integration-record-2026-09-17) and [the corrections](./fixes.md).
 
-All 38 local corrections pass the IM3 checks. See `fixes.md`. The commit step remains open because the workspace contains concurrent changes in the same files. No deployment or live content publication was performed.
+This review did not deploy the app or publish live content.

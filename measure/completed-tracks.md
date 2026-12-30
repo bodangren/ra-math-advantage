@@ -43,6 +43,8 @@ Dependencies:
 
 ## Earlier tracks
 
+- [x] **IM3 Complete Review (2026-09-07)** — The team verified all 38 corrections. Commit `8142bd70d` integrated the work. See the [review and corrections](./archive/im3-complete-review_20260907/fixes.md).
+
 - [x] **Track: Worktree Atomic Integration (2026-09-17)** — **SUPERSEDED / ARCHIVED** (2026-11-16)
   *Reconcile the existing mixed worktree with Measure ownership. Commit reviewed source groups atomically. Keep generated output outside commits until the owning workflow requires it.*
   *Superseded by the sync merge 2b2d9952, PM 2026-11-16.*
@@ -52,7 +54,7 @@ Dependencies:
   *Link: [./tracks/business-math-complete-review_20260907/](./tracks/business-math-complete-review_20260907/)*
 
 - [x] **Monorepo Review (2026-09-07)** — Five findings fixed. See the track report for checks and commit scope.
-  *Link: [./tracks/monorepo-review_20260907/](./tracks/monorepo-review_20260907/)*
+  *Link: [./archive/monorepo-review_20260907/](./archive/monorepo-review_20260907/)*
 
 ### Danielson Teacher Growth Program
 
@@ -69,47 +71,47 @@ Dependency order:
 
 - [x] **Track 1: Danielson Application Foundation and Access** — **COMPLETED** (2026-08-19)
    *Create `apps/danielson/`. Reuse shared auth, Convex, and app-shell packages. Support one account with multiple roles, scoped leadership access, a separate system-administrator permission, and self-private-data exclusion.*
-   *Link: [./tracks/danielson-app-foundation_20260819/](./tracks/danielson-app-foundation_20260819/)*
+   *Link: [./archive/danielson-app-foundation_20260819/](./archive/danielson-app-foundation_20260819/)*
 
 - [x] **Track 2: Danielson Proficiency Graph and Scheduling** — **COMPLETED** (2026-08-19)
    *Create the app-owned Danielson and TLAC graph, rating and evidence contract, Q1 fan-out, and teacher KST plus SRS adapters. Preserve `not_enough_evidence` as no proficiency or scheduling update.*
-   *Link: [./tracks/danielson-proficiency-graph_20260819/](./tracks/danielson-proficiency-graph_20260819/)*
+   *Link: [./archive/danielson-proficiency-graph_20260819/](./archive/danielson-proficiency-graph_20260819/)*
 
 - [x] **Track 3: Ranked Walkthroughs and Formal Observations** — **COMPLETED** (2026-08-19)
    *Create the scoped teacher queue, three prioritized targets for each walkthrough, 5–10 minute form, Q1 and Q4 records, immediate publication, immutable submissions, amendments, and annual continuity.*
-   *Link: [./tracks/danielson-observation-cycle_20260819/](./tracks/danielson-observation-cycle_20260819/)*
+   *Link: [./archive/danielson-observation-cycle_20260819/](./archive/danielson-observation-cycle_20260819/)*
 
 - [x] **Track 4: Leadership Portfolio and Teacher Reports** — **COMPLETED** (2026-08-20)
    *Create the compact SLT portfolio, teacher drill down, official and current proficiency views, public and private comments, self-private-data exclusion, and one optional teacher response with no replies.*
-   *Link: [./tracks/danielson-reporting_20260819/](./tracks/danielson-reporting_20260819/)*
+   *Link: [./archive/danielson-reporting_20260819/](./archive/danielson-reporting_20260819/)*
 
 - [x] **Track 5: Performance Improvement Plans** — **COMPLETED** (2026-08-20)
    *Implement the current one-month PIP form. Permit supervisor proposal and require SLT approval. Link approved target skills to high-cadence evidence, show progress, preserve acknowledgments, and record closure without an automated disciplinary decision.*
-   *Link: [./tracks/danielson-improvement-plans_20260819/](./tracks/danielson-improvement-plans_20260819/)*
+   *Link: [./archive/danielson-improvement-plans_20260819/](./archive/danielson-improvement-plans_20260819/)*
 
 - [x] **Track 6: GBF Sequence and TLAC 3.0 Mapping** — **COMPLETED** (2026-08-20)
    *Use the supplied GBF scope and sequence to define parallel Management and Rigor paths. Map the paths to TLAC 3.0 skills. Use each current phase in walkthrough priority. Keep SRS as the only due-date scheduler.*
-   *Link: [./tracks/danielson-gbf-sequencing_20260819/](./tracks/danielson-gbf-sequencing_20260819/)*
+   *Link: [./archive/danielson-gbf-sequencing_20260819/](./archive/danielson-gbf-sequencing_20260819/)*
 
 - [x] **Track: Danielson Ponytail Cleanup** — **COMPLETED** (2026-08-20)
    *Remove agent-created audit, hash, release, test-only, and dead-code scope. Complete GBF walkthrough priority and the first-administrator production seed path.*
-   *Link: [./tracks/danielson-ponytail-cleanup_20260820/](./tracks/danielson-ponytail-cleanup_20260820/)*
+   *Link: [./archive/danielson-ponytail-cleanup_20260820/](./archive/danielson-ponytail-cleanup_20260820/)*
 
 - [x] **Track: Danielson Local Demo and Teacher Proficiency Graph** — **COMPLETED** (2026-08-21)
    *Seed a local Convex deployment with fictional Danielson School demo accounts and representative teacher data. Add a dynamic zoomable SVG proficiency graph to teacher reports.*
-   *Link: [./tracks/danielson-local-demo-proficiency-graph_20260821/](./tracks/danielson-local-demo-proficiency-graph_20260821/)*
+   *Link: [./archive/danielson-local-demo-proficiency-graph_20260821/](./archive/danielson-local-demo-proficiency-graph_20260821/)*
 
 - [x] **Track: Danielson HDKWA Branding and Presentation**
    *Align the application with the approved HDKWA MVP style. Add organization-owned white-label branding. Capture the complete interface. Create an SLT deployment-review presentation.*
-   *Link: [./tracks/danielson-hdkwa-branding-presentation_20260821/](./tracks/danielson-hdkwa-branding-presentation_20260821/)*
+   *Link: [./archive/danielson-hdkwa-branding-presentation_20260821/](./archive/danielson-hdkwa-branding-presentation_20260821/)*
 
 - [x] **Track: Danielson Skill Learn Pages** — **COMPLETED** (2026-08-21)
    *Add one authenticated Learn page for each of the 63 approved TLAC 3.0 skills. Link the pages from current skill views and add them to the SLT presentation.*
-   *Link: [./tracks/danielson-skill-learn-pages_20260821/](./tracks/danielson-skill-learn-pages_20260821/)*
+   *Link: [./archive/danielson-skill-learn-pages_20260821/](./archive/danielson-skill-learn-pages_20260821/)*
 
 - [x] **Track: Anti-Slop Oxlint Integration**
    *Install `dmmulroy/anti-slop` and configure its 15 generic Oxlint rules in the monorepo while preserving the existing ESLint workspace commands.*
-   *Link: [./tracks/anti-slop-oxlint_20260820/](./tracks/anti-slop-oxlint_20260820/)*
+   *Link: [./archive/anti-slop-oxlint_20260820/](./archive/anti-slop-oxlint_20260820/)*
 
 ### Teacher-Led Mastery Advantage Progression
 
@@ -151,7 +153,7 @@ Dependency order:
 
 - [x] **Track: Monorepo Architecture Contracts and Enforcement** — **COMPLETED** (2026-07-11)
    *Delivered a versioned 25-workspace ownership/DAG/export/gate manifest, semantic dependency enforcement with exact expiring debt, complete 20-package local/CI quality coverage, deterministic architecture reports, and freshness-aware doctor checks. All package gates and 53 architecture tests pass; the full app audit remains recorded without suppressing pre-existing app migration debt.*
-   *Link: [./tracks/monorepo-architecture-contracts_20260710/](./tracks/monorepo-architecture-contracts_20260710/)*
+   *Link: [./archive/monorepo-architecture-contracts_20260710/](./archive/monorepo-architecture-contracts_20260710/)*
 
 - [x] **Track: Shared LMS Backend Modularization** — **SUPERSEDED / ARCHIVED** (2026-11-16)
    *Depends on architecture contracts. Extract common LMS validators, schema fragments, and pure services while preserving app-owned Convex deployments, auth wrappers, generated APIs, curriculum, and data.*
@@ -176,7 +178,7 @@ Dependency order:
 
 - [x] **Track: Project Documents for the New Direction**
    *Chore, docs only, one phase with one task for each file group: README.md; AGENTS.md; the Measure core documents (index, product, architecture, tech stack, knowledge space, current directive); the wrong instructions of the other Measure documents; the contradictions of INTEGRATION.md; the planned-marker amendment of the retire track. Each document keeps the current state apart from the planned direction of 2026-11-14, and each planned item has the marker `(planned: <track id>)`. Runs after each track of the 2026-11-14 queue exists.*
-   *Link: [./tracks/docs-new-direction_20261114/](./tracks/docs-new-direction_20261114/)*
+   *Link: [./archive/docs-new-direction_20261114/](./archive/docs-new-direction_20261114/)*
 
 - [x] **[HIGH PRIORITY] Track: Unblock CI package typecheck (2026-07-01)** — **COMPLETED** (fix `ee10aa4`, docs `42fcc63`). Next: watch the CI run on push — this clears the Phase-1 package gate, but the downstream im3/bm2/deploy jobs have not been observed green remotely.
    *Every `ci.yml` run has been red since the 2026-04-18 monorepo move in Phase 1 `Validate Packages → Run package typecheck`: `practice-core`, `core-convex`, `core-auth`, `ai-tutoring` use node globals (`node:fs/path/url/os`, `process`, `Buffer`) but their tsconfig didn't declare the `node` ambient types (TS2591 + cascaded TS7006 implicit-any). Because `deploy needs:[im3,bm2] needs:[packages,boundary-check]`, this halts CI before the Phase 6 Cloudflare deploy — IM3's CI deploy has never landed. Fix: config-only `compilerOptions.types = ["node","vitest/globals"]` in the four package tsconfigs (42 errors → 0, verified locally). Resolves tech-debt line 35's Phase-1 root cause. From 2026-07-01 tech-debt triage.*
