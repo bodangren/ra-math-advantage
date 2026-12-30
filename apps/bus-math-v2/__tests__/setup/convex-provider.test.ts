@@ -3,8 +3,9 @@ import fs from "fs";
 import path from "path";
 
 describe("ConvexProvider Integration", () => {
-  it("should wrap the root layout with a ConvexClientProvider", () => {
-    const layoutPath = path.resolve(process.cwd(), "app/layout.tsx");
+  it("loads the browser database client only for component review", () => {
+    expect(fs.readFileSync("app/layout.tsx", "utf8")).not.toContain("ConvexClientProvider");
+    const layoutPath = path.resolve(process.cwd(), "app/dev/component-review/layout.tsx");
     const layoutContent = fs.readFileSync(layoutPath, "utf8");
 
     // Check that we're importing and using a client-side provider

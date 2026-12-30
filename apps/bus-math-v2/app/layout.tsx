@@ -3,7 +3,6 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { HeaderSimple } from "@/components/header-simple";
 import { Footer } from "@/components/footer";
-import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_URL
@@ -39,22 +38,20 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ConvexClientProvider>
-          <AuthProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
-              <HeaderSimple />
-              <main id="main-content" className="flex-1" tabIndex={-1}>
-                {children}
-              </main>
-              <Footer />
-            </ThemeProvider>
-          </AuthProvider>
-        </ConvexClientProvider>
+        <AuthProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <HeaderSimple />
+            <main id="main-content" className="flex-1" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );
