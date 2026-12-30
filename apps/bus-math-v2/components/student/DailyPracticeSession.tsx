@@ -40,6 +40,9 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
   const [cachedSubmissionId, setCachedSubmissionId] = useState<string | null>(null);
   const [pilotModeIndex, setPilotModeIndex] = useState(0);
   const submittedRef = useRef(false);
+  const retrying = useRef(false);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const savedRef = useRef<HTMLParagraphElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const submissionIdRef = useRef<string | null>(null);
   const createIdempotencyKeyRef = useRef<string | null>(null);
@@ -70,6 +73,15 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
     if (sessionCompleted) summaryRef.current?.focus();
     else if (currentIndex || pilotModeIndex) cardRef.current?.focus();
   }, [sessionCompleted, currentIndex, pilotModeIndex]);
+
+  // The answer inputs focus their own feedback on the first try. On retry it is already mounted.
+  useEffect(() => {
+    if (submissionError) errorRef.current?.focus();
+    else if (showNext && retrying.current) {
+      savedRef.current?.focus();
+      retrying.current = false;
+    }
+  }, [showNext, submissionError]);
 
   const available =
     dueCards?.filter(
@@ -223,7 +235,10 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
 
   const handleRetry = () => {
     const pending = submissionEnvelopeRef.current;
-    if (pending) void handleSubmit(pending);
+    if (pending) {
+      retrying.current = true;
+      void handleSubmit(pending);
+    }
   };
 
   /**
@@ -331,6 +346,8 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
           )}
           {submissionError && (
             <div
+              ref={errorRef}
+              tabIndex={-1}
               className="mt-6 rounded border border-destructive/50 bg-destructive/10 p-4"
               role="alert"
             >
@@ -348,7 +365,7 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
           )}
           {showNext && (
             <div className="mt-6 pt-4 border-t">
-              <p className="mb-3" role="status">
+              <p ref={savedRef} tabIndex={-1} className="mb-3" role="status">
                 Review saved.
               </p>
               <Button onClick={handleAdvance} className="w-full" data-testid="next-problem-button">

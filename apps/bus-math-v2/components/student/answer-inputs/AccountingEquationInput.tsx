@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { DailyPracticeAnswerInputProps } from "@/lib/srs/answer-inputs/registry";
@@ -24,6 +24,7 @@ export function AccountingEquationInput({
   definition,
   onSubmit,
 }: DailyPracticeAnswerInputProps) {
+  const focusResult = useCallback((node: HTMLElement | null) => node?.focus(), []);
   const def = definition as AccountingEquationDefinition;
   const [submitted, setSubmitted] = useState(false);
   const [value, setValue] = useState("");
@@ -91,7 +92,12 @@ export function AccountingEquationInput({
       </div>
 
       {correct !== undefined ? (
-        <div role="status" className="rounded-lg bg-muted/50 p-4 text-sm space-y-2">
+        <div
+          role="status"
+          tabIndex={-1}
+          ref={focusResult}
+          className="rounded-lg bg-muted/50 p-4 text-sm space-y-2"
+        >
           <strong className={correct ? "text-primary" : "text-destructive"}>
             {correct ? "Correct" : "Incorrect"}
           </strong>

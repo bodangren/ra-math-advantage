@@ -146,7 +146,9 @@ describe("DailyPracticeSession server boundary", () => {
       .mockResolvedValueOnce(response({ success: true }));
     await userEvent.click(screen.getByText("Submit answer"));
     await userEvent.click(await screen.findByText("Retry submission"));
+    expect(await screen.findByRole("alert")).toHaveFocus();
     await userEvent.click(await screen.findByText("Retry submission"));
+    expect(await screen.findByText("Review saved.")).toHaveFocus();
     expect(await screen.findByTestId("next-problem-button")).toBeVisible();
     expect(fetchMock.mock.calls[3]).toEqual(fetchMock.mock.calls[1]);
   });

@@ -48,6 +48,7 @@ describe("NormalBalanceInput", () => {
 
     const submitButton = screen.getByRole("button", { name: /submit answer/i });
     await userEvent.click(submitButton);
+    expect(await screen.findByRole("status")).toHaveFocus();
 
     expect(mockOnSubmit).toHaveBeenCalledTimes(1);
     const envelope = mockOnSubmit.mock.calls[0][0];

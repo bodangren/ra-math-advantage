@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useCallback, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { GradeResult } from "@/lib/practice/engine/types";
 import type { DailyPracticeAnswerInputProps } from "@/lib/srs/answer-inputs/registry";
@@ -55,6 +55,7 @@ export function ClassificationInput({
   definition,
   onSubmit,
 }: DailyPracticeAnswerInputProps) {
+  const focusResult = useCallback((node: HTMLElement | null) => node?.focus(), []);
   const def = definition as ClassificationDefinition;
   const id = useId();
   const [selections, setSelections] = useState<ClassificationResponse>({});
@@ -136,6 +137,8 @@ export function ClassificationInput({
       {gradeResult ? (
         <p
           role="status"
+          tabIndex={-1}
+          ref={focusResult}
           className={
             gradeResult.score === gradeResult.maxScore
               ? "text-primary font-medium"
