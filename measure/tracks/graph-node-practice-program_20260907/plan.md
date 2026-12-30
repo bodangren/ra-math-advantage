@@ -1747,6 +1747,15 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math publication timeout
+
+Claude Code reports four hosted timeouts after deployment of `8759c9f2a`. Keep the Worker off. Test only on local copies of the 20:31 backup.
+
+- [x] `de378fa0c` bounds publication to nine transactions. Both setup orders passed. A restart after Unit 3 preserved those units. A repeat wrote no records. Independent checks covered all 101 plans, activity links, graded work and interrupted replies. The tests also reject duplicate phases and missing lesson IDs.
+- [x] The old mutation used 127 ms of local JavaScript time on first publication and 144 ms on a repeat. The first local trial of the correction used at most 62 ms per mutation. The old plan and full course reads together used 82 ms on a repeat. No classroom query or mutation reached 200 ms with 25 students and four units of work. No classroom change was necessary.
+- [x] `5823996b6` corrects the Convex type check. The [retry procedure](./bm2-release.md) links the installed compiler. It covers both account states and the time limit. See the checkpoint Git note for final local results.
+- [ ] Claude Code reviews the correction and controls the hosted retry. Keep the Worker off until all nine mutations pass.
+
 ### Business Math release rehearsal
 
 Claude Code approved `9204597fa`. Claude Code owns the release. Daniel authorized one push and one reviewed deployment after a verified backup. Use the [release procedure](./bm2-release.md). No hosted operation ran in this rehearsal.

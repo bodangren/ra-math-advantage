@@ -68,7 +68,7 @@ Keep the Worker offline until the designated release track restores it. Do not r
 
 The [production deployment track](../../measure/tracks/prod-deploy-pipeline_20261114/spec.md) defines the local release procedure (planned: prod-deploy-pipeline_20261114). Follow its preflight and build checks. Check both server markers in decision D13 before deployment. Deploy the matching Convex backend before the Worker. Test the sign-in page and home page. If the checks fail, follow D13 to restore an eligible Worker version or disable the Worker and previews.
 
-Keep curriculum publication separate from deployment. Never seed a course or create demo accounts during a production release. Obtain curriculum approval before publication. Confirm the Business Math deployment name and the restore procedure. Save a snapshot. Run `npx convex run seed:seedPublishedCurriculum --deployment DEPLOYMENT_NAME` as a deployment operator. The internal mutation does not need a school account. Verify the 101 lessons, the published phases and existing progress.
+Keep curriculum publication separate from deployment. Never seed a course or create demo accounts during a production release. Obtain curriculum approval before publication. Confirm the Business Math deployment name and the restore procedure. Save a snapshot. Run `npx convex run seed:publishCurriculum --deployment DEPLOYMENT_NAME` as a deployment operator. The internal action runs one mutation per unit and one for the capstone. It needs no school account. Keep the Worker off until all nine transactions pass. After an interruption, repeat the command on the same commit. Verify the 101 lessons, the published phases and existing progress.
 
 ## Reviewed curriculum version
 

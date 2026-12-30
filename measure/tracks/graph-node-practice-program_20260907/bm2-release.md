@@ -1,6 +1,8 @@
 # Business Math first release
 
-Claude Code runs the operator steps once. Daniel runs step 4. Use a private interactive Bash terminal with shell tracing and session recording off. Stop on any failed command or different result. Keep students out until step 6 passes. Do not use the old GitHub workflow.
+Claude Code runs the operator steps once. Daniel runs step 4 only if setup is incomplete. Use a private interactive Bash terminal with shell tracing and session recording off. Stop on any failed command or different result. Keep students out until step 6 passes. Do not use the old GitHub workflow.
+
+**Retry on 30 December.** Commit `8759c9f2a` is already on master and on Convex. The old publication hit the one-second limit four times. Each failure rolled back. The Worker is off. Keep it off. Use the reviewed correction for one further Convex deployment. Do not retry the old mutation.
 
 ## 1. Verify the target and backup
 
@@ -10,7 +12,7 @@ Confirm the approved local master commit and the Cloudflare account `0f8cef508e6
 set -eo pipefail
 set +x
 unset PYTHONOPTIMIZE
-BACKUP="$HOME/Backups/bus-math-v2/live-2026-12-30-before-release.zip"
+BACKUP="$HOME/Backups/bus-math-v2/live-2026-12-30-2031-release.zip"
 unzip -tq "$BACKUP"
 printf 'Account subdomain only: '
 read -r SUB
@@ -19,7 +21,7 @@ SITE="https://bus-math-v2.$SUB.workers.dev"
 printf '%s\n' "$SITE"
 ```
 
-Expect no archive errors. Confirm a write freeze on `quiet-swan-141` since this verified backup. Expect 89 version 1 lessons, three demo accounts, two progress rows, no classes and no submissions. If data changed, stop. Take and verify a fresh full backup first. Check the [settings](./plan.md#business-math-release-settings).
+Expect no archive errors. Confirm a write freeze on `quiet-swan-141` since this verified backup. The 20:31 backup contains 89 lessons, 89 versions at version 1, 460 phases, 980 sections, 24 activities, three demo profiles and two progress rows. It has no classes or submissions. If Daniel completed setup, expect one more school and teacher and three inactive demos. Skip step 4 in that case. If any data changed, stop. Take and verify a fresh full backup with storage. Set `BACKUP` to that path and repeat the archive check. Record its counts. Freeze writes, including setup, through step 3. Check the [settings](./plan.md#business-math-release-settings).
 
 ## 2. Build and check before the push
 
@@ -32,14 +34,18 @@ test "$(git branch --show-current)" = master
 test -z "$(git status --porcelain)"
 git fetch origin
 git merge-base --is-ancestor origin/master HEAD
-git merge-base --is-ancestor 472fd719 HEAD
+git merge-base --is-ancestor 8759c9f2a HEAD
 TAG=$(git rev-parse --short HEAD)
 B=apps/bus-math-v2
 (cd "$B" && npm run typecheck && CI=true npm test -- --maxWorkers 2 --testTimeout 60000)
 D=$(mktemp -d /private/tmp/bm-launch.XXXXXXXX)
 git archive HEAD "$B" package.json package-lock.json tsconfig.json |
   tar -x -C "$D" --exclude="$B/app/dev" --exclude="$B/app/(dev)" --exclude="$B/app/api/dev" -f -
-for x in packages node_modules "$B/node_modules"; do ln -s "$ROOT/$x" "$D/$x"; done
+for x in packages node_modules; do ln -s "$ROOT/$x" "$D/$x"; done
+mkdir -p "$D/$B/node_modules"
+for x in "$ROOT/$B/node_modules/"* "$ROOT/node_modules/typescript"; do
+  if test -d "$x"; then ln -s "$x" "$D/$B/node_modules/"; fi
+done
 printf 'Build directory %s\n' "$D"
 cd "$D/$B"
 C=../../node_modules/.bin/convex
@@ -92,11 +98,32 @@ Check the account ID and absence of setup variables. Confirm that rotation of th
 
 ```bash
 git -C "$ROOT" push origin "$(git -C "$ROOT" rev-parse "$TAG"):refs/heads/master"
-"$C" deploy --codegen disable
-"$C" run seed:seedPublishedCurriculum --deployment "$T"
+"$C" deploy --typecheck enable --codegen disable
 ```
 
-Expect the production deployment `quiet-swan-141`, then `seeded`, 101 lessons, 8 units and 13 capstone weeks. Check **Data → lesson_versions** in Convex. Expect 190 records. Stop on a schema error or a different count. Never run the demo seed. Do not add `--push` to a run command.
+Expect a successful deployment to `quiet-swan-141`. Stop on a type, schema or index error. In a second private terminal, open the printed build directory under `apps/bus-math-v2`. Start this timing check. Wait for the log stream to start.
+
+```bash
+../../node_modules/.bin/convex logs --deployment quiet-swan-141 --jsonl | python3 -u -c '
+import json,sys
+for line in sys.stdin:
+    e=json.loads(line)
+    if e.get("kind")=="Completion" and e.get("identifier")=="seed:publishUnit":
+        print(round(1000*e["userExecutionTime"],1),"ms",e["usageStats"]["databaseWriteDocuments"],"writes","FAIL" if e.get("error") else "OK")
+'
+```
+
+Run this command once in the first terminal.
+
+```bash
+"$C" run seed:publishCurriculum --deployment "$T"
+```
+
+Expect `status: "seeded"`, `lessonCount: 101`, `instructionalUnitCount: 8`, `capstoneLessonCount: 13` and 101 distinct lesson IDs. Check **Data** in Convex. Expect 101 lessons, 190 versions, 968 phases, 1,800 sections and 246 activities. Check the two original progress rows.
+
+Expect nine `OK` lines. Stop the log stream with Ctrl+C. Each line gives JavaScript time for one mutation. The local target is 100 ms or less. The hosted limit is 1,000 ms per mutation. The action also waits for all nine transactions. Do not apply this limit to its elapsed time. Stop for missing results, a timeout, a different count or an error.
+
+If publication stops between units, keep the committed units. Check that the action stopped. Restart the timing check and repeat only the publication command on the same commit. Completed units must report zero writes. Do not redeploy, restore or run concurrent copies. Stop for any protected content conflict. Never run the demo seed. Do not add `--push` to a run command.
 
 ## 4. Daniel only
 
@@ -175,4 +202,4 @@ If the upload failed, revoke the unused key named `bm-$TAG` in Convex after shut
 "$C" import --deployment "$T" --replace-all "$BACKUP"
 ```
 
-Confirm the replacement only for `quiet-swan-141`. Expect 1,828 original records, both progress rows, no classes or submissions and empty new tables. The restore also returns the original demo credentials. It does not restore code or environment settings. Clear setup variables. Keep the Worker off until a corrected release passes review. Remove only the temporary build after verification with `cd "$ROOT" && rm -rf -- "${D:?}"`.
+Confirm the replacement only for `quiet-swan-141`. Check all counts against the selected backup. The 20:31 copy has 1,828 original records, both progress rows, no classes or submissions and empty new tables. That copy also returns the original demo credentials. Never use it to replace a later teacher account. It does not restore code or environment settings. Clear setup variables. Keep the Worker off until a corrected release passes review. Remove only the temporary build after verification with `cd "$ROOT" && rm -rf -- "${D:?}"`.
