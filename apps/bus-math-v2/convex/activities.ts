@@ -428,7 +428,9 @@ function peerFeedback(categories: { id: string }[], answers: Record<string, unkn
     scores[id] = rating;
     notes[id] = comment;
   }
-  return { ratings: scores, comments: notes, overallComments, reviewerName };
+  // Earlier submissions do not identify the reviewed group.
+  const peerName = typeof answers.peerName === "string" ? answers.peerName.trim() : undefined;
+  return { ratings: scores, comments: notes, overallComments, reviewerName, peerName };
 }
 
 function hasQuizReview(activity: Doc<"activities">) {
@@ -919,12 +921,11 @@ export const submitAssessment = internalMutation({
       throw new Error("event_submission_required");
     if (activity?.componentKey === "spreadsheet-evaluator" && activity.props.teacherReview === true)
       throw new Error("workbook_submission_required");
-    if (
-      activity?.componentKey === "peer-critique-form" &&
-      args.submissionData.status !== "draft" &&
-      !peerFeedback(activity.props.categories, args.submissionData.answers)
-    )
-      throw new Error("required_answers_missing");
+    if (activity?.componentKey === "peer-critique-form" && args.submissionData.status !== "draft") {
+      const review = peerFeedback(activity.props.categories, args.submissionData.answers);
+      if (!review?.peerName || review.peerName === activity.props.peerName)
+        throw new Error("required_answers_missing");
+    }
     if (
       activity?.componentKey === "reflection-journal" &&
       args.submissionData.status !== "draft" &&

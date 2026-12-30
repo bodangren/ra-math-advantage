@@ -201,13 +201,19 @@ test("Lesson 1.8 saves both activities once and retries only the progress update
     await ratings.nth(index).press("Enter");
     await page.locator("#r" + (index + 1) + "-comment").fill(comment);
   }
-  await page.getByRole("button", { name: "Submit feedback" }).click();
+  const submit = page.getByRole("button", { name: "Submit feedback" });
+  await expect(submit).toBeDisabled();
+  const group = page.getByLabel("Group you review");
+  await group.fill("Team 2");
+  await submit.click();
   const saved = page.getByRole("button", { name: "Feedback saved" });
   await expect(saved).toBeDisabled();
   expect(writes).toEqual(["response"]);
   expect(await checkpoint()).not.toBe("completed");
   await page.reload();
   await expect(saved).toBeDisabled();
+  await expect(group).toHaveValue("Team 2");
+  await expect(group).not.toBeEditable();
   await expect(page.locator("#r2-comment")).toHaveValue(comments[1]);
   await expect(ratings.nth(1)).toHaveAttribute("aria-pressed", "true");
   const pending = await submitWorkbook(page);

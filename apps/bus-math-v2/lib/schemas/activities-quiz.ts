@@ -143,6 +143,7 @@ export const quizActivityPropsSchemas = {
   "peer-critique-form": z.object({
     projectTitle: z.string().default("Project Presentation"),
     peerName: z.string().default("Peer"),
+    description: z.string().optional(),
     unitNumber: z.number().int().positive().optional(),
     reviewerNameLabel: z.string().optional(),
     categories: z.array(peerCritiqueCategorySchema).min(1),

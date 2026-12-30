@@ -17,7 +17,8 @@ const buildActivity = (
   description: "Provide critique",
   props: {
     projectTitle: "Pitch Review",
-    peerName: "Jonah",
+    peerName: "Partner group",
+    description: "Review the partner workbook.",
     unitNumber: 5,
     reviewerNameLabel: "Reviewer",
     overallPrompt: "Final thoughts",
@@ -40,6 +41,7 @@ const buildActivity = (
 
 describe("PeerCritiqueForm", () => {
   function completeFeedback() {
+    fireEvent.change(screen.getByLabelText("Group you review"), { target: { value: "Team 2" } });
     fireEvent.click(screen.getByRole("button", { name: /rating 4/i }));
     fireEvent.change(screen.getByPlaceholderText(/share specific wins/i), {
       target: { value: "B22 matches the total." },
@@ -77,6 +79,17 @@ describe("PeerCritiqueForm", () => {
     });
     fireEvent.change(screen.getByPlaceholderText(/add your name/i), { target: { value: "Casey" } });
 
+    expect(screen.getByText("Review the partner workbook.")).toBeVisible();
+    expect(screen.getByText(/1 = not yet.*5 = complete/i)).toBeVisible();
+    expect(
+      screen.queryByText(/independent practice|TechStart|Purpose:|Save Progress:|Time:/i),
+    ).toBeNull();
+    const group = screen.getByLabelText("Group you review");
+    for (const value of ["  ", "Partner group"]) {
+      fireEvent.change(group, { target: { value } });
+      expect(submitButton).toBeDisabled();
+    }
+    fireEvent.change(group, { target: { value: " Team 2 " } });
     expect(submitButton).not.toBeDisabled();
     fireEvent.click(submitButton);
 
@@ -87,9 +100,12 @@ describe("PeerCritiqueForm", () => {
         mode: "independent_practice",
         status: "submitted",
         answers: expect.objectContaining({
-          peerName: "Jonah",
+          peerName: "Team 2",
           reviewerName: "Casey",
         }),
+        parts: expect.arrayContaining([
+          expect.objectContaining({ partId: "peerName", rawAnswer: "Team 2" }),
+        ]),
         artifact: expect.objectContaining({
           kind: "peer_critique",
         }),
@@ -159,6 +175,7 @@ describe("PeerCritiqueForm", () => {
     const activity = {
       ...buildActivity(),
       peerReview: {
+        peerName: "Team 2",
         ratings: { strengths: 4 },
         comments: { strengths: "B22 matches the total." },
         overallComments: "Check B17.",
@@ -170,6 +187,7 @@ describe("PeerCritiqueForm", () => {
     expect(screen.getByRole("button", { name: /rating 4/i, pressed: true })).toBeDisabled();
     expect(screen.getByDisplayValue("B22 matches the total.")).toHaveAttribute("readonly");
     expect(screen.getByDisplayValue("Check B17.")).toHaveAttribute("readonly");
+    expect(screen.getByDisplayValue("Team 2")).toHaveAttribute("readonly");
     expect(screen.getByDisplayValue("Casey")).toHaveAttribute("readonly");
     expect(screen.getByRole("button", { name: "Feedback saved" })).toHaveAttribute(
       "aria-disabled",

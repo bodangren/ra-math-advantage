@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { type ReflectionJournalActivityProps } from "@/types/activities";
 import { type Activity } from "@/lib/schemas/validators";
@@ -148,115 +148,44 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
     }
   };
 
-  /**
-   * Get the color classes for a reflection category badge.
-   *
-   * @param category - The reflection category.
-   * @returns Tailwind color classes for the badge.
-   */
-  const getCategoryColor = (category: ReflectionPrompt["category"]) => {
-    switch (category) {
-      case "courage":
-        return "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300";
-      case "adaptability":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300";
-      case "persistence":
-        return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300";
-    }
-  };
-
   return (
-    <div className={`mx-auto max-w-4xl space-y-6 p-4 ${className}`}>
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle className="flex flex-wrap items-center gap-3 text-2xl font-bold">
-                {unitTitle}
-                <Badge variant="outline" className="uppercase">
-                  {REFLECTION_JOURNAL_DEFAULT_MODE.replace("_", " ")}
-                </Badge>
-                <Badge variant="outline">
-                  {completedCount}/{totalCount} complete
-                </Badge>
-                {isSaved && <Badge className="bg-green-100 text-green-800">{savedLabel}</Badge>}
-              </CardTitle>
-              <CardDescription>
-                {activity.props.description ??
-                  "Reflect on your learning and growth from this lesson."}
-              </CardDescription>
-            </div>
+    <Card className={className}>
+      <CardHeader>
+        <CardDescription>
+          {activity.props.description ?? "Reflect on your learning and growth from this lesson."}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {prompts.map((prompt) => (
+          <div key={prompt.id} className="space-y-2">
+            <Label htmlFor={prompt.id} className="text-lg leading-relaxed">
+              {prompt.prompt}
+            </Label>
+            <textarea
+              disabled={saving}
+              id={prompt.id}
+              className="min-h-[120px] w-full resize-y rounded-md border border-input bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
+              placeholder={prompt.placeholder}
+              value={responses[prompt.id] ?? ""}
+              onChange={(event) => handleResponseChange(prompt.id, event.target.value)}
+            />
           </div>
-          <div className="flex flex-wrap gap-4 border-t pt-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <span className="font-medium">Purpose:</span>
-              <span>Capture learning reflection for teacher review</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-medium">Time:</span>
-              <span>~5 minutes</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-medium">Save Progress:</span>
-              <span>Recorded when you save</span>
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent className="space-y-6">
-          {prompts.map((prompt) => {
-            const response = responses[prompt.id] ?? "";
-
-            return (
-              <Card key={prompt.id} className="border-l-4 border-l-muted-foreground/20">
-                <CardHeader className="pb-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge className={getCategoryColor(prompt.category)}>
-                      {prompt.category.toUpperCase()}
-                    </Badge>
-                    <CardTitle className="text-lg leading-relaxed">{prompt.prompt}</CardTitle>
-                  </div>
-                </CardHeader>
-
-                <CardContent>
-                  <div className="space-y-2">
-                    <Label htmlFor={prompt.id} className="sr-only">
-                      Response to {prompt.category} reflection
-                    </Label>
-                    <textarea
-                      disabled={saving}
-                      id={prompt.id}
-                      className="min-h-[120px] w-full resize-vertical rounded-md border border-input bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
-                      placeholder={prompt.placeholder}
-                      value={response}
-                      onChange={(event) => handleResponseChange(prompt.id, event.target.value)}
-                    />
-                    <div className="flex justify-between text-xs text-muted-foreground">
-                      <span>{response.length} characters</span>
-                      {response.trim() && <span className="text-primary">Complete</span>}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-
-          <div className="flex items-center justify-between gap-3 border-t pt-4">
-            <div className="text-sm text-muted-foreground">
-              Progress: {completedCount}/{totalCount} reflections completed
-            </div>
-            <Button
-              onClick={handleSave}
-              disabled={completedCount === 0}
-              aria-disabled={saving || isSaved || undefined}
-              aria-busy={saving}
-              className="min-w-[120px]"
-            >
-              {saving ? "Saving…" : isSaved ? savedLabel : "Save Reflection"}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+        ))}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+          <Badge variant="outline">
+            {completedCount}/{totalCount} complete
+          </Badge>
+          <Button
+            onClick={handleSave}
+            disabled={completedCount === 0}
+            aria-disabled={saving || isSaved || undefined}
+            aria-busy={saving}
+            className="min-w-[120px]"
+          >
+            {saving ? "Saving…" : isSaved ? savedLabel : "Save Reflection"}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 }

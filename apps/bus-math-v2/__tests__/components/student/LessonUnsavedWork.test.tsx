@@ -136,7 +136,7 @@ describe("Unsaved lesson work", () => {
   it("keeps unsaved journal text through a failed save and releases the warning after a draft save", async () => {
     lesson(["reflection-journal"]);
     save.mockResolvedValueOnce(Response.json({ error: "Save failed" }, { status: 500 }));
-    const field = await screen.findByLabelText(/response to courage/i);
+    const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "I compared the totals." } });
     fireEvent.click(screen.getByRole("button", { name: "Previous Phase" }));
     expect(confirmLeave).toHaveBeenCalledTimes(1);
@@ -155,7 +155,7 @@ describe("Unsaved lesson work", () => {
   });
 
   it.each([
-    ["reflection-journal", /response to courage/i],
+    ["reflection-journal", /most challenging part/i],
     ["peer-critique-form", /check the balance/i],
   ] as const)(
     "keeps %s on a cancelled Back and lets a confirmed Back reach the router",
@@ -192,7 +192,7 @@ describe("Unsaved lesson work", () => {
     const navigation = Object.assign(new EventTarget(), { currentEntry: { index: 3 } });
     vi.stubGlobal("navigation", navigation);
     lesson(["reflection-journal"]);
-    const field = await screen.findByLabelText(/response to courage/i);
+    const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "Private response" } });
     const back = (sameDocument: boolean) =>
       navigation.dispatchEvent(
@@ -217,7 +217,7 @@ describe("Unsaved lesson work", () => {
     vi.stubGlobal("navigation", navigation);
     const go = vi.spyOn(window.history, "go").mockImplementation(() => {});
     lesson(["reflection-journal"]);
-    const field = await screen.findByLabelText(/response to courage/i);
+    const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "Private response" } });
     const route = vi.fn();
     window.addEventListener("popstate", route);
@@ -265,7 +265,7 @@ describe("Unsaved lesson work", () => {
     student = "";
     const ids = ["reflection-journal"];
     const view = render(lessonView(ids, false, "first"));
-    const field = await screen.findByLabelText(/response to courage/i);
+    const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "Private response" } });
     expect(warned()).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Save Reflection" }));
@@ -274,19 +274,19 @@ describe("Unsaved lesson work", () => {
     fireEvent.change(field, { target: { value: "Unsaved response" } });
     student = "second";
     view.rerender(lessonView(ids, false, "first"));
-    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(await screen.findByLabelText(/most challenging part/i)).toHaveValue("");
     expect(warned()).toBe(false);
   });
 
   it("clears unsaved answers and warnings when the signed-in account changes", async () => {
     const ids = ["reflection-journal"];
     const view = lesson(ids);
-    const first = await screen.findByLabelText(/response to courage/i);
+    const first = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(first, { target: { value: "Private response" } });
     expect(warned()).toBe(true);
     student = "second";
     view.rerender(lessonView(ids));
-    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(await screen.findByLabelText(/most challenging part/i)).toHaveValue("");
     expect(warned()).toBe(false);
     expect(save).not.toHaveBeenCalled();
   });
@@ -294,11 +294,11 @@ describe("Unsaved lesson work", () => {
   it("clears private text on sign-out even with a server-verified student", async () => {
     const ids = ["reflection-journal"];
     const view = render(lessonView(ids, false, student));
-    const field = await screen.findByLabelText(/response to courage/i);
+    const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "Private response" } });
     student = "";
     view.rerender(lessonView(ids, false, "student"));
-    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(await screen.findByLabelText(/most challenging part/i)).toHaveValue("");
     expect(warned()).toBe(false);
   });
 
@@ -306,10 +306,10 @@ describe("Unsaved lesson work", () => {
     student = "";
     const ids = ["reflection-journal"];
     const view = render(lessonView(ids, false, "first"));
-    const field = await screen.findByLabelText(/response to courage/i);
+    const field = await screen.findByLabelText(/most challenging part/i);
     fireEvent.change(field, { target: { value: "Private response" } });
     view.rerender(lessonView(ids, false, "second"));
-    expect(await screen.findByLabelText(/response to courage/i)).toHaveValue("");
+    expect(await screen.findByLabelText(/most challenging part/i)).toHaveValue("");
     expect(warned()).toBe(false);
   });
 
@@ -317,12 +317,13 @@ describe("Unsaved lesson work", () => {
     lesson(["reflection-journal", "peer-critique-form"]);
     fireEvent.click(await screen.findByRole("button", { name: "Total rating 4" }));
     expect(warned()).toBe(true);
-    fireEvent.change(await screen.findByLabelText(/response to courage/i), {
+    fireEvent.change(await screen.findByLabelText(/most challenging part/i), {
       target: { value: "My notes" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Save Reflection" }));
     await screen.findByRole("button", { name: "Draft saved" });
     expect(warned()).toBe(true);
+    fireEvent.change(screen.getByLabelText("Group you review"), { target: { value: "Team 2" } });
     fireEvent.change(screen.getByLabelText("Check the balance"), {
       target: { value: "The figures agree." },
     });

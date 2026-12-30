@@ -62,6 +62,18 @@ describe("ReflectionJournal", () => {
     );
   });
 
+  it("labels the answer with the actual project question", () => {
+    const prompt = "What is the main claim in your presentation?";
+    const activity = buildActivity({
+      prompts: [{ id: "p1", category: "courage", prompt, placeholder: "Our claim" }],
+    });
+    render(<ReflectionJournal activity={activity} onSubmit={vi.fn()} />);
+    expect(screen.getByRole("textbox", { name: prompt })).toBeVisible();
+    expect(
+      screen.queryByText(/courage|characters|independent practice|Time:|Save Progress:|Purpose:/i),
+    ).toBeNull();
+  });
+
   it("saves incomplete prompts as a draft", async () => {
     const onSubmit = vi.fn();
     render(

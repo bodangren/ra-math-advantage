@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { AlertCircle, FileText, Send, Star, User } from "lucide-react";
+import { AlertCircle, Send, Star } from "lucide-react";
 
 import { type PeerCritiqueActivityProps } from "@/types/activities";
 import { type Activity } from "@/lib/schemas/validators";
@@ -61,6 +60,7 @@ export type PeerCritiqueActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "peer-critique-form";
   props: PeerCritiqueActivityProps;
   peerReview?: {
+    peerName?: string;
     ratings?: Record<string, number>;
     comments?: Record<string, string>;
     overallComments?: string;
@@ -95,7 +95,8 @@ export function PeerCritiqueForm({
   onSubmit,
 }: PeerCritiqueFormProps) {
   const projectTitle = activity.props.projectTitle ?? activity.displayName ?? "Project Review";
-  const peerName = activity.props.peerName ?? "Peer";
+  const [group, setGroup] = useState("");
+  const peerName = group.trim();
   const unitNumber = activity.props.unitNumber;
   const categories = activity.props.categories.length
     ? activity.props.categories
@@ -146,6 +147,8 @@ export function PeerCritiqueForm({
   }
 
   const allComplete =
+    peerName.length > 0 &&
+    peerName !== activity.props.peerName &&
     Object.values(ratings).every((rating) => rating > 0) &&
     Object.values(comments).every((text) => text.trim().length > 0);
 
@@ -180,6 +183,11 @@ export function PeerCritiqueForm({
           submittedAt,
           answers,
           parts: [
+            {
+              partId: "peerName",
+              rawAnswer: peerName,
+              normalizedAnswer: normalizePracticeValue(peerName),
+            },
             ...categories.map((category) => {
               const rawAnswer = {
                 rating: ratings[category.id],
@@ -230,45 +238,24 @@ export function PeerCritiqueForm({
   return (
     <Card className={`w-full ${className}`}>
       <CardHeader>
-        <CardTitle className="flex flex-wrap items-center gap-3 text-2xl">
-          <FileText className="h-6 w-6 text-muted-foreground" />
-          {projectTitle}
-          <Badge variant="outline" className="uppercase">
-            {PEER_CRITIQUE_DEFAULT_MODE.replace("_", " ")}
-          </Badge>
-          <Badge variant="secondary" className="ml-auto flex items-center gap-1">
-            <User className="h-3.5 w-3.5" /> {peerName}
-          </Badge>
-        </CardTitle>
         <CardDescription>
-          {preview
-            ? "You can read the questions. You cannot send feedback in this preview."
-            : "Offer structured, coachable feedback aligned with the TechStart presentation rubric."}
+          {activity.props.description ??
+            "Review the other group’s work. Give a rating and a comment for each question."}
         </CardDescription>
-        <div className="flex flex-wrap gap-4 border-t pt-4 text-sm text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Purpose:</span>
-            <span>Capture rubric-aligned peer evidence</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Time:</span>
-            <span>~10 minutes</span>
-          </div>
-          {!preview && !saved && (
-            <div className="flex items-center gap-2">
-              <span className="font-medium">Save Progress:</span>
-              <span>Recorded when you submit</span>
-            </div>
-          )}
-        </div>
+        {preview && <p>You can read the questions. You cannot send feedback in this preview.</p>}
       </CardHeader>
       <CardContent className="space-y-6" onChange={() => setRetryAt(undefined)}>
-        {unitNumber && (
-          <div className="rounded-lg border bg-muted/30 p-3 text-sm">
-            Unit {unitNumber} · Peer critique
-          </div>
-        )}
-
+        <div className="space-y-2">
+          <Label htmlFor={`${activity.id}-group`}>Group you review</Label>
+          <Input
+            id={`${activity.id}-group`}
+            required={!readOnly}
+            readOnly={readOnly}
+            value={activity.peerReview?.peerName ?? group}
+            onChange={(event) => setGroup(event.target.value)}
+          />
+        </div>
+        <p>Rate each item from 1 to 5. 1 = not yet. 5 = complete.</p>
         <div className="grid gap-5">
           {categories.map((category) => (
             <section
@@ -280,7 +267,6 @@ export function PeerCritiqueForm({
                   <h3 className="text-lg font-semibold">{category.title}</h3>
                   <p className="text-sm">{category.description}</p>
                 </div>
-                <Badge variant="outline">Rate 1-5</Badge>
               </div>
 
               <div className="mt-3 flex flex-wrap gap-2">
@@ -356,13 +342,14 @@ export function PeerCritiqueForm({
             readOnly={readOnly}
             value={activity.peerReview?.reviewerName ?? reviewerName}
             onChange={(event) => setReviewerName(event.target.value)}
-            placeholder={readOnly ? undefined : "Add your name if you want credit for feedback"}
+            placeholder={readOnly ? undefined : "Add your name"}
           />
         </section>
 
         {!readOnly && !allComplete && (
           <div className="flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
-            <AlertCircle className="h-4 w-4" /> Complete every rating and comment before submitting.
+            <AlertCircle className="h-4 w-4" /> Enter the group name. Complete each rating and
+            comment.
           </div>
         )}
 
@@ -370,8 +357,7 @@ export function PeerCritiqueForm({
         {!preview && (
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-sm text-muted-foreground">
             <span>
-              {Object.values(shownComments).filter((text) => text.trim().length > 0).length}/
-              {categories.length} comments filled
+              {saved ? "Saved for your teacher." : "Your teacher receives your feedback."}
             </span>
             <Button
               type="button"

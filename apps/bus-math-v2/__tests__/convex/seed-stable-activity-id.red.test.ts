@@ -1300,14 +1300,31 @@ it("checks peer feedback before saving and restores only the student's submitted
     { ratings: { ...ratings, r2: 1.5 }, comments },
     { ratings, comments, overallComments: 42 },
   ]) {
-    await expect(save(peer._id, answers)).rejects.toThrow("required_answers_missing");
+    await expect(save(peer._id, { ...answers, peerName: "Team 2" })).rejects.toThrow(
+      "required_answers_missing",
+    );
   }
-  const answers = { ratings, comments, overallComments: "Check B15", reviewerName: "Student" };
+  for (const peerName of [undefined, "   ", "Partner group", 3]) {
+    await expect(save(peer._id, { ratings, comments, peerName })).rejects.toThrow(
+      "required_answers_missing",
+    );
+  }
+  const answers = {
+    ratings,
+    comments,
+    overallComments: "Check B15",
+    reviewerName: "Student",
+    peerName: "Team 2",
+  };
   await save(peer._id, answers);
   await save(peer._id, { comments: {} }, "draft");
   expect(await read(peer._id, "learner")).toMatchObject({ peerReview: answers });
   for (const other of ["another", undefined])
     expect(((await read(peer._id, other)) as Row).peerReview).toBeUndefined();
+  const saved = tables.activity_submissions.find((row) => row.activityId === peer._id)!;
+  const prior = (saved.submissionData as { answers: Record<string, unknown> }).answers;
+  delete prior.peerName;
+  expect(await read(peer._id, "learner")).toMatchObject({ peerReview: { ratings, comments } });
   const responses = Object.fromEntries(
     (journal.props as { prompts: Array<{ id: string }> }).prompts.map(({ id }) => [
       id,
