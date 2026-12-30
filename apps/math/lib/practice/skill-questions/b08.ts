@@ -1735,13 +1735,10 @@ const trigRatios = rotate(
         ? `${T45} triangle has legs of ${n} ${u}`
         : `${T30} triangle has a shorter leg of ${n} ${u}`;
     return q(
-      `A ${given}. Find its other sides in exact form. Then use the sides to find the exact ratios for θ = ${degrees}°.`,
+      `A ${given}. Find its other sides. Then use the exact lengths to find the exact ratios for θ = ${degrees}°.`,
       [
         degrees === 45
-          ? [
-              `The hypotenuse is c = ${n}√2 ${u}. Enter c, to the nearest tenth`,
-              round(n * Math.SQRT2, 1),
-            ]
+          ? [`Hypotenuse in ${u}, to the nearest tenth`, round(n * Math.SQRT2, 1)]
           : [`Hypotenuse in ${u}`, 2 * n],
         ["sin θ", e.sin, ["1/2", "√2/2", "√3/2", "√3/3"]],
         ["cos θ", e.cos, ["1/2", "√2/2", "√3/2", "√3/3"]],

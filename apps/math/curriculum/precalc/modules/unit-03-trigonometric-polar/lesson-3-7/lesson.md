@@ -14,7 +14,7 @@ Average monthly temperatures in a city are given:
 |---|---|---|---|---|---|---|
 | Temp (°F) | 38 | 48 | 65 | 78 | 72 | 52 |
 
-Assume that the temperature pattern repeats every 12 months. Can you fit a sinusoidal function to this data? What would the amplitude, period, and midline tell you about the climate?
+Assume that the least positive period of the temperature pattern is 12 months. Can you fit a sinusoidal function to this data? What would the amplitude, period, and midline tell you about the climate?
 
 ## Vocabulary
 

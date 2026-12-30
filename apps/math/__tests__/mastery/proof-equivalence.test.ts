@@ -53,7 +53,10 @@ function correctedProof(id: string, form: number) {
         .join("\n")
     : prompt;
   const names = new Map<string, number>();
-  return [proof, ...fields.flatMap(([label, answer]) => [label, answer])]
+  return [
+    proof.replace("A student", "One student"),
+    ...fields.flatMap(([label, answer]) => [label, answer]),
+  ]
     .join("\n")
     .replace("Complete the paragraph proof.", "Complete the two-column proof.")
     .replace(/\((\d+)\) ([^.]+)\. The reason is: ([^.]+)\./g, "$1. $2 | $3")
@@ -83,6 +86,8 @@ it("does not repeat proofs by changing point names, wrong reasons or layout", ()
   }
   for (const [first, repeated] of [
     [2, 34],
+    [10, 42],
+    [14, 46],
     [18, 50],
     [26, 58],
   ]) {
@@ -132,7 +137,7 @@ it("uses a midpoint and transitivity for SSS and an angle bisector for ASA and A
 });
 
 it.each([
-  [sas, "14.3", [34, 50, 58]],
+  [sas, "14.3", [34, 42, 46, 50, 58]],
   [sss, "14.3", [20, 23, 28, 35, 39]],
   [parts, "14.4", [20, 22, 24, 26, 28, 30, 32, 34, 36, 38]],
 ] as const)(

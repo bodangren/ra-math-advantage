@@ -834,7 +834,9 @@ const GROWTH_CHAINS = [
 
 const compositions = rotate(
   (i) => {
-    const [m, n, p, s] = at(LINE_AND_SQUARE, i);
+    const [m, n] = at(LINE_AND_SQUARE, i);
+    // The second round has other functions, because both orders use the same two compositions.
+    const [, , p, s] = at(LINE_AND_SQUARE, i + 4 * Math.floor(i / LINE_AND_SQUARE.length));
     const lineInside = i % 2 === 0;
     return q(
       `Let f(x) = ${linear(m, n)} and g(x) = ${sum([1, "x²"], [p, "x"], [s, ""])}. 1. Write ${lineInside ? "g(f(x))" : "f(g(x))"} as Ax² + Bx + C. 2. Write the composition in the other order. Give its x-coefficient and its constant term.`,
