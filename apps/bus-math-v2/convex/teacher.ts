@@ -1,3 +1,4 @@
+import { dashboardLessons, latestLessonVersions, publishedPhases } from "./dashboardHelpers";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import {
   activeProfile,
@@ -29,8 +30,6 @@ import {
   assembleStudentCompetencyDetail,
 } from "../lib/teacher/competency-heatmap";
 import {
-  buildLatestPublishedLessonVersionMap,
-  buildPublishedPhaseIdSet,
   buildPublishedLessonPhaseIdsByLessonId,
   buildPublishedProgressSnapshot,
   buildPublishedUnitProgressRows,
@@ -133,18 +132,6 @@ async function unitLessonsByOrder(ctx: QueryCtx, unitNumber: number) {
     .collect();
 }
 
-async function latestLessonVersions(ctx: QueryCtx, lessonIds: Id<"lessons">[]) {
-  const versions = await Promise.all(
-    lessonIds.map((id) =>
-      ctx.db
-        .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", id))
-        .collect(),
-    ),
-  );
-  return buildLatestPublishedLessonVersionMap(versions.flat(), lessonIds);
-}
-
 // Workbook reviews and tests use assessment mode. Spaced checks stay in the skill report.
 function assessments(ctx: QueryCtx, userId: Id<"profiles">) {
   return ctx.db
@@ -184,22 +171,6 @@ async function courseSubmissions(ctx: QueryCtx, student: AssignedStudent) {
   return submissions.sort((a, b) => a._creationTime - b._creationTime);
 }
 
-/**
- * Returns the set of phase version IDs from all published lessons.
- * @param ctx - The Convex query context.
- * @returns A set of active phase version IDs.
- */
-async function listActivePhaseIds(ctx: QueryCtx): Promise<Set<Id<"phase_versions">>> {
-  const lessonIds = (await ctx.db.query("lessons").collect()).map((lesson) => lesson._id);
-  const lessonVersions = await ctx.db.query("lesson_versions").collect();
-  const phaseVersions = await ctx.db.query("phase_versions").collect();
-  return buildPublishedPhaseIdSet({
-    lessonIds,
-    lessonVersions,
-    phaseVersions,
-  }) as Set<Id<"phase_versions">>;
-}
-
 async function studentProgress(ctx: QueryCtx, student: AssignedStudent) {
   const rows = await ctx.db
     .query("student_progress")
@@ -214,27 +185,6 @@ async function studentCompetencies(ctx: QueryCtx, student: AssignedStudent) {
     .withIndex("by_student", (q) => q.eq("studentId", student._id))
     .collect();
   return rows.filter((row) => row.lastUpdated >= student.enrolledAt);
-}
-
-async function listStudentDetailUnits(
-  ctx: QueryCtx,
-  progressRows: Doc<"student_progress">[],
-): Promise<TeacherStudentDetailUnitRow[]> {
-  const allLessons = await ctx.db.query("lessons").collect();
-
-  if (allLessons.length === 0) {
-    return [];
-  }
-
-  const lessonVersions = await ctx.db.query("lesson_versions").collect();
-  const phaseVersions = await ctx.db.query("phase_versions").collect();
-
-  return buildPublishedUnitProgressRows({
-    lessons: allLessons,
-    lessonVersions,
-    phaseVersions,
-    progressRows,
-  }) as TeacherStudentDetailUnitRow[];
 }
 
 // Keep phase and assessment history reads within the same limit on both teacher pages.
@@ -336,7 +286,8 @@ export const getTeacherDashboardData = internalQuery({
     const { students, groups } = args.includeWorkbooks
       ? rosterGroup(roster, args.studentIds)
       : { students: roster, groups: [] };
-    const activePhaseIds = await listActivePhaseIds(ctx);
+    const course = await dashboardLessons(ctx);
+    const activePhaseIds = new Set(course.phaseVersions.map((p) => p._id));
     const reviewedActivities = new Map<Id<"activities">, boolean>();
     const rows = [];
     for (const student of students) {
@@ -440,12 +391,7 @@ export const getTeacherCourseOverviewData = internalQuery({
       .map((lesson) => ({ id: lesson._id, unitNumber: lesson.unitNumber }));
     if (!rawLessons.length) return { rows: [], units: [], groups: [] };
     const lessonIds = rawLessons.map((lesson) => lesson.id);
-    const versions = [
-      ...buildLatestPublishedLessonVersionMap(
-        await ctx.db.query("lesson_versions").collect(),
-        lessonIds,
-      ).values(),
-    ];
+    const versions = [...(await latestLessonVersions(ctx, lessonIds)).values()];
     const lessonVersionIds = new Set(versions.map((v) => v._id));
     const standards = (await ctx.db.query("lesson_standards").collect()).filter(
       (s) => s.isPrimary && lessonVersionIds.has(s.lessonVersionId),
@@ -466,7 +412,7 @@ export const getTeacherCourseOverviewData = internalQuery({
     );
     if (!students.length || !versions.length) return { rows, units, groups };
 
-    const phases = await ctx.db.query("phase_versions").collect();
+    const phases = await publishedPhases(ctx, [...lessonVersionIds]);
     const phasesByLesson = buildPublishedLessonPhaseIdsByLessonId({
       lessonIds,
       lessonVersions: versions,
@@ -731,13 +677,11 @@ export const getTeacherGradebookData = internalQuery({
     }
 
     const lessonVersionIds = new Set(rawLessonVersions.map((version) => version.id));
-    const rawPhaseVersions = (await ctx.db.query("phase_versions").collect())
-      .filter((phase) => lessonVersionIds.has(phase.lessonVersionId))
-      .map((phase) => ({
-        id: phase._id,
-        lessonVersionId: phase.lessonVersionId,
-        phaseNumber: phase.phaseNumber,
-      }));
+    const rawPhaseVersions = (await publishedPhases(ctx, [...lessonVersionIds])).map((phase) => ({
+      id: phase._id,
+      lessonVersionId: phase.lessonVersionId,
+      phaseNumber: phase.phaseNumber,
+    }));
 
     const rawPrimaryStandards = (await ctx.db.query("lesson_standards").collect())
       .filter((standard) => standard.isPrimary && lessonVersionIds.has(standard.lessonVersionId))
@@ -919,10 +863,14 @@ export const getTeacherStudentDetail = internalQuery({
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const activePhaseIds = await listActivePhaseIds(ctx);
+    const course = await dashboardLessons(ctx);
+    const activePhaseIds = new Set(course.phaseVersions.map((p) => p._id));
     const progressRows = await studentProgress(ctx, student);
     const snapshot = buildPublishedProgressSnapshot({ activePhaseIds, progressRows });
-    const units = await listStudentDetailUnits(ctx, progressRows);
+    const units = buildPublishedUnitProgressRows({
+      ...course,
+      progressRows,
+    }) as TeacherStudentDetailUnitRow[];
 
     return {
       status: "success" as const,

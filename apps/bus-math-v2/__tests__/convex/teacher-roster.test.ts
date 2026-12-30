@@ -1490,3 +1490,24 @@ it("does not give a student a reserved demo username", async () => {
   });
   expect(result).toMatchObject({ ok: true, username: "demo_student_02" });
 });
+
+it("reads phases only for the latest published version on student and teacher pages", async () => {
+  const student = await vi.importActual<Handlers>("@/convex/student");
+  const read: string[] = [];
+  const { ctx, tables, dashboard } = classroom((table, row) => {
+    if (table === "phase_versions") read.push(row._id);
+  });
+  tables.lesson_versions.push(
+    { _id: "older", lessonId: "lesson", version: 0, status: "published" },
+    { _id: "next", lessonId: "lesson", version: 2, status: "draft" },
+    { _id: "orphan", lessonId: "missing", version: 1, status: "published" },
+  );
+  for (const lessonVersionId of ["older", "next", "orphan"])
+    tables.phase_versions.push({ _id: lessonVersionId, lessonVersionId, phaseNumber: 1 });
+  await student.getDashboardData._handler(ctx, { userId: "learner" });
+  await dashboard();
+  await teacher.getTeacherStudentDetail._handler(ctx, { userId: "first", studentId: "learner" });
+  await teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" });
+  await teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 1 });
+  expect(read).toEqual(Array(5).fill("phase"));
+});

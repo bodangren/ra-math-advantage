@@ -1,3 +1,49 @@
+import type { QueryCtx } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
+import { buildLatestPublishedLessonVersionMap } from "../lib/progress/published-curriculum";
+
+export async function latestLessonVersions(ctx: QueryCtx, lessonIds: Id<"lessons">[]) {
+  const versions = await Promise.all(
+    lessonIds.map((id) =>
+      ctx.db
+        .query("lesson_versions")
+        .withIndex("by_lesson", (q) => q.eq("lessonId", id))
+        .collect(),
+    ),
+  );
+  return buildLatestPublishedLessonVersionMap(versions.flat(), lessonIds);
+}
+
+export async function publishedPhases(ctx: QueryCtx, ids: Id<"lesson_versions">[]) {
+  return (
+    await Promise.all(
+      ids.map((id) =>
+        ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", id))
+          .collect(),
+      ),
+    )
+  ).flat();
+}
+
+export async function dashboardLessons(ctx: QueryCtx) {
+  const lessons = await ctx.db.query("lessons").collect();
+  const lessonVersions = [
+    ...(
+      await latestLessonVersions(
+        ctx,
+        lessons.map((l) => l._id),
+      )
+    ).values(),
+  ];
+  const phaseVersions = await publishedPhases(
+    ctx,
+    lessonVersions.map((v) => v._id),
+  );
+  return { lessons, lessonVersions, phaseVersions };
+}
+
 /**
  * Coerces a nullable or undefined value to a string or null,
  * returning null for any falsy input.

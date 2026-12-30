@@ -1,7 +1,7 @@
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
 import { Id } from "./_generated/dataModel";
-import { coerceNullableString } from "./dashboardHelpers";
+import { dashboardLessons, coerceNullableString } from "./dashboardHelpers";
 import {
   buildLessonPhaseProgress,
   buildPublishedUnitProgressRows,
@@ -12,7 +12,7 @@ export const getDashboardData = internalQuery({
   args: { userId: v.id("profiles") },
   handler: async (ctx, args) => {
     // 1. Fetch all lessons
-    const allLessons = await ctx.db.query("lessons").collect();
+    const { lessons: allLessons, lessonVersions, phaseVersions } = await dashboardLessons(ctx);
     // Sort lessons by unitNumber then orderIndex
     allLessons.sort((a, b) => {
       if (a.unitNumber !== b.unitNumber) return a.unitNumber - b.unitNumber;
@@ -21,8 +21,6 @@ export const getDashboardData = internalQuery({
 
     if (allLessons.length === 0) return [];
 
-    const lessonVersions = await ctx.db.query("lesson_versions").collect();
-    const phaseVersions = await ctx.db.query("phase_versions").collect();
     const userProgress = await ctx.db
       .query("student_progress")
       .withIndex("by_user", (q) => q.eq("userId", args.userId))
