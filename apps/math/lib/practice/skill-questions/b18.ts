@@ -770,7 +770,7 @@ const solveByGraphing = rotate(
     const m = (p + r) / 2;
     const f = (x: number) => evaluate(cs, x);
     return q(
-      `Make a table for y = ${poly(cs)}. Use whole-number x-values from ${num(p - 1)} to ${num(r + 1)}. Plot the points and draw the graph. Use the graph to solve ${poly(cs)} = 0. ${ORDER}`,
+      `Make a table for y = ${poly(cs)}. Use integer x-values from ${num(p - 1)} to ${num(r + 1)}. Plot the points and draw the graph. Use the graph to solve ${poly(cs)} = 0. ${ORDER}`,
       [
         [`y when x = ${num(p - 1)}`, f(p - 1)],
         [`y when x = ${num(m)}`, f(m)],
@@ -810,7 +810,7 @@ const solveByGraphing = rotate(
     const cs = [a, -2 * a * h, a * (h * h - n)];
     const root = Math.floor(Math.sqrt(n));
     return q(
-      `Make a table for y = ${poly(cs)} with whole-number x-values. Draw the graph. Use it to estimate the two solutions of ${poly(cs)} = 0. Each solution is between two consecutive integers.`,
+      `Make a table for y = ${poly(cs)} with integer x-values. Draw the graph. Use it to estimate the two solutions of ${poly(cs)} = 0. Each solution is between two consecutive integers.`,
       [
         ["y-coordinate of the vertex", -a * n],
         ["The smaller solution is between this integer and the next greater integer", h - root - 1],
@@ -824,7 +824,7 @@ const solveByGraphing = rotate(
     const a = i % 2 ? -2 : 2;
     const cs = quadratic(a, p, r);
     return q(
-      `Solve ${moved(cs, false)} by graphing. Write the equation with 0 on the right side. Then graph y equal to the left side. ${ORDER}`,
+      `Solve ${moved(cs, false)} by graphing. Subtract the right side from both sides of the equation. Keep the original coefficient of x². Graph y equal to the new left side. ${ORDER}`,
       [
         ["y-intercept of the graph", cs[2]],
         ["y-coordinate of the vertex", evaluate(cs, (p + r) / 2)],
