@@ -28,10 +28,12 @@ function key({ answer }: IndependentLesson["questions"][number]) {
 }
 const work = (course: Course) => INDEPENDENT_MODULES[course][0][slug];
 
-async function classroom(course: Course) {
+async function classroom(course: Course, unit = 1, lesson = 1) {
   const { ctx, rows, tables } = fixture();
   await seedMetadata(ctx, course);
-  await seedModule(ctx, course, 1);
+  await seedModule(ctx, course, unit);
+  const lessonSlug = `module-${unit}-lesson-${lesson}`;
+  const questions = INDEPENDENT_MODULES[course][unit - 1][lessonSlug].questions;
   rows("profiles").push({ _id: student, role: "student" }, { _id: other, role: "student" });
   const access = vi.fn(async (_fn: unknown, { profileId }: { profileId: string }) =>
     profileId === student ? [{ courseKey: course, status: "active" }] : [],
@@ -39,10 +41,10 @@ async function classroom(course: Course) {
   const scope = { ...ctx, runQuery: access, scheduler: { runAfter: vi.fn() } };
   assigned.mockResolvedValue(new Map(rows("lessons").map((l) => [l._id, new Set(["t"])])));
   const activity = rows("activities").find(
-    (a) => a.stableActivityId === `math.${course}.lesson.1.1.independent`,
+    (a) => a.stableActivityId === `math.${course}.lesson.${unit}.${lesson}.independent`,
   )!;
   const get = (profileId = student) =>
-    call(getLesson, scope, { courseKey: course, lessonSlug: slug, profileId }) as Promise<{
+    call(getLesson, scope, { courseKey: course, lessonSlug, profileId }) as Promise<{
       phases: { title: string }[];
       independent: {
         activityId: string;
@@ -67,7 +69,7 @@ async function classroom(course: Course) {
         attemptNumber: attempt,
         mode: "independent_practice",
         answers: Object.fromEntries(
-          work(course).questions.map((q) => [q.id, wrong.includes(q.id) ? "wrong" : key(q)]),
+          questions.map((q) => [q.id, wrong.includes(q.id) ? "wrong" : key(q)]),
         ),
       }),
     }) as Promise<{ score: number; maxScore: number; receipt: Record<string, unknown> }>;
@@ -132,6 +134,61 @@ it.each(["im1", "im2"] as const)(
     const once = structuredClone(tables);
     expect(await seedModule(ctx, course, 1)).toEqual([]);
     expect(tables).toEqual(once);
+  },
+);
+
+it.each([
+  [
+    "im1",
+    6,
+    5,
+    "q3",
+    "3. You want to graph 6x − 2y > 8. First solve the inequality for y. Enter an inequality with y alone on one side.",
+  ],
+  [
+    "im2",
+    8,
+    2,
+    "q3",
+    "3. Each option shows three points of a function. Which function is nonlinear?",
+  ],
+  [
+    "im2",
+    12,
+    9,
+    "q2",
+    "2. A club sells n cakes. Its income is R(n) = 15n dollars. Its cost is C(n) = 6n + 45 dollars. The profit is (R − C)(n). Write the profit as a simplified expression.",
+  ],
+] as const)(
+  "updates only the published %s %i.%i Independent exercise and accepts another attempt",
+  async (course, unit, lesson, field, label) => {
+    const { ctx, activity, rows, tables, get, submit } = await classroom(course, unit, lesson);
+    expect(await submit([field])).toMatchObject({ score: 3, maxScore: 4 });
+    const current = structuredClone(activity.props);
+    const earlier = structuredClone(current) as { fields: { id: string; label: string }[] };
+    earlier.fields.find((f) => f.id === field)!.label = label;
+    activity.props = { ...earlier, prompt: "Use the table on page 4." };
+    const edited = structuredClone(tables);
+    expect(await seedModule(ctx, course, unit)).toEqual([
+      `Existing lesson does not match ${course}/module-${unit}-lesson-${lesson}. It was not updated.`,
+    ]);
+    expect(tables).toEqual(edited);
+
+    activity.props = earlier;
+    await expect(submit([], { attempt: 2 })).rejects.toThrow("lesson_practice_changed");
+    expect(await seedModule(ctx, course, unit)).toEqual([]);
+    expect((await get()).independent).toMatchObject({ activityId: activity._id, props: current });
+    expect(rows("activity_submissions")).toEqual(edited.activity_submissions);
+    expect(rows("student_progress")).toEqual(edited.student_progress);
+    const upgraded = structuredClone(tables);
+    expect(await seedModule(ctx, course, unit)).toEqual([]);
+    expect(tables).toEqual(upgraded);
+    expect(await submit([], { attempt: 2 })).toMatchObject({
+      score: 4,
+      receipt: { attemptNumber: 2, comparison: { firstScore: 3, currentScore: 4 } },
+    });
+    expect(rows("activity_submissions")).toHaveLength(2);
+    expect(rows("activity_submissions")[0]).toEqual(edited.activity_submissions[0]);
   },
 );
 

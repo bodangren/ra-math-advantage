@@ -19,6 +19,7 @@ import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import * as im1 from "./im1/catalog";
 import * as im2 from "./im2/catalog";
 import previous from "./previous-lesson-text.json";
+import previousPracticeText from "./previous-practice-text.json";
 import { OBJECTIVE_POLICIES } from "./im2/objective_policies";
 import type { PhaseType } from "./types";
 
@@ -219,13 +220,20 @@ async function updateLesson(
     return problem;
   const { phases, phase: checkpointPhase, version } = published;
   const independent = await findIndependentWork(ctx, existing, phases);
-  // Keep a detached activity or an edited question for review. The grader requires the same public question.
   if (
     phases.length !== row.phases.length + (independent ? 2 : 1) ||
-    independent?.activity._id !== priorIndependent?._id ||
-    (independent && !currentLessonPractice(independent.activity))
+    independent?.activity._id !== priorIndependent?._id
   )
     return problem;
+  if (independent && !currentLessonPractice(independent.activity)) {
+    // Replace only the earlier published exercise. Keep its ID, attempts and progress.
+    const previousText = (previousPracticeText as Record<string, object>)[name];
+    const work = independentLesson(courseKey, row.slug);
+    if (!previousText || !work) return problem;
+    const props = independentProps(work);
+    if (text(independent.activity.props) !== text({ ...props, ...previousText })) return problem;
+    await ctx.db.patch(independent.activity._id, { props, updatedAt: Date.now() });
+  }
   const props = checkpoint(courseKey, row.slug);
   if (!("prompt" in prior.props) || prior.props.prompt !== props.prompt)
     await ctx.db.patch(prior._id, { props, updatedAt: Date.now() });
