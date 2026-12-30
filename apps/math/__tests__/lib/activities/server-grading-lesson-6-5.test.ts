@@ -91,7 +91,7 @@ describe("Lesson 6.5 server grading", () => {
     const k = Math.log(675 / 80) / 30;
     const result = grade(1, "independent", {
       ...responses(1, "independent"),
-      "independent-7a-k": k,
+      "independent-7a-k": k.toFixed(9),
       "independent-7a-model": "A(t)=80e^(ln(675/80)*t/30)",
       "independent-7b-equation": "6000=80e^((ln(675/80)/30)t)",
       "independent-7b-time": (Math.log(6000 / 80) / k).toFixed(4),
@@ -122,7 +122,7 @@ describe("Lesson 6.5 server grading", () => {
   it("accepts exact half-life equations and substitutions in both modes", () => {
     const guided = grade(2, "guided", {
       ...responses(2, "guided"),
-      "guided-3-k": Math.log(2) / 32,
+      "guided-3-k": (Math.log(2) / 32).toFixed(10),
       "guided-3-model": "y=5e^(-ln(2)*t/32)",
       "guided-3-amount-equation": "y=5e^(-ln(2)*100/32)",
       "guided-3-amount": (5 * 0.5 ** (100 / 32)).toFixed(4),
@@ -131,12 +131,23 @@ describe("Lesson 6.5 server grading", () => {
     const independent = grade(2, "independent", {
       ...responses(2, "independent"),
       "independent-6a-half-life-equation": "1/2=e^(-48.8k)",
-      "independent-6a-k": Math.log(2) / 48.8,
+      "independent-6a-k": (Math.log(2) / 48.8).toFixed(11),
       "independent-6a-model": "y=50e^(-ln(2)*t/48.8)",
       "independent-6c-substitution": "y=50e^(-ln(2)*0.8/48.8)",
       "independent-6c-amount": (50 * 0.5 ** (0.8 / 48.8)).toFixed(4),
     });
     expect(independent.score).toBe(independent.maxScore);
+  });
+
+  it("requires rounded rates in the decimal fields even when the model uses the exact rate", () => {
+    for (const [number, mode, part, rate] of [
+      [1, "independent", "independent-7a-k", Math.log(675 / 80) / 30],
+      [2, "guided", "guided-3-k", Math.log(2) / 32],
+      [2, "independent", "independent-6a-k", Math.log(2) / 48.8],
+    ] as const) {
+      const result = grade(number, mode, { ...responses(number, mode), [part]: String(rate) });
+      expect(result.score).toBe(result.maxScore! - 1);
+    }
   });
 
   it("states the precision for each half-life rate and checks the last digit", () => {

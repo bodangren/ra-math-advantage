@@ -120,7 +120,7 @@ Use e^(...) for powers and ln(...) for logarithms. Write coefficients next to e.
           exact.map((value) => "k=" + value),
         ),
         field(row[2].id, "Rate k per minute to nine decimal places", {
-          value: k,
+          value: Number(decimal),
           tolerance: 5e-10,
         }),
         field(

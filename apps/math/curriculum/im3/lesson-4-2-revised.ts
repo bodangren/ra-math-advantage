@@ -445,6 +445,7 @@ Both compositions are identity functions on their physical domains. Therefore, $
       ],
     },
     independent: {
+      caseSensitive: true,
       prompt: String.raw`For a trapezoid with fixed bases, let $B=a+b>0$. Its area is $A(h)=\frac{Bh}{2}$ for a nonnegative height. Test the proposed inverse $H(A)=2A-B$. Simplify both compositions. Give the output of $H$ at zero area and decide whether it can be a physical height. Then give the correct inverse formula and its domain.`,
       fields: [
         polyField("area-after-height", "Expanded composition A(H(A))", "BA-B^2/2"),

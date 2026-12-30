@@ -103,6 +103,7 @@ it.each([
       ...[30.9, 31].flatMap((t) => [aAt(t).toFixed(3), bAt(t).toFixed(3)]),
     ]);
     expect(props.fields!.map((f) => f.label).join(" ")).toContain(String(target));
+    expect(missed({ [ids[2]]: String(k) })).toEqual([ids[2]]);
     const decimal = a + "e^(" + rate + "t)";
     expect(
       missed({
