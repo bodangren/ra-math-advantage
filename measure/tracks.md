@@ -3,6 +3,7 @@
 [Completed tracks](./completed-tracks.md)
 
 - [~] **Track: Mastery Advantage Foundation** — **IN PROGRESS** (2026-12-28)
+   On 30 December, Daniel authorized the high school Git merge and push. The [archive](./completed-tracks.md) now includes the integrated IM3 review. Production changes still require approval.
    [Review 11](./tracks/mastery-advantage-foundation_20261228/codex-review-11.md) approved all four courses for the classes of 4 January 2027. The [plan](./tracks/mastery-advantage-foundation_20261228/plan.md#class-approval-for-4-january-2027) lists the corrections, six maintenance items and remaining school checks. Curriculum approval and production release remain open.
    The local school app uses the choices on each question to calculate proficiency. Daily Practice checks an alternative method before it assigns repair. The teacher must still approve the proposed links.
    In the class closure test, all 463 objectives stayed in both reports after each of the four courses closed. The parent report reads one history for all courses. The teacher can follow a lesson standard to the lesson and its objectives.
@@ -548,9 +549,6 @@ becomes the seed of Track E (see those entries below).
 
 - [~] **Precalculus Complete Review (2026-09-07)** — 44 local corrections verified. PC-43 needs the hosted target. Integration of overlapping changes remains open. See `remediation.md`.
   *Link: [./tracks/precalculus-complete-review_20260907/](./tracks/precalculus-complete-review_20260907/)*
-
-- [~] **IM3 Complete Review (2026-09-07)** — All 38 local corrections verified. Integration commits remain pending because concurrent work overlaps the same files. See `fixes.md`.
-  *Link: [./tracks/im3-complete-review_20260907/](./tracks/im3-complete-review_20260907/)*
 
 - [~] **Danielson Review (2026-09-07)** — Confirmed app and curriculum defects corrected. Eight source TLAC videos added. Admin effectiveness assessment is complete; see `admin-effectiveness.md`. Get Better Faster source location is pending. School-policy decisions remain open. See `fixes.md`.
   *Link: [./tracks/danielson-review_20260907/](./tracks/danielson-review_20260907/)*

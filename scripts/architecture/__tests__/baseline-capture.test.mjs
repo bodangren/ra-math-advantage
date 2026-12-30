@@ -6,7 +6,7 @@ import { captureArchitectureBaseline } from "../baseline-capture.mjs";
 
 const REPO_ROOT = new URL("../../../", import.meta.url);
 const BASELINE_URL = new URL(
-  "../../../measure/tracks/monorepo-architecture-contracts_20260710/architecture-baseline.json",
+  "../../../measure/archive/monorepo-architecture-contracts_20260710/architecture-baseline.json",
   import.meta.url,
 );
 
