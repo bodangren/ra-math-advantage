@@ -1747,6 +1747,49 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math release rehearsal
+
+Claude Code approved `9204597fa`. Claude Code owns the release. Daniel authorized one push and one reviewed deployment after a verified backup. Use the [release procedure](./bm2-release.md). No hosted operation ran in this rehearsal.
+
+- [x] Import the unchanged 30 December archive before the schema. All 1,828 records matched. No document failed validation. The new schema added 16 empty tables.
+- [x] `cc8f0a333`. Correct publication. The first attempt refused the unmapped version 1 notebook and wrote nothing. Keep the original activity separate from the mapped pilot. Keep the guard for a mapped pilot. Verify a second publication with no writes.
+- [x] Verify one synthetic teacher, three blocked demo accounts, 25 enrollments, Lesson 1.1, a workbook, manual grading, a test, a retest, both scores and a password reset. Verify a fresh restore and replacement under the new schema.
+- [x] `9d1de2223`. Enable manual grading. Remove the local database client from the classroom layout. Exclude developer routes from the release archive. Check both server markers and client assets. Check the Worker package with the offline Wrangler dry run.
+- [~] Submit the final local checks for review. Verify the Workers account subdomain before release. Keep the site off until the operator confirms the target, backup and secrets.
+
+#### Business Math release settings
+
+| Name | Place and secrecy | Required value or source | If missing or wrong |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_CONVEX_URL` | Build and Worker, public | `https://quiet-swan-141.convex.cloud`, in Wrangler configuration | Without a URL the server falls back to a local address. |
+| `CONVEX_URL` | Worker, public | Leave unset. It overrides the public URL. | The configured public URL applies. A stale override sends requests to the wrong backend. |
+| `AUTH_JWT_SECRET` | Worker secret | Use a new random signing secret in the same upload. Business Math still uses signed sessions. | Production sign-in fails without it. Rotation ends old sessions. |
+| `CONVEX_DEPLOY_KEY` | Worker secret | New production key scoped to `quiet-swan-141`. Get it from the Convex project settings. | Internal server calls fail without the correct key. Revoke the March key only after verification. |
+| `CONVEX_DEPLOYMENT` | Operator shell, public selector | `prod:quiet-swan-141`. The March Worker secret with this name is unused. | The command can select the wrong project. Never use a Worker setting to select the command target. |
+| `DATABASE_URL`, `DIRECT_URL` | Obsolete Worker secrets | No value required. No PostgreSQL connection is used. | No effect. Retire obsolete bindings separately after checking ownership. |
+| `BM2_WORKBOOK_PROVIDER` | Worker, public | Explicit `manual` | Missing selects OpenRouter. Do not rely on a missing key to select manual grading. |
+| `OPENAI_API_KEY`, `OPENROUTER_API_KEY` | Worker secrets | Leave both absent. No model setting is needed. | Model calls are unavailable. An OpenRouter key can enable other feedback features. |
+| `BM2_SKILL_REVIEWS`, `BM2_PRACTICE_TESTS` | Worker, public | Leave absent. Never set to `enabled` for this release. | Both optional features stay off. Ordinary progress and grades remain available. |
+| `NODE_ENV` | Production build, public | Production, set by the build. Do not override in the Worker. | A development build can enable demo features. |
+| `NEXT_PUBLIC_SITE_URL` | Planned Worker setting, public | The app does not consume it. Verify the actual address in Cloudflare. | No effect on the current Worker. The address comes from the account subdomain and Worker name. |
+| `BM2_SEED_DEMO` | Convex, public | Leave absent. No demo password settings are necessary. | Absent disables the demo seed. Setting it to `true` blocks setup. |
+| `BM2_SCHOOL_NAME`, `BM2_TEACHER_USERNAME` | Temporary Convex settings, private identifiers | Daniel supplies both during setup. | Blank or invalid input stops setup. |
+| `BM2_TEACHER_PASSWORD` | Temporary Convex secret | Daniel enters it at the hidden prompt. Remove all three settings on exit. | Missing or invalid input stops setup. |
+| `workers_dev`, `preview_urls` | Worker configuration, public | `true`, `false` on release. Both `false` on shutdown. | Wrong settings can leave the site off or expose previews. |
+| `ASSETS`, `nodejs_compat` | Worker binding and compatibility flag, public | Use the generated configuration with the client directory and compatibility date `2026-03-12`. | Missing client assets or runtime support can break pages and sign-in. |
+
+The operator needs authenticated local Convex and Cloudflare command-line sessions. No runtime OAuth token is necessary. Rotate both March secrets before school use because their distribution and custody are unverified. The dates alone do not prove compromise. If a new key needs separate approval, keep the site off.
+
+#### Release rehearsal observations
+
+The backup has 22 table definitions and no file payloads. Compare every document by table and document ID, and compare definitions by table name and number. Ignore row order. No original document disappeared. The two original progress rows, demo profiles, demo organization, old version records, phases, sections and links matched exactly. The publisher updated 89 lesson summaries, 85 standard descriptions and three question texts in two activities. The keys stayed unchanged. Setup disabled three credentials and changed their update times. It preserved the hashes.
+
+One clean local run took 558 ms for import and 1,304 ms for schema and functions. Publication used 0.305 s on the backend. Convex recorded 1,706,061 bytes and 1,995 documents read, 2,479,630 bytes and 1,943 documents written, and 7,893 index rows written. The repeat used 0.205 s, read 2,656,118 bytes and 3,586 documents and wrote nothing. Both completed in one mutation without a retry. These are observed usage figures. Hosted timing can differ.
+
+After publication there were 3,595 documents, 101 lessons, 190 versions, 968 phases and 1,800 sections. After the school test there were 3,702 documents. Both workbook decisions were manual. A second empty backend restored all 1,828 records in 506 ms. Replacing the upgraded data took 885 ms. Only the 16 additional empty tables remained. The first release has no verified safe Worker rollback. Disable the site on failure.
+
+The initial client build had the unused local Convex fallback and developer routes. The release build omits them. The only remaining local literal is a framework URL parser base. It extracts a pathname. The local Worker refused nonlocal outbound requests. Do not use a direct unfiltered build as the release artifact.
+
 ### Business Math teacher retests and returning tabs
 
 Claude Code accepted package 3 at `9a6e49814` with a tab correction. Daniel requested teacher retests on 30 December. Use manual grading. Keep mastery tracking, practice tests and AI grading off. Leave BMP-19 open for Daniel. Keep the published questions, timing and default limits.
@@ -1756,7 +1799,7 @@ Claude Code accepted package 3 at `9a6e49814` with a tab correction. Daniel requ
 - [x] `6941d252f`, `3fcf21d1f`. Open one part from the unit gradebook. Show the last two results. Start a blank retest in the lesson. Keep all submitted work and completed progress. Test both gradebooks, class errors and skill evidence.
 - [x] Challenge the changes independently. Correct the focus loss after two failed checks. Keep the lesson inaccessible by keyboard during an account change. Keep a prior pass on reload. Protect assessment evidence. Handle an ungraded workbook after a transfer.
 - [x] Check the signed-in local Worker at 390 and 1,366 pixels. Use the keyboard. Retest the three Unit 1 tiers separately. Fail two Unit 2 attempts and one retest. Pass the next retest. Grade three workbooks manually and retest the fourth. Complete the lesson. Verify that a later 0/7 replaces 7/7 and the lesson stays complete after reload.
-- [~] Run the final checks in sequence on the submission commit. Report the results to Claude Code. Wait for approval before package 4.
+- [x] Claude Code approved the retest and tab correction at `9204597fa`. All 4,067 tests passed.
 
 #### Teacher and student instructions
 

@@ -1,0 +1,178 @@
+# Business Math first release
+
+Claude Code runs the operator steps once. Daniel runs step 4. Use a private interactive Bash terminal with shell tracing and session recording off. Stop on any failed command or different result. Keep students out until step 6 passes. Do not use the old GitHub workflow.
+
+## 1. Verify the target and backup
+
+Confirm the approved local master commit and the Cloudflare account `0f8cef508e69d2446315a1c80042da20`. In Workers & Pages, open **bus-math-v2 → Settings → Domains & Routes**. Confirm that workers.dev and previews are off and that no custom route exists. Copy the account subdomain. Stop if the full address does not match the disabled domain.
+
+```bash
+set -eo pipefail
+set +x
+unset PYTHONOPTIMIZE
+BACKUP="$HOME/Backups/bus-math-v2/live-2026-12-30-before-release.zip"
+unzip -tq "$BACKUP"
+printf 'Account subdomain only: '
+read -r SUB
+[[ "$SUB" =~ ^[a-z0-9-]+$ ]]
+SITE="https://bus-math-v2.$SUB.workers.dev"
+printf '%s\n' "$SITE"
+```
+
+Expect no archive errors. Confirm a write freeze on `quiet-swan-141` since this verified backup. Expect 89 version 1 lessons, three demo accounts, two progress rows, no classes and no submissions. If data changed, stop. Take and verify a fresh full backup first. Check the [settings](./plan.md#business-math-release-settings).
+
+## 2. Build and check before the push
+
+Start at the repository root. Stop if the workspace has unrelated changes. Keep the values of `ROOT`, `D` and `SITE` for recovery if the shell exits. Build only the approved commit with the installed lockfile dependencies. Omit local settings and the developer pages.
+
+```bash
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+test "$(git branch --show-current)" = master
+test -z "$(git status --porcelain)"
+git fetch origin
+git merge-base --is-ancestor origin/master HEAD
+git merge-base --is-ancestor 472fd719 HEAD
+TAG=$(git rev-parse --short HEAD)
+B=apps/bus-math-v2
+(cd "$B" && npm run typecheck && CI=true npm test -- --maxWorkers 2 --testTimeout 60000)
+D=$(mktemp -d /private/tmp/bm-launch.XXXXXXXX)
+git archive HEAD "$B" package.json package-lock.json tsconfig.json |
+  tar -x -C "$D" --exclude="$B/app/dev" --exclude="$B/app/(dev)" --exclude="$B/app/api/dev" -f -
+for x in packages node_modules "$B/node_modules"; do ln -s "$ROOT/$x" "$D/$x"; done
+printf 'Build directory %s\n' "$D"
+cd "$D/$B"
+C=../../node_modules/.bin/convex
+W=../../node_modules/.bin/wrangler
+T=quiet-swan-141
+unset CONVEX_DEPLOY_KEY CONVEX_DEPLOYMENT_TOKEN CONVEX_SELF_HOSTED_URL CONVEX_SELF_HOSTED_ADMIN_KEY CONVEX_URL OPENAI_API_KEY OPENROUTER_API_KEY
+export CONVEX_DEPLOYMENT="prod:$T"
+export NEXT_PUBLIC_CONVEX_URL="https://$T.convex.cloud"
+test ! -d app/dev
+test ! -d 'app/(dev)'
+test ! -d app/api/dev
+CI=true WRANGLER_SEND_METRICS=false npm run build
+python3 - <<'PY'
+import json, pathlib, re
+root = pathlib.Path('dist')
+cfg = json.loads((root/'server/wrangler.json').read_text())
+assert cfg['name']=='bus-math-v2' and cfg['workers_dev'] and not cfg['preview_urls']
+assert cfg['vars']['NEXT_PUBLIC_CONVEX_URL']=='https://quiet-swan-141.convex.cloud'
+assert cfg['vars']['BM2_WORKBOOK_PROVIDER']=='manual'
+chunks = [p.read_text() for p in (root/'server').rglob('*.js') if 'ssr' not in p.parts]
+matches = [s for s in chunks if 'Attempted to call a temporary Client Reference' in s]
+assert len(matches)==1 and all(x in matches[0] for x in ['Cannot handle action key','Cannot transport a detached buffer'])
+passwords = re.findall(r'password: "([^"]+)"',pathlib.Path('convex/seed.ts').read_text())
+passwords += re.findall(r'password: .*?\?\? "([^"]+)"',pathlib.Path('app/api/users/ensure-demo/route.ts').read_text())
+assert passwords
+for path in (root/'client').rglob('*'):
+    if not path.is_file(): continue
+    s = path.read_bytes().decode('utf8','ignore').replace('new URL(e,`http://localhost`)','')
+    assert not any(x in s for x in passwords), path
+    assert not re.search(r'(?i)AUTH_JWT_SECRET|CONVEX_DEPLOY_KEY|OPENAI_API_KEY|OPENROUTER_API_KEY|BM2_TEACHER_PASSWORD|sk-[\w-]{24,}|prod:[\w-]+\||BEGIN (?:RSA )?PRIVATE KEY|://(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])|/(?:dev/|blueprint-qa|api/dev/|api/test|__test|e2e/)',s), path
+print('D13 and client checks passed')
+PY
+"$W" deploy --dry-run --config dist/server/wrangler.json --tag "$TAG"
+```
+
+Expect both markers in one server chunk, the check message and a dry run with no upload. Check the compressed size against the account limit. The exception above is the framework's relative path parser. Stop for any other local URL.
+
+## 3. Push once and update Convex once
+
+Use the signed-in operator account. Check the production project and the settings before the push. Stop if the remote cannot fast-forward to the approved commit or if the target differs.
+
+```bash
+"$W" whoami
+"$C" login status
+test "$("$C" dashboard --prod --no-open)" = "https://dashboard.convex.dev/d/$T"
+"$C" env list --names-only --deployment "$T"
+```
+
+Check the account ID and absence of setup variables. Confirm that rotation of the two March secrets is authorized before proceeding. Refuse any target change. Stop unless both sign-ins and the exact production target passed.
+
+```bash
+git -C "$ROOT" push origin "$(git -C "$ROOT" rev-parse "$TAG"):refs/heads/master"
+"$C" deploy --codegen disable
+"$C" run seed:seedPublishedCurriculum --deployment "$T"
+```
+
+Expect the production deployment `quiet-swan-141`, then `seeded`, 101 lessons, 8 units and 13 capstone weeks. Check **Data → lesson_versions** in Convex. Expect 190 records. Stop on a schema error or a different count. Never run the demo seed. Do not add `--push` to a run command.
+
+## 4. Daniel only
+
+Enter the school name, teacher username and new teacher password at the three hidden prompts. Use a non-demo username. Use 8–255 characters with a letter and a number. Avoid outer spaces. Never put a value in a command, chat, file or log. Use the whole block. A bare Convex prompt can show input while you type.
+
+```bash
+(
+  set +x
+  unset bm_value
+  trap 'for name in BM2_TEACHER_PASSWORD BM2_TEACHER_USERNAME BM2_SCHOOL_NAME; do "$C" env remove "$name" --deployment "$T" || echo "Check removal of $name"; done' EXIT
+  for name in BM2_SCHOOL_NAME BM2_TEACHER_USERNAME BM2_TEACHER_PASSWORD; do
+    IFS= read -r -s -p "$name: " bm_value </dev/tty
+    printf '\n' >&2
+    test -n "$bm_value"
+    builtin printf '%s' "$bm_value" | "$C" env set "$name" --deployment "$T"
+    unset bm_value
+  done
+  "$C" run seed:createFirstTeacher --deployment "$T"
+)
+"$C" env list --names-only --deployment "$T"
+```
+
+Expect one successful setup with a null result. Check that all three temporary names are absent. If setup fails, inspect account state first. Do not delete accounts or repeat a successful setup.
+
+## 5. Enable the Worker
+
+Run the complete pipeline together to rotate both March secrets during the single upload. Never run the key command alone. The signing secret is generated in memory. Keep tracing off. Do not run a separate secret upload.
+
+```bash
+"$C" deployment token create "bm-$TAG" --deployment "$T" | python3 -c '
+import json,secrets,sys
+k=sys.stdin.read().strip()
+assert k.startswith("prod:quiet-swan-141|")
+print(json.dumps(dict(CONVEX_DEPLOY_KEY=k,AUTH_JWT_SECRET=secrets.token_urlsafe(48))))
+' | "$W" deploy --config dist/server/wrangler.json --tag "$TAG" --secrets-file /dev/stdin
+```
+
+Expect the exact `$SITE` from step 1. The generated configuration enables workers.dev and disables previews. Stop on a different URL or a deployment error. Do not restore an older Worker.
+
+## 6. Smoke test before class
+
+```bash
+SITE="$SITE" node --input-type=module <<'JS'
+async function smoke(path, marker) {
+  for (let n=0; n<3; n++) {
+    try {
+      const r=await fetch(process.env.SITE+path,{redirect:"manual",signal:AbortSignal.timeout(10000)})
+      if (r.status===200 && (await r.text()).includes(marker)) return console.log(path,200)
+    } catch {}
+    if(n<2) await new Promise(resolve=>setTimeout(resolve,5000))
+  }
+  throw Error(path)
+}
+await smoke("/","Build business models")
+await smoke("/auth/login","Sign in")
+JS
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$SITE/api/users/ensure-demo"
+```
+
+Expect 200 on both pages and 403 on demo provisioning. Daniel signs in privately. Use **Bulk Import** to create two synthetic students before the real roster. Keep their account cards private. Use separate browser profiles. Complete Lesson 1.1. Submit the Lesson 1.8 workbook. Check that the teacher sees pending work and can enter a manual grade. Fail the Unit 2 test quiz twice. Open one retest in Lesson 11 from the unit gradebook. Pass it. Check both scores. Reset one student password. Check that only the new password works. Deactivate both test accounts. Stop on any failure. After success revoke the superseded key, check sign-in again and record the commit, Worker version and smoke results. Remove the temporary build.
+
+## Failure and recovery
+
+Keep the site off on any failed check. If the Worker upload started, disable both routes immediately from the temporary folder. Verify the disabled state in Cloudflare. If the command fails, disable both in **Domains & Routes**.
+
+```bash
+cd "$D"
+printf '%s\n' '{"name":"bus-math-v2","workers_dev":false,"preview_urls":false}' > off.json
+"$ROOT/node_modules/.bin/wrangler" triggers deploy --config "$D/off.json"
+cd "$D/$B"
+```
+
+If a transaction failed before any data changed, keep the data. If a restore is necessary, confirm the target and the write freeze. Stop if any real work arrived after the backup. Preserve a fresh export and get Daniel's decision first. The following command discards all later writes.
+
+```bash
+"$C" import --deployment "$T" --replace-all "$BACKUP"
+```
+
+Confirm the replacement only for `quiet-swan-141`. Expect 1,828 original records, both progress rows, no classes or submissions and empty new tables. The restore also returns the original demo credentials. It does not restore code or environment settings. Clear setup variables. Keep the Worker off until a corrected release passes review. Remove only the temporary build after verification with `cd "$ROOT" && rm -rf -- "${D:?}"`.
