@@ -1666,7 +1666,14 @@ export function Lesson11PracticeActivity({
         ? undefined
         : answerExample(field.label, prompt);
     const exampleId = `${id}-example-${field.id}`;
-    return choices ? (
+    // A previous text answer may not match any value in the new radio or select options.
+    const options = graphChoices ?? field.options;
+    const savedText = receipt && answers[field.id];
+    const showText =
+      savedText &&
+      options &&
+      !options.some((choice) => (graphChoices ? choice.toLowerCase() : choice) === savedText);
+    return choices && !showText ? (
       <fieldset
         key={field.id}
         aria-invalid={invalid(field.id)}
@@ -1712,7 +1719,14 @@ export function Lesson11PracticeActivity({
         <label className="block font-medium" htmlFor={`${id}-${field.id}`}>
           <MathText text={field.label} />
         </label>
-        {field.options ? (
+        {showText ? (
+          <output
+            id={`${id}-${field.id}`}
+            className="block whitespace-pre-wrap [overflow-wrap:anywhere]"
+          >
+            {savedText}
+          </output>
+        ) : field.options ? (
           <select
             id={`${id}-${field.id}`}
             className={inputClass}

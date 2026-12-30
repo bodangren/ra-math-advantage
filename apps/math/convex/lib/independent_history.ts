@@ -1,6 +1,7 @@
 import { im3Variant } from "./im3_practice";
 import { independentExtensions } from "../../curriculum/im3/independent-extensions";
 import exerciseChecks from "../../curriculum/im3/exercise-checks.json";
+import previousAnswers from "../../curriculum/im3/previous-answers.json";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { im3ExerciseSkill } from "../../lib/mastery/lesson-evidence";
 import { currentSkillId } from "../../lib/mastery/graph";
@@ -35,6 +36,7 @@ import {
 // Read a page of submitted work. A practice score never changes standard mastery.
 // Use the original assignment to validate the stored activity and its variant.
 const assignments: Readonly<Record<string, string>> = credit.assigned;
+const previousKeys: Record<string, Record<string, string | string[]>> = previousAnswers;
 const standards: Readonly<Record<string, { code: string; scope: string; plus?: boolean }[]>> =
   credit.standards;
 const independentId = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
@@ -438,27 +440,37 @@ export async function independentProgress(
           );
         };
         if (parts.some((part) => !grades.has(part))) return null;
-        // Earlier Lesson 5.1 records can have a valid asymptote result and a rejected
-        // shift such as "left 2 units". Verify one whole grading rule for the attempt.
+        // Some questions gained alternatives or changed from text to choices.
+        // Verify the entire attempt against one set of keys and one grading rule.
+        const earlierAnswers = previousKeys[lesson + "-" + example];
+        const earlier = earlierAnswers && {
+          ...practice,
+          fields: practice.fields.map((field) =>
+            Object.hasOwn(earlierAnswers, field.id)
+              ? {
+                  ...field,
+                  options: undefined,
+                  answer: earlierAnswers[field.id],
+                }
+              : field,
+          ),
+        };
+        const replays = (rule: Parameters<typeof gradeLesson11Practice>[3]) =>
+          agrees(gradeLesson11Practice(practice, data.answers, true, rule)) ||
+          (!!earlier && agrees(gradeLesson11Practice(earlier, data.answers, true, rule)));
         if (
           !agrees(current) &&
-          !agrees(gradeLesson11Practice(practice, data.answers, true, "divisionSign")) &&
-          !agrees(gradeLesson11Practice(practice, data.answers, true, "equationSides")) &&
+          !replays("divisionSign") &&
+          !replays("equationSides") &&
           // A step form can be correct today and have a saved miss from the previous rubric.
-          !agrees(gradeLesson11Practice(practice, data.answers, true, "stepForms")) &&
+          !replays("stepForms") &&
           // The previous rubric recognized full-width input but required the original text form.
-          !agrees(gradeLesson11Practice(practice, data.answers, true, "textForms")) &&
+          !replays("textForms") &&
           // A keyboard form can be correct today and have a saved miss under the earlier rubric.
-          !agrees(gradeLesson11Practice(practice, data.answers, true, "keyboard")) &&
-          !(
-            lesson === "5.1" &&
-            agrees(gradeLesson11Practice(practice, data.answers, true, "shiftText"))
-          ) &&
+          !replays("keyboard") &&
+          !(lesson === "5.1" && replays("shiftText")) &&
           // Only the radius counts for this step. Preserve earlier ratio grades.
-          !(
-            lesson === "9.2" &&
-            agrees(gradeLesson11Practice(practice, data.answers, true, "roundedRatio"))
-          )
+          !(lesson === "9.2" && replays("roundedRatio"))
         ) {
           // A former empty-set spelling miss gives no evidence either way.
           // Keep any other exercise in the lesson and leave the saved grade unchanged.

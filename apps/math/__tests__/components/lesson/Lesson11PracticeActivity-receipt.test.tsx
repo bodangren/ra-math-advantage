@@ -1222,6 +1222,37 @@ describe("lesson practice receipt", () => {
     }
   });
 
+  it("shows saved text that has no matching radio or select option", async () => {
+    const answers = { first: "negative time", second: "None" };
+    const load = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: { ...receipt, answers, readOnly: true } }));
+    try {
+      const restored = vi.fn();
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={[
+            { ...fields[0], options: ["The time from the start cannot be negative", "Other"] },
+            { ...fields[1], options: ["one", "none"] },
+          ]}
+          onSubmissionRestored={restored}
+          onSubmit={vi.fn()}
+        />,
+      );
+      expect(await screen.findByText("Result · Partly correct")).toBeVisible();
+      expect(screen.getByLabelText("First answer")).toHaveTextContent("negative time");
+      expect(screen.getByLabelText("Second answer")).toHaveTextContent("None");
+      expect(screen.queryByRole("radio")).toBeNull();
+      expect(screen.queryByRole("combobox")).toBeNull();
+      expect(restored).toHaveBeenCalledOnce();
+      expect(load).toHaveBeenCalledOnce();
+    } finally {
+      load.mockRestore();
+    }
+  });
+
   it("shows a saved grade without offering a correction when the exercise has changed", async () => {
     const load = vi
       .spyOn(globalThis, "fetch")

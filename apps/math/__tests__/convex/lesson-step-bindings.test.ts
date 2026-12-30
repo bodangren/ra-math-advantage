@@ -428,6 +428,41 @@ it("keeps a saved signed denominator miss and counts the next normalized fractio
   ]);
 });
 
+it.each([
+  ["4.6", 3, "independent-isolated", "2sqrt(x)=11", "independent-extraneous"],
+  ["4.6", 3, "independent-isolated", "-2sqrt(x)=-11", "independent-extraneous"],
+  ["7.6", 1, "independent-4-cleared-equation", "13y+52-12y-36=18", "independent-4-check-left"],
+] as const)(
+  "keeps the original step result in %s-%i after accepting %s = %s",
+  async (lesson, n, field, answer, miss) => {
+    const submit = await seededLesson(lesson);
+    expect(await submit(n, [field, miss], { [field]: answer })).toMatchObject([
+      { example: n, correct: 0 },
+    ]);
+  },
+);
+
+it("keeps unrelated progress on the earlier radical extension and validates its whole result", async () => {
+  const submit = await seededLesson("4.6");
+  await submit(3, ["independent-extraneous"]);
+  const id = "independent-isolated";
+  expect(await submit(10, [id], { [id]: "4sqrt(x)=30" })).toMatchObject([
+    { example: 3, correct: 1, nextCheck: { number: 1 } },
+  ]);
+  const invalid = await seededLesson("4.6");
+  await invalid(3, ["independent-extraneous"]);
+  expect(await invalid(10, [id], { [id]: "sqrt(x)=15/2" })).toBeUndefined();
+});
+
+it("does not give new step credit for a saved miss on a new choice in Lesson 7.6", async () => {
+  const submit = await seededLesson("7.6");
+  await submit(1);
+  const id = "independent-9-check";
+  expect(
+    await submit(2, [id], { [id]: "A denominator is zero, so the equation is undefined" }),
+  ).toMatchObject([{ example: 2, correct: 0, nextCheck: { number: 1 } }]);
+});
+
 it("keeps a saved miss after keyboard support and before equivalent answers", async () => {
   const submit = await seededLesson("4.6");
   const id = "independent-extraneous";
