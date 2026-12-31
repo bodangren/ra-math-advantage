@@ -90,12 +90,11 @@ production deploy of each app to the PM orchestrator as a deploy gate record.
 | math | `CONVEX_DEPLOY_KEY` | secret | `npx convex deployment token create --prod`, piped into `wrangler secret put`; only when the base track evidence keeps a no-user server call |
 | bm2 | `NEXT_PUBLIC_CONVEX_URL` | var (build and run) | `https://quiet-swan-141.convex.cloud` |
 | bm2 | `NEXT_PUBLIC_SITE_URL` | var | the workers.dev URL of the Worker |
-| bm2 | `BM2_WORKBOOK_PROVIDER` | var | Set `manual` until approval. Select `openai` for direct grading. Use `openrouter` only for an approved OpenRouter configuration. |
-| bm2 | `BM2_OPENAI_GRADING_MODEL` | var | Set the approved server model for direct workbook grading only. |
-| bm2 | `OPENAI_API_KEY` | secret | Use a new key from Daniel through a secret card for direct grading only. |
+| bm2 | `BM2_WORKBOOK_PROVIDER` | var | Keep `manual`. Use `openrouter` only after the next Convex version and classroom approval. |
+| bm2 | `BM2_SPREADSHEET_AI_FEEDBACK` | var | Leave unset. Only `true` permits legacy feedback in the new version. |
 | bm2 | `BM2_SKILL_REVIEWS` | var | Leave unset until the teacher approves the skill mappings, prerequisites, questions and answers. Then set `enabled`. |
 | bm2 | `OPENROUTER_API_KEY` | secret | Daniel supplies this key through a secret card for approved OpenRouter roles only. |
-| bm2 | `OPENROUTER_MODEL_STUDENT_TUTOR`, `OPENROUTER_MODEL_SPREADSHEET_EVAL`, `OPENROUTER_MODEL_ACCOUNTING_EVAL` | var | not set until Daniel agrees to the spend (D7); the planned values are in `openrouter-sdk-ai-layer_20261114` |
+| bm2 | `OPENROUTER_MODEL_STUDENT_TUTOR`, `OPENROUTER_MODEL_SPREADSHEET_EVAL`, `OPENROUTER_MODEL_ACCOUNTING_EVAL` | var | Leave unset until Daniel approves each role and the cost (D7). |
 | bm2 | `CONVEX_DEPLOY_KEY` | secret | as for the math app; only when the BM2 auth track evidence keeps a no-user server call |
 | danielson | none | — | static app |
 
@@ -159,13 +158,14 @@ variable on the Convex deployment; `CONVEX_CLOUD_URL` is a system variable of Co
   --prod` through a pipe into `npx wrangler secret put CONVEX_DEPLOY_KEY --name <worker>`.
   It never appears in a file, a log, or the terminal output. The track sets it only for an
   app that needs it (Runtime Variables).
-- **D7 Provider keys and models.** Obtain each approved key through a secret card.
+- **D7 Provider keys and models.** On 31 December 2026 Daniel selected OpenRouter for Business Math and high school math. Use Daniel’s own OpenAI key in OpenRouter (bring your own key, BYOK). Select an approved alias from `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`.
+  Use a secret card for the OpenRouter key only.
   Pipe it into the matching Worker secret. Keep keys out of files, client settings and logs.
   Require Daniel's approval of the model and spending before paid use. Trial approval covers
   only the agreed cases. Classroom use needs separate approval. Set the Business Math
-  workbook provider explicitly. An unset provider selects OpenRouter. Confirm the
+  workbook provider explicitly. The new version requires explicit approval settings. Confirm the
   [classroom checks](../graph-node-practice-program_20260907/bm2-classroom.md)
-  before enabling direct grading or skill reviews. Preserve manual grading during an outage.
+  before enabling preliminary grading or skill reviews. Preserve manual grading during an outage.
   A teacher must approve or override each proposal. Grade the live defense manually.
 - **D8 Smoke test:** for each app, `scripts/deploy/smoke.ts` requests each smoke path of the
   app config (`/` and `/auth/login` for the math app and BM2; `/` and one technique page for

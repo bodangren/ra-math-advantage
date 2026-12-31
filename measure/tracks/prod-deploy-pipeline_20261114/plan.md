@@ -142,10 +142,10 @@ _Story ref: spec.md#story-s3_
 - [ ] Task: S3 Deploy — the first BM2 deploy through the pipeline
     - [ ] Run `git merge-base --is-ancestor 472fd719 HEAD`. Confirm exit code 0 (spec D13). If it fails, stop.
     - [ ] Confirm the production data recovery procedure. Verify that the current Business Math update preserves prior work on an isolated copy. Keep the Worker offline during setup.
-    - [ ] Check the Business Math variables in the spec. Set `BM2_WORKBOOK_PROVIDER=manual` until Daniel approves classroom grading. After approval, use `openai` and the approved `BM2_OPENAI_GRADING_MODEL` for direct grading. Keep other OpenRouter roles separate.
+    - [ ] Check the Business Math variables in the spec. Set `BM2_WORKBOOK_PROVIDER=manual` until Daniel approves classroom grading. After the Convex update and approval, use `openrouter` and the approved `OPENROUTER_MODEL_SPREADSHEET_EVAL`. Keep other OpenRouter roles separate.
     - [ ] Keep `BM2_SKILL_REVIEWS` unset until the teacher approves the review content and skill mappings. Verify the prerequisite links. Set `enabled` only after approval.
     - [ ] Set `NEXT_PUBLIC_SITE_URL` in `apps/bus-math-v2/wrangler.jsonc` to the workers.dev URL of `bus-math-v2` that S1 recorded. Commit: `chore(bm2): set the site URL of the Worker`.
-    - [ ] Use a secret card to set a new `OPENAI_API_KEY` on `bus-math-v2` for approved direct grading. Set `OPENROUTER_API_KEY` only for approved OpenRouter roles. Check the secret names without reading the values.
+    - [ ] Follow [D7](./spec.md) for both apps. Keep Daniel’s OpenAI key in OpenRouter. Set `OPENROUTER_API_KEY` only for approved roles. Check the secret names without reading the values.
     - [ ] If "Runtime Variables" keeps `CONVEX_DEPLOY_KEY` for BM2, pipe a new deploy key into `npx wrangler secret put CONVEX_DEPLOY_KEY --name bus-math-v2`.
     - [ ] If the Worker `bus-math-v2` holds `AUTH_JWT_SECRET`, run `npx wrangler secret delete AUTH_JWT_SECRET --name bus-math-v2`.
     - [ ] Run `npm run deploy:app -- bm2`. Check the server markers before Convex deployment (D13). If existing documents block the schema, stop. Follow D10. Keep all prior work. The first `npx wrangler deploy --tag <short SHA of HEAD>` turns workers.dev on again (spec D13). If the smoke test fails, the command rolls back only to a version with a fixed tag; if none exists, it turns workers.dev OFF. Record the Worker version, its tag, and the smoke result.

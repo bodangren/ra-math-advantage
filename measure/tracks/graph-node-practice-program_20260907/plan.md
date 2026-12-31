@@ -1747,6 +1747,16 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math preliminary grading test
+
+On 31 December Daniel selected OpenRouter with his own OpenAI key for both math apps. Compare `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Manual grading stays on. Daniel has not approved spending.
+
+- [x] `f5b9f593c` prepares the [comparison](./bm2-grading-test.md) for three models and three Unit 1 workbooks. The public prices required 45 cents of the US$1 limit. Simulated responses verified the request limits, strict output, billing checks and stop conditions.
+- [x] Prepare the [independent scoring sheet](./bm2-grading-sheet.md). Check teacher failure messages. Require separate approval settings for legacy feedback. Keep all other AI roles off.
+- [x] `f5b9f593c` saves the served model on each new proposal. Older attempts remain readable. Wait for the next Convex version before classroom use.
+- [x] `e1749d2c8` reads the published phases concurrently and reads the activity sections once. The curriculum query already reads lesson versions concurrently. Verify hosted timing after the next approved Convex update.
+- [ ] Daniel scores the three workbooks independently. Wait for spending approval and private key setup. Check the actual cost and quality before a separate classroom decision.
+
 ### Business Math after release
 
 Claude Code reported that all 101 lessons went live on 30 December at `3e598539e`. Work locally. Keep the curriculum unchanged.
@@ -1756,7 +1766,7 @@ Claude Code reported that all 101 lessons went live on 30 December at `3e598539e
 - [x] `accc869c3` omits gradebook fractions without possible points.
 - [x] `a7d4408af` hides preliminary grading controls in manual mode.
 - [x] Local Chrome verified both roles and browser history. It showed a second warning after confirmation. Register the shared handler before editable work loads. See the Git note on the correction for the final checks. No Convex change is necessary. Keep all publication steps out of this update.
-- [ ] Claude Code reviews the update. After any approved Worker update, close or reload all older tabs before students share computers.
+- [x] Claude Code approved and released `5afd3f38a`. Only the Worker changed.
 
 ### Business Math publication timeout
 
@@ -1787,8 +1797,8 @@ Claude Code approved `9204597fa`. Claude Code owns the release. Daniel authorize
 | `CONVEX_DEPLOY_KEY` | Worker secret | New production key scoped to `quiet-swan-141`. Get it from the Convex project settings. | Internal server calls fail without the correct key. Revoke the March key only after verification. |
 | `CONVEX_DEPLOYMENT` | Operator shell, public selector | `prod:quiet-swan-141`. The March Worker secret with this name is unused. | The command can select the wrong project. Never use a Worker setting to select the command target. |
 | `DATABASE_URL`, `DIRECT_URL` | Obsolete Worker secrets | No value required. No PostgreSQL connection is used. | No effect. Retire obsolete bindings separately after checking ownership. |
-| `BM2_WORKBOOK_PROVIDER` | Worker, public | Explicit `manual` | Missing selects OpenRouter. Do not rely on a missing key to select manual grading. |
-| `OPENAI_API_KEY`, `OPENROUTER_API_KEY` | Worker secrets | Leave both absent. No model setting is needed. | Model calls are unavailable. An OpenRouter key can enable other feedback features. |
+| `BM2_WORKBOOK_PROVIDER` | Worker, public | Explicit `manual` | The live version can select OpenRouter if unset. The next version defaults to manual. |
+| `OPENAI_API_KEY`, `OPENROUTER_API_KEY` | Worker secrets | Leave both absent. Use only the OpenRouter secret after approval. | Model calls are unavailable. An OpenRouter key can enable other feedback features. |
 | `BM2_SKILL_REVIEWS`, `BM2_PRACTICE_TESTS` | Worker, public | Leave absent. Never set to `enabled` for this release. | Both optional features stay off. Ordinary progress and grades remain available. |
 | `NODE_ENV` | Production build, public | Production, set by the build. Do not override in the Worker. | A development build can enable demo features. |
 | `NEXT_PUBLIC_SITE_URL` | Planned Worker setting, public | The app does not consume it. Verify the actual address in Cloudflare. | No effect on the current Worker. The address comes from the account subdomain and Worker name. |

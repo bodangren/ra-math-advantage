@@ -1,6 +1,6 @@
 # Business Math classroom acceptance
 
-Daniel requested classroom readiness and direct OpenAI grading on 21 December 2026. Keep the [workbook requirements](./bm2-workbook-scope.md) and [verified course](./bm2-implementation-verification.md). Use the full school year. Semester 1 has 18 to 20 weeks and 88 school days of planned lessons. Each of the eight units has seven days of instruction, three project days and one test day. Semester 2 has about 15 weeks before graduation. The capstone takes 13 of those weeks. Check the timetable before a schedule change. Keep files inside the app.
+On 31 December 2026 Daniel selected OpenRouter for Business Math and high school math. Use Daniel’s own OpenAI key in OpenRouter (bring your own key, BYOK). Select an approved alias from `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Keep the [workbook requirements](./bm2-workbook-scope.md) and [verified course](./bm2-implementation-verification.md). Use the full school year. Semester 1 has 18 to 20 weeks and 88 school days of planned lessons. Each of the eight units has seven days of instruction, three project days and one test day. Semester 2 has about 15 weeks before graduation. The capstone takes 13 of those weeks. Check the timetable before a schedule change. Keep files inside the app.
 
 ## Full-year pacing
 
@@ -36,9 +36,9 @@ The previous capstone was one 72-minute lesson. The new capstone has 13 weekly e
 
 ## Workbook model settings
 
-The server selects the provider with `BM2_WORKBOOK_PROVIDER`. Use `openai` for direct grading. Supply `OPENAI_API_KEY` through the runtime secret service. Set `BM2_OPENAI_GRADING_MODEL` to a model that supports [structured responses](https://developers.openai.com/api/docs/guides/structured-outputs). Leave the provider unset to retain the OpenRouter spreadsheet role. Use `manual` to disable model requests. The app never sends a failed request to another provider.
+Keep `BM2_WORKBOOK_PROVIDER=manual`. See the [31 December test procedure](./bm2-grading-test.md) for OpenRouter settings and approvals. Previous direct provider tests are historical.
 
-The server sends the assignment, locked values, rubric cells and their checks. It omits profile fields. Student explanations can still contain personal details. Use synthetic responses until the school has reviewed data handling. The direct request sets `store` to false. Test configuration, provider refusal, missing cells and the 15-second time limit before use.
+The server sends the assignment, locked values, rubric cells and their checks. It omits profile fields. Student explanations can still contain personal details. Use synthetic responses until the school has reviewed data handling. Test configuration, provider refusal, missing cells and the 15-second time limit before use.
 
 ## Local results on 21 December 2026
 
@@ -125,13 +125,9 @@ The local tests used 25 synthetic students. This is a test size. The actual clas
 
 ## Grading comparison
 
-Run `node --import tsx scripts/check-workbook-grading.ts` in `apps/bus-math-v2` for the offline check. The 27 cases cover complete, incorrect and incomplete work for each unit assessment and the capstone. The 234 draft criterion scores need independent teacher review. Case numbers start at 1. The live offset starts at 0.
+Run `node --import tsx scripts/check-workbook-grading.ts` in `apps/bus-math-v2` for the offline check. The 27 cases cover complete, incorrect and incomplete work for each unit assessment and the capstone. The 234 draft criterion scores need independent teacher review. Case numbers start at 1.
 
-1. Ask a teacher to score the three Unit 1 cases independently. Use the offline teacher review sheet. Record points and missing evidence for all 12 criteria. Use **Show scores** and **Select scores**. Copy only the anonymous scores. The sheet does not save entries.
-2. Supply the scores as JSON on standard input. Run `node --import tsx scripts/check-workbook-grading.ts --check-scores --limit 3`. The checker requires one record per requested case. Each record has a `caseNumber` and a `criteria` list. Each item has an `id`, `points` and `missingEvidence`. This step makes no model requests.
-3. Confirm the model, current rates and spending limit with Daniel. Request a new key by secure secret card. Use only synthetic work. With explicit spending approval, supply the same scores on standard input. For the proposed trial, replace `--check-scores` with `--live`. Append `--budget-cents N` after all other arguments. Use the approved remaining amount in whole US cents. See the [budget check](#grading-trial-budget-on-27-december-2026). The script validates the selected cases before it sends the first request. It keeps teacher scores out of the request.
-4. Check elapsed time, differences by criterion and missing evidence. Check input, cached input, cache writes, output and reasoning token counts. Use the selected model rates to check cost. Count reasoning tokens as part of output. The script stops on a difference, missing usage or a missing proposal. Check charges before a retry. The case limit controls the number of requests. It does not enforce a spending limit.
-5. Review each difference with the teacher. After approval, use `--offset 3` and a new limit to start at case 4. Complete all eight units and the capstone. No live comparison or production release has run for these changes.
+Use the [independent scoring sheet](./bm2-grading-sheet.md) before reading offline results. The [current test](./bm2-grading-test.md) compares three models on three Unit 1 cases only.
 
 ## Built Worker checks
 
@@ -1138,15 +1134,7 @@ Two Chrome tests passed on a local Worker with synthetic accounts and simulated 
 
 ## OpenAI trial preparation on 26 December 2026
 
-The proposed trial uses the three synthetic Unit 1 cases. It needs independent teacher scores for 12 criteria. It also needs a new key through the approved secret channel and explicit approval for the model and spending limit. Do not use a key from chat. Do not put a key in a file or a command. No approval, live requests or provider charges were part of this rehearsal.
-
-The proposed model is `gpt-5.4-mini-2026-03-17`. The [OpenAI model page](https://developers.openai.com/api/docs/models/gpt-5.4-mini) lists the Responses endpoint and structured output support. Check the rates before a live run. The estimate uses US$0.75 per million input tokens, US$0.075 per million cached input tokens and US$4.50 per million output tokens. The benchmark requests standard processing. The [processing tier guide](https://developers.openai.com/api/docs/guides/fast-mode) explains project defaults. The classroom settings remain unchanged.
-
-The three request bodies measured 5,272, 5,243 and 4,941 bytes. Bytes do not give an exact token count. Allowing 8,000 uncached input tokens and the full 4,096 output tokens per request gives US$0.073296 for three. Counting even 400,000 input tokens per request and all 4,096 output tokens separately gives US$0.955296 for three at these rates. These calculations cover standard text tokens only. Neither figure is an invoice or an enforced spending limit.
-
-For this model snapshot, the command reports `estimatedCostUsd` for each request with confirmed standard processing and valid usage. It counts reasoning tokens once within output. It prices cached reads separately. A different response model or tier, unpriced cache writes or missing usage stop the trial with a null estimate. Check actual charges before any retry. For other configured models, review the reported usage against the applicable rates separately.
-
-The offline command checked 27 cases. The score check validated three synthetic records without a request. The simulator intercepted all model calls. It tested all 27 cases in the comparison set. The command completed three matching cases. In separate runs it stopped after one request for a model mismatch, tier mismatch, cache write, absent usage, incomplete response or scoring difference. It retained the estimate for a billed incomplete response. The focused run passed 158 tests across five suites. Line coverage for the two selected files was 93.52 percent. Scoring agreement, latency, actual cost and reliability still require live verification.
+The [31 December OpenRouter test](./bm2-grading-test.md) replaces this proposal. No spending was approved.
 
 ## Project timing and release checks on 26 December 2026
 
@@ -1279,13 +1267,7 @@ The local run passed 409 tests in 60 files. The measured routes and components h
 
 ## Grading trial budget on 27 December 2026
 
-Commit `2b0fe87b1` adds an optional check for a single live comparison. The proposed trial uses `--live --limit 3 --budget-cents 100` only if Daniel approves US$1. An offset goes before the budget. Approval, independent teacher scores and a new key through the secure channel remain open. Do not use a key from chat.
-
-Before each approved comparison, confirm the [model rates and context window](https://developers.openai.com/api/docs/models/gpt-5.4-mini). Check the [pricing terms](https://developers.openai.com/api/docs/pricing) for extra account charges. The calculation covers standard text tokens for `gpt-5.4-mini-2026-03-17`. It allows 400,000 uncached input tokens plus the configured output limit of 4,096 tokens per request. The command rounds the batch estimate up to the next whole cent. Three cases reserve 96 cents. This figure is a planning allowance. No funds move during the check.
-
-The check rejects an unknown model or an amount below the full allowance before it sends any work. A run without the budget option keeps the earlier behavior. The command cannot limit charges on the account or track earlier runs. Check actual charges after any failure. Deduct them from the approved amount before a retry. Keep the classroom provider settings separate.
-
-The simulation rejected three cases at 95 cents, four at 100 cents and 27 at 859 cents. It completed three at 100 cents and 27 at 860 cents. These are test inputs. No paid requests ran. The tests also checked an offset and a provider failure after one request. The regression run passed 224 tests in 31 files. The two measured files had 94.08 percent line coverage. Formatting, lint, type checks, builds and Measure Doctor passed.
+The [31 December OpenRouter test](./bm2-grading-test.md) replaces this proposal. No spending was approved.
 
 ## Full-width quiz input
 

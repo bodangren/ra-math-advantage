@@ -71,7 +71,7 @@ custom JWT auth in the math app and in BM2 (planned: math-app-base_20261114)
 
 ## AI Layer
 
-The Business Math classroom scope adds an optional direct OpenAI Responses API call for workbook grades. Use server-side fetch and the existing Zod schema. Select it with `BM2_WORKBOOK_PROVIDER=openai`. Require the server-side OpenAI secret and `BM2_OPENAI_GRADING_MODEL` at runtime. Keep OpenRouter as the default provider. Never switch providers after a failed request.
+On 31 December 2026 Daniel selected OpenRouter for Business Math and high school math. Use Daniel’s own OpenAI key in OpenRouter (bring your own key, BYOK). Select an approved alias from `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Set only the OpenRouter key on the server. Keep Business Math grading manual. See the [test and feature settings](./tracks/graph-node-practice-program_20260907/bm2-grading-test.md).
 
 | Layer | Technology | Notes |
 |-------|-----------|-------|
@@ -80,26 +80,25 @@ The Business Math classroom scope adds an optional direct OpenAI Responses API c
 | Default model | None | Each role reads its own model variable and fails closed when the value is missing |
 
 The AI layer uses `@openrouter/sdk`. Each role reads one model variable. No role has a
-default model. `openrouter/free` is for development only. The evaluation roles use
-structured output. AI prompts contain no PII.
+default model. The evaluation roles use
+structured output. Free text can contain personal details.
 
 ### Roles
 
 | Role key | Variable | Feature | Structured output | PII flag | Initial value |
 |----------|----------|---------|-------------------|----------|---------------|
-| `studentTutor` | `OPENROUTER_MODEL_STUDENT_TUTOR` | IM3 and BM2 lesson chatbots | No | `false` | Not chosen. `openrouter/free` for development only. |
-| `spreadsheetEval` | `OPENROUTER_MODEL_SPREADSHEET_EVAL` | BM2 spreadsheet feedback | Yes | `false` | `google/gemini-4-hydrogen` |
-| `accountingEval` | `OPENROUTER_MODEL_ACCOUNTING_EVAL` | BM2 teacher AI error summary | Yes | `false` | `google/gemini-4-hydrogen` |
-| (reserved) | `OPENROUTER_MODEL_MATH_EVAL` | A later track. This track documents it only, with no code. | — | — | `z-ai/glm-5.3-flash` |
+| `studentTutor` | `OPENROUTER_MODEL_STUDENT_TUTOR` | IM3 and BM2 lesson chatbots | No | `false` | Unset. |
+| `spreadsheetEval` | `OPENROUTER_MODEL_SPREADSHEET_EVAL` | BM2 proposals and optional spreadsheet feedback | Yes | `false` | Unset. |
+| `accountingEval` | `OPENROUTER_MODEL_ACCOUNTING_EVAL` | BM2 teacher AI error summary | Yes | `false` | Unset. |
+| (reserved) | `OPENROUTER_MODEL_MATH_EVAL` | A later track. This track documents it only, with no code. | — | — | Unset. |
 
-The initial values live in the spec and in the `.env.example` comments. The code holds no
-default model for any role.
+Each feature needs separate approval. Leave all other roles unset.
 
 ### PII rule and flag
 
 PII means a student or teacher name, email, username, or account ID. The PII flag is the
 per-role setting of the roles table. When the flag is `true`, the request adds `zdr: true`
-to the `provider` object. No current role has the flag. AI prompts hold no PII.
+to the `provider` object. No current role has the flag. Do not include profile fields in prompts.
 
 ### Structured output
 
@@ -119,9 +118,9 @@ These steps are human gates for Daniel. Production use of the AI features needs 
 
 | ID | Prerequisite |
 |----|---------------|
-| PR1 | Make the app API key in OpenRouter and set a spend limit on it. |
+| PR1 | Configure OpenAI BYOK only. Check the spending limits at both providers. |
 | PR2 | Choose the production model for `OPENROUTER_MODEL_STUDENT_TUTOR`. |
-| PR3 | Set `OPENROUTER_API_KEY` and the role variables in each deployed Worker. |
+| PR3 | Set `OPENROUTER_API_KEY` and only the approved roles in the relevant Worker. |
 | PR4 | Run the live smoke test with a real key. |
 
 Note (2026-11-23, Phase S2 of `openrouter-sdk-ai-layer_20261114`, Red): each AI
@@ -137,7 +136,7 @@ the token counts, the outcome, and the status, and no prompt or answer text.
 Note (2026-11-24, Phase S3 of `openrouter-sdk-ai-layer_20261114`, Green): the
 structured-output helper lives in `packages/ai-tutoring/src/structured.ts`.
 It sends a strict JSON Schema response format, validates the answer with Zod,
-and returns typed failures without throwing. BM2 spreadsheet feedback and the
+and returns typed failures without throwing. BM2 proposals and optional spreadsheet feedback and the
 BM2 teacher error summary use the helper. The teacher summary lives in
 `apps/bus-math-v2/lib/teacher/ai-error-summary.ts` and uses the `accountingEval`
 role with a lesson-level prompt that holds no student name. Both features keep
@@ -313,7 +312,7 @@ NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210
 AUTH_JWT_SECRET=replace-with-a-long-random-secret
 OPENROUTER_API_KEY=
 # OPENROUTER_MODEL_STUDENT_TUTOR=
-# OPENROUTER_MODEL_MATH_EVAL=z-ai/glm-5.3-flash
+# OPENROUTER_MODEL_MATH_EVAL=
 # OPENROUTER_API_BASE=https://openrouter.ai/api/v1
 # NEXT_PUBLIC_SITE_URL=http://localhost:3000
 # CONVEX_DEPLOY_KEY=
