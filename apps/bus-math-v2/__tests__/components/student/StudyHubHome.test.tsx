@@ -184,3 +184,29 @@ it("links the study data page back to the Study Hub", () => {
     "/student/study",
   );
 });
+
+it("uses local dates and times for the study CSV", async () => {
+  const at = new Date(2026, 0, 1, 0, 15).getTime();
+  (useStudyHooks.useExportData as Mock).mockReturnValue({
+    termMastery: [{ termSlug: "cash", lastReviewedAt: at }],
+    studySessions: [{ activityType: "quiz", startedAt: at, endedAt: at + 60000 }],
+  });
+  const blob = vi.fn<(file: Blob) => string>(() => "blob:study");
+  vi.stubGlobal("URL", { createObjectURL: blob, revokeObjectURL: vi.fn() });
+  const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  try {
+    render(<ExportPage />);
+    fireEvent.click(screen.getByRole("button", { name: "Download CSV" }));
+    const reader = new FileReader();
+    const text = await new Promise<string>((resolve, reject) => {
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsText(blob.mock.calls[0][0]);
+    });
+    expect(text.match(/2026-01-01 00:15:00/g)).toHaveLength(2);
+    expect(text).toContain("2026-01-01 00:16:00");
+  } finally {
+    vi.unstubAllGlobals();
+    click.mockRestore();
+  }
+});

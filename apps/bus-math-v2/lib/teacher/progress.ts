@@ -1,3 +1,5 @@
+import { localDate } from "@/lib/local-date";
+
 const percentageFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
   minimumFractionDigits: 0,
@@ -59,5 +61,5 @@ export function formatTeacherLastActiveDate(value: string | null) {
     return "";
   }
 
-  return parsed.toISOString().split("T")[0];
+  return localDate(parsed);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { localDate } from "@/lib/local-date";
 import Link from "next/link";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -92,11 +93,11 @@ export function StrugglingStudentsPanel({
                           </dd>
                         </div>
                         <div>
-                          <dt>Last review (UTC)</dt>
+                          <dt>Last review</dt>
                           <dd>
                             {student.lastActive === null
                               ? "Unknown"
-                              : new Date(student.lastActive).toISOString().slice(0, 10)}
+                              : localDate(new Date(student.lastActive))}
                           </dd>
                         </div>
                       </>

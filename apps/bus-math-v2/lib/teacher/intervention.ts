@@ -38,6 +38,7 @@ export function interventionStatusLabel(status: InterventionStatus) {
 /** Compare saved phase counts and dates. The course has no fixed pace per student. */
 export function deriveStudentIntervention(
   student: StudentDashboardRow,
+  asOf = Date.now(),
 ): DerivedStudentIntervention {
   const savedAt = Date.parse(student.lastActive ?? "");
   let status: InterventionStatus;
@@ -46,7 +47,7 @@ export function deriveStudentIntervention(
   } else if (!Number.isFinite(savedAt)) {
     status = "no_activity";
   } else {
-    status = Date.now() - savedAt >= WEEK_MS ? "inactive" : "recent";
+    status = asOf - savedAt >= WEEK_MS ? "inactive" : "recent";
   }
 
   return {
@@ -61,9 +62,10 @@ export function deriveStudentIntervention(
 
 export function prioritizeInterventionRows(
   students: StudentDashboardRow[],
+  asOf = Date.now(),
 ): DerivedStudentIntervention[] {
   return students
-    .map(deriveStudentIntervention)
+    .map((s) => deriveStudentIntervention(s, asOf))
     .sort(
       (a, b) =>
         priority[a.status] - priority[b.status] ||
@@ -75,13 +77,14 @@ export function prioritizeInterventionRows(
 export function applyInterventionFilter(
   students: StudentDashboardRow[],
   filter: InterventionFilter,
+  asOf = Date.now(),
 ): DerivedStudentIntervention[] {
-  const rows = prioritizeInterventionRows(students);
+  const rows = prioritizeInterventionRows(students, asOf);
   return filter === "all" ? rows : rows.filter((row) => row.status === filter);
 }
 
-export function buildInterventionSummary(students: StudentDashboardRow[]) {
+export function buildInterventionSummary(students: StudentDashboardRow[], asOf = Date.now()) {
   const counts = { total: students.length, no_activity: 0, inactive: 0, recent: 0, completed: 0 };
-  for (const student of students) counts[deriveStudentIntervention(student).status]++;
+  for (const student of students) counts[deriveStudentIntervention(student, asOf).status]++;
   return counts;
 }

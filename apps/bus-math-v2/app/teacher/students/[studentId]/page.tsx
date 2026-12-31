@@ -1,3 +1,4 @@
+import { TeacherLastActive } from "@/components/teacher/TeacherLastActive";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
@@ -9,7 +10,6 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
   clampTeacherProgressPercentage,
-  formatTeacherLastActive,
   formatTeacherProgressPercentage,
 } from "@/lib/teacher/progress";
 import {
@@ -138,7 +138,7 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
                   Last saved progress
                 </p>
                 <p className="text-sm font-medium text-foreground">
-                  {formatTeacherLastActive(snapshot.lastActive)}
+                  <TeacherLastActive value={snapshot.lastActive} />
                 </p>
               </div>
               <div className="rounded-md border p-3">

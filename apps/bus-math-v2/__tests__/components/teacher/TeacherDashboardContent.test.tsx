@@ -1,3 +1,4 @@
+import { renderToString } from "react-dom/server";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi, beforeAll, afterAll, afterEach } from "vitest";
 import {
@@ -52,6 +53,34 @@ describe("TeacherDashboardContent", () => {
 
   afterAll(() => {
     vi.useRealTimers();
+  });
+
+  it("hydrates the browser time and preserves the status at the snapshot cutoff", () => {
+    const asOf = Date.parse("2025-11-20T08:59:59.999Z");
+    const row = sampleStudents[0];
+    const dashboardPage = (
+      <TeacherDashboardContent
+        teacher={{ username: "teacher", organizationName: "School" }}
+        students={[row]}
+        asOf={asOf}
+      />
+    );
+    const root = document.createElement("div");
+    document.body.appendChild(root);
+    root.innerHTML = renderToString(dashboardPage);
+    expect(root.querySelector("time")).toHaveTextContent(/^$/);
+    vi.setSystemTime(asOf + 1);
+    try {
+      const errors = vi.fn();
+      render(dashboardPage, { container: root, hydrate: true, onRecoverableError: errors });
+      expect(root.querySelector("time")).toHaveTextContent(formatLastActive(row.lastActive));
+      expect(within(root).getByRole("list", { name: "Students" })).toHaveTextContent(
+        "Recent progress",
+      );
+      expect(errors).not.toHaveBeenCalled();
+    } finally {
+      vi.setSystemTime(new Date("2025-11-14T12:00:00.000Z"));
+    }
   });
 
   it("links to the full queue first and keeps reports and account actions grouped", () => {

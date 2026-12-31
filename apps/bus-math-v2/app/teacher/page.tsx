@@ -4,7 +4,7 @@ import { TeacherDashboardContent } from "@/components/teacher/TeacherDashboardCo
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 
-export default async function TeacherDashboardPage() {
+async function loadDashboard() {
   const claims = await requireTeacherSessionClaims("/teacher");
   const query = internal.teacher.getTeacherDashboardData;
   const args = { userId: claims.sub as Id<"profiles">, includeWorkbooks: true };
@@ -16,10 +16,17 @@ export default async function TeacherDashboardPage() {
     if (!group) redirect("/auth/login");
     students.push(...group.students);
   }
+  // Use the same seven-day cutoff for the initial HTML, filters and CSV.
+  return { data, students, asOf: Date.now() };
+}
+
+export default async function TeacherDashboardPage() {
+  const { data, students, asOf } = await loadDashboard();
   return (
     <TeacherDashboardContent
       teacher={{ username: data.teacher.username, organizationName: data.teacher.organizationName }}
       students={students}
+      asOf={asOf}
       deactivated={data.deactivated}
     />
   );

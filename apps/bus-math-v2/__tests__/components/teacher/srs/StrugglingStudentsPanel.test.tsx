@@ -15,7 +15,7 @@ describe("StrugglingStudentsPanel", () => {
     totalCards: 2,
     totalReviews: 20,
     againRate: 0.15,
-    lastActive: Date.UTC(2026, 11, 24, 0, 1),
+    lastActive: new Date(2026, 11, 24, 0, 1).getTime(),
   };
   it("distinguishes loading, unavailable data and a successful empty result", () => {
     const { rerender } = render(<StrugglingStudentsPanel students={null} isLoading />);
@@ -45,7 +45,7 @@ describe("StrugglingStudentsPanel", () => {
     expect(screen.getByText("Overdue reviews").parentElement).toHaveTextContent("0");
     expect(screen.getByText("Assigned problems").parentElement).toHaveTextContent("2");
     expect(screen.getByText("Missed").parentElement).toHaveTextContent("15%");
-    expect(screen.getByText("Last review (UTC)").parentElement).toHaveTextContent("2026-12-24");
+    expect(screen.getByText("Last review").parentElement).toHaveTextContent("2026-12-24");
     expect(screen.queryByText(/On Track|Again Rate|card|SRS/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });

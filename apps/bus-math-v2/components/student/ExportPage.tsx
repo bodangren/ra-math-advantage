@@ -1,5 +1,6 @@
 "use client";
 
+import { localDate } from "@/lib/local-date";
 import { useState } from "react";
 import { Download, FileJson, FileSpreadsheet } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,6 +49,12 @@ function toCSV(headers: string[], rows: (string | number | null | undefined)[][]
   ].join("\n");
 }
 
+function localTimestamp(value: number | undefined) {
+  if (value === undefined) return "";
+  const date = new Date(value);
+  return localDate(date) + " " + date.toTimeString().slice(0, 8);
+}
+
 /**
  * Renders a study data export page with JSON and CSV download options.
  *
@@ -64,7 +71,7 @@ export function ExportPage() {
     if (!exportData) return;
     setIsDownloading("json");
     try {
-      const filename = `bus-math-study-data-${new Date().toISOString().split("T")[0]}.json`;
+      const filename = `bus-math-study-data-${localDate(new Date())}.json`;
       downloadFile(JSON.stringify(exportData, null, 2), filename, "application/json");
     } finally {
       setIsDownloading(null);
@@ -95,7 +102,7 @@ export function ExportPage() {
           t.seenCount,
           t.correctCount,
           t.incorrectCount,
-          t.lastReviewedAt,
+          localTimestamp(t.lastReviewedAt),
         ]),
       );
       const studySessionsCSV = toCSV(
@@ -110,8 +117,8 @@ export function ExportPage() {
         ],
         exportData.studySessions.map((s) => [
           s.activityType,
-          s.startedAt,
-          s.endedAt,
+          localTimestamp(s.startedAt),
+          localTimestamp(s.endedAt),
           s.results?.itemsSeen,
           s.results?.itemsCorrect,
           s.results?.itemsIncorrect,
@@ -119,7 +126,7 @@ export function ExportPage() {
         ]),
       );
       const combinedCSV = `=== Term Mastery ===\n${termMasteryCSV}\n\n=== Study Sessions ===\n${studySessionsCSV}`;
-      const filename = `bus-math-study-data-${new Date().toISOString().split("T")[0]}.csv`;
+      const filename = `bus-math-study-data-${localDate(new Date())}.csv`;
       downloadFile(combinedCSV, filename, "text/csv");
     } finally {
       setIsDownloading(null);

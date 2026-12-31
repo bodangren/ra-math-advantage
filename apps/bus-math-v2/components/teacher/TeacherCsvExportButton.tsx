@@ -8,6 +8,7 @@ import { buildCsvFilename, studentRowsToCsv } from "./csvUtils";
 
 interface TeacherCsvExportButtonProps {
   students: StudentDashboardRow[];
+  asOf?: number;
 }
 
 /**
@@ -17,7 +18,7 @@ interface TeacherCsvExportButtonProps {
  * @param props.students - Array of student dashboard rows to export.
  * @returns A styled export button.
  */
-export function TeacherCsvExportButton({ students }: TeacherCsvExportButtonProps) {
+export function TeacherCsvExportButton({ students, asOf }: TeacherCsvExportButtonProps) {
   const [isExporting, setIsExporting] = useState(false);
 
   /**
@@ -31,7 +32,7 @@ export function TeacherCsvExportButton({ students }: TeacherCsvExportButtonProps
     setIsExporting(true);
 
     try {
-      const csv = studentRowsToCsv(students);
+      const csv = studentRowsToCsv(students, asOf);
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
 
@@ -48,7 +49,7 @@ export function TeacherCsvExportButton({ students }: TeacherCsvExportButtonProps
     } finally {
       setIsExporting(false);
     }
-  }, [isExporting, students]);
+  }, [isExporting, students, asOf]);
 
   return (
     <Button

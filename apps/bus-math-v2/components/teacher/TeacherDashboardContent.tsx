@@ -1,5 +1,6 @@
 "use client";
 
+import { TeacherLastActive } from "./TeacherLastActive";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -21,6 +22,7 @@ import { TeacherBulkImportDialog } from "./TeacherBulkImportDialog";
 interface TeacherDashboardContentProps {
   teacher: { username: string; organizationName: string };
   students: StudentDashboardRow[];
+  asOf?: number;
   deactivated?: Pick<StudentDashboardRow, "id" | "username" | "displayName">[];
 }
 
@@ -31,6 +33,7 @@ export function TeacherDashboardContent({
   teacher,
   students,
   deactivated = [],
+  asOf,
 }: TeacherDashboardContentProps) {
   const router = useRouter();
   const [selected, setSelected] = useState<string | null>(null);
@@ -74,8 +77,8 @@ export function TeacherDashboardContent({
         s.username.toLowerCase().includes(query) ||
         s.displayName?.toLowerCase().includes(query)),
   );
-  const counts = buildInterventionSummary(matches);
-  const visible = applyInterventionFilter(matches, filter);
+  const counts = buildInterventionSummary(matches, asOf);
+  const visible = applyInterventionFilter(matches, filter, asOf);
   const pending = students.reduce((sum, s) => sum + (s.pendingWorkbooks ?? 0), 0);
   const accountActions = (
     <>
@@ -193,7 +196,7 @@ export function TeacherDashboardContent({
               </summary>
               <div className="flex flex-wrap gap-2 p-2 [&>button]:h-auto [&>button]:min-h-11 [&>button]:max-w-full [&>button]:whitespace-normal">
                 {accountActions}
-                <TeacherCsvExportButton students={students} />
+                <TeacherCsvExportButton students={students} asOf={asOf} />
               </div>
             </details>
           </div>
@@ -280,13 +283,9 @@ export function TeacherDashboardContent({
                   <div className="text-sm">
                     <p className="font-medium">{interventionStatusLabel(s.status)}</p>
                     {s.lastActive && (
-                      <time
-                        className="text-muted-foreground"
-                        dateTime={s.lastActive}
-                        suppressHydrationWarning
-                      >
-                        {formatLastActive(s.lastActive)}
-                      </time>
+                      <span className="text-muted-foreground">
+                        <TeacherLastActive value={s.lastActive} />
+                      </span>
                     )}
                   </div>
                   <div className="text-sm tabular-nums sm:text-right">

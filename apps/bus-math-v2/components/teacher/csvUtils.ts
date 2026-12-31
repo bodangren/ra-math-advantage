@@ -1,3 +1,4 @@
+import { localDate } from "@/lib/local-date";
 import { deriveStudentIntervention, type StudentDashboardRow } from "@/lib/teacher/intervention";
 import {
   clampTeacherProgressPercentage,
@@ -37,12 +38,12 @@ function escapeCsvValue(value: string) {
  * @param students - Array of student dashboard rows to serialize.
  * @returns A complete CSV string with header row and data rows.
  */
-export function studentRowsToCsv(students: StudentDashboardRow[]) {
+export function studentRowsToCsv(students: StudentDashboardRow[], asOf = Date.now()) {
   const safeName = (value: string) => (/^\s*[=+@-]/.test(value) ? "'" + value : value);
   const rows = [HEADERS.join(",")];
 
   students.forEach((student) => {
-    const derived = deriveStudentIntervention(student);
+    const derived = deriveStudentIntervention(student, asOf);
     const values = [
       safeName(student.username),
       safeName(student.displayName ?? ""),
@@ -69,13 +70,10 @@ export function studentRowsToCsv(students: StudentDashboardRow[]) {
 export function buildCsvFilename(referenceDate = new Date()) {
   const pad = (value: number) => value.toString().padStart(2, "0");
 
-  const year = referenceDate.getUTCFullYear();
-  const month = pad(referenceDate.getUTCMonth() + 1);
-  const day = pad(referenceDate.getUTCDate());
-  const hours = pad(referenceDate.getUTCHours());
-  const minutes = pad(referenceDate.getUTCMinutes());
+  const hours = pad(referenceDate.getHours());
+  const minutes = pad(referenceDate.getMinutes());
 
-  return `bus-math-grades-${year}-${month}-${day}-${hours}${minutes}.csv`;
+  return `bus-math-grades-${localDate(referenceDate)}-${hours}${minutes}.csv`;
 }
 
 export const __private__ = {

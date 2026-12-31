@@ -10,7 +10,7 @@ const demoRows: StudentDashboardRow[] = [
     completedPhases: 120,
     totalPhases: 180,
     progressPercentage: 66.666,
-    lastActive: "2025-11-14T12:15:00.000Z",
+    lastActive: new Date(2025, 10, 14, 12, 15).toISOString(),
   },
   {
     id: "2",
@@ -26,7 +26,7 @@ const demoRows: StudentDashboardRow[] = [
 describe("studentRowsToCsv", () => {
   beforeAll(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2025-11-14T18:00:00.000Z"));
+    vi.setSystemTime(new Date(2025, 10, 14, 18));
   });
 
   afterAll(() => {
@@ -49,6 +49,17 @@ describe("studentRowsToCsv", () => {
       { ...demoRows[0], displayName: name, username: name, completedPhases: -1 },
     ]);
     expect(csv.split("\n")[1]).toBe(`'${name},'${name},recent,No,66.7%,-1,180,2025-11-14`);
+  });
+
+  it("uses the same local day in the row and filename near midnight", () => {
+    for (const hour of [0, 23]) {
+      const date = new Date(2026, 0, 1, hour, 30);
+      const csv = studentRowsToCsv([{ ...demoRows[0], lastActive: date.toISOString() }]);
+      expect(csv).toMatch(/,2026-01-01$/);
+      expect(buildCsvFilename(date)).toBe(
+        "bus-math-grades-2026-01-01-" + (hour ? "23" : "00") + "30.csv",
+      );
+    }
   });
 
   it("escapes commas and quotes in values", () => {
@@ -77,7 +88,7 @@ describe("studentRowsToCsv", () => {
 
 describe("buildCsvFilename", () => {
   it("generates filename with timestamp", () => {
-    const reference = new Date("2025-11-14T08:05:00.000Z");
+    const reference = new Date(2025, 10, 14, 8, 5);
     expect(buildCsvFilename(reference)).toBe("bus-math-grades-2025-11-14-0805.csv");
   });
 });

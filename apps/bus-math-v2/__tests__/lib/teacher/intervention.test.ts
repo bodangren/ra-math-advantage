@@ -99,6 +99,14 @@ describe("teacher intervention utilities", () => {
     );
   });
 
+  it("counts seven elapsed days through the fall clock change", () => {
+    const lastActive = "2025-10-31T23:30:00-04:00";
+    const saved = (now: string) =>
+      deriveStudentIntervention({ ...students[0], lastActive }, Date.parse(now)).status;
+    expect(saved("2025-11-07T22:29:59-05:00")).toBe("recent");
+    expect(saved("2025-11-07T22:30:00-05:00")).toBe("inactive");
+  });
+
   it("requires every published phase and ignores rounding and age for completed students", () => {
     const base = { ...students[2], totalPhases: 460, completedPhases: 459 };
     expect(deriveStudentIntervention(base).status).toBe("recent");
