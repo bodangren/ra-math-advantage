@@ -76,7 +76,11 @@ export default async function PendingWorkbooksPage({
             >
               {selected.studentName} · {selected.activityTitle} · Attempt {selected.attemptNumber}
             </h2>
-            <PendingWorkbookReview key={selected.attemptId} evidence={selected} />
+            <PendingWorkbookReview
+              key={selected.attemptId}
+              evidence={selected}
+              manual={process.env.BM2_WORKBOOK_PROVIDER === "manual"}
+            />
           </div>
         </div>
       ) : (

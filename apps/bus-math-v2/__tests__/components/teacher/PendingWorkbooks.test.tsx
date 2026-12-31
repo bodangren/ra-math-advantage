@@ -1,6 +1,6 @@
 import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, it, expect, vi } from "vitest";
+import { beforeEach, afterEach, it, expect, vi } from "vitest";
 
 const { auth, query, refresh, redirect } = vi.hoisted(() => ({
   auth: vi.fn(),
@@ -18,7 +18,12 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 const { default: Page } = await import("@/app/teacher/workbooks/page");
 
+beforeEach(() => {
+  vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+});
+
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.useRealTimers();
   vi.clearAllMocks();
   vi.unstubAllGlobals();
@@ -82,9 +87,14 @@ it("checks the same attempt without a paid request and keeps manual edits across
   expect(screen.queryByRole("button", { name: /Check for preliminary grade|Retry/ })).toBeNull();
 });
 
-it.each([undefined, "   "])(
-  "allows manual grading without saved instructions (%s)",
-  async (instructions) => {
+it.each([
+  ["openai", undefined],
+  ["openai", "   "],
+  ["manual", "Calculate the cost."],
+] as const)(
+  "keeps grading available without AI controls for provider %s and instructions %s",
+  async (provider, instructions) => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", provider);
     auth.mockResolvedValue({ sub: "teacher" });
     const item = {
       attemptId: "old",
@@ -107,7 +117,10 @@ it.each([undefined, "   "])(
       },
     });
     render(await Page({ searchParams: Promise.resolve({}) }));
-    expect(screen.getByText("This attempt has no saved instructions.")).toBeVisible();
+    expect(
+      screen.getByText(instructions?.trim() || "This attempt has no saved instructions."),
+    ).toBeVisible();
+    expect(screen.queryAllByText(/No preliminary grade|cost money|at no cost/)).toHaveLength(0);
     expect(screen.queryByRole("button", { name: /Check for preliminary grade|Retry/ })).toBeNull();
     fireEvent.change(screen.getByRole("spinbutton", { name: /Points for Compute cost/ }), {
       target: { value: "1" },

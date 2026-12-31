@@ -9,7 +9,9 @@ import type { SpreadsheetEvidence, WorkbookReview } from "@/lib/teacher/submissi
 
 export function PendingWorkbookReview({
   evidence,
+  manual,
 }: {
+  manual: boolean;
   evidence: SpreadsheetEvidence & {
     studentName: string;
     attemptNumber: number;
@@ -32,6 +34,7 @@ export function PendingWorkbookReview({
   const costNote = useId();
   const checkNote = useId();
   const canRequestGrade =
+    !manual &&
     !graded &&
     !requiresObservation(evidence.review.rubric) &&
     !evidence.review.preliminary &&
@@ -101,6 +104,7 @@ export function PendingWorkbookReview({
     <>
       {canRequestGrade && (
         <div className="space-y-2">
+          <p>No preliminary grade is available.</p>
           <p id={checkNote} className="text-sm">
             Check for a saved grade at no cost.
           </p>

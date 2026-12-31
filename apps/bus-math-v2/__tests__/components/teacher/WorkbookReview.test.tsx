@@ -572,7 +572,7 @@ describe("teacher workbook review", () => {
     expect(screen.getByRole("spinbutton", { name: /Points for Link assets/ })).toBeDisabled();
     const save = screen.getByRole("button", { name: "Save grade" });
     expect(save).toBeDisabled();
-    expect(screen.getByText(/no preliminary grade/i)).toBeVisible();
+    expect(screen.queryByText(/no preliminary grade/i)).toBeNull();
     fireEvent.change(score, { target: { value: "5" } });
     expect(save).toBeDisabled();
     fireEvent.change(score, { target: { value: "0" } });

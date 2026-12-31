@@ -285,12 +285,14 @@ export function WorkbookGradeReview({
             {review.instructions?.trim() || "This attempt has no saved instructions."}
           </p>
         </div>
-        {review.preliminary && <p>Artificial intelligence (AI) proposed these scores.</p>}
-        <p>
-          {review.preliminary
-            ? `Preliminary grade ${review.preliminary.score} / ${review.maxScore}`
-            : "No preliminary grade is available."}
-        </p>
+        {review.preliminary && (
+          <>
+            <p>Artificial intelligence (AI) proposed these scores.</p>
+            <p>
+              Preliminary grade {review.preliminary.score} / {review.maxScore}
+            </p>
+          </>
+        )}
         {decision && !correcting && (
           <Button
             id={`correct-${attemptId}`}
