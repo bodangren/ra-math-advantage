@@ -11,10 +11,12 @@
     "binding": "ASSETS",
   },
   "vars": {
-    "BM2_WORKBOOK_PROVIDER": "manual",
+    "BM2_WORKBOOK_PROVIDER": "openrouter",
+    "OPENROUTER_MODEL_SPREADSHEET_EVAL": "~openai/gpt-luna-latest",
     "NEXT_PUBLIC_CONVEX_URL": "https://quiet-swan-141.convex.cloud",
   },
   // Required secrets via `wrangler secret put`:
   // - CONVEX_DEPLOY_KEY
   // - AUTH_JWT_SECRET
+  // - OPENROUTER_API_KEY
 }

@@ -64,7 +64,8 @@ root = pathlib.Path('dist')
 cfg = json.loads((root/'server/wrangler.json').read_text())
 assert cfg['name']=='bus-math-v2' and cfg['workers_dev'] and not cfg['preview_urls']
 assert cfg['vars']['NEXT_PUBLIC_CONVEX_URL']=='https://quiet-swan-141.convex.cloud'
-assert cfg['vars']['BM2_WORKBOOK_PROVIDER']=='manual'
+assert cfg['vars']['BM2_WORKBOOK_PROVIDER']=='openrouter'
+assert cfg['vars']['OPENROUTER_MODEL_SPREADSHEET_EVAL']=='~openai/gpt-luna-latest'
 chunks = [p.read_text() for p in (root/'server').rglob('*.js') if 'ssr' not in p.parts]
 matches = [s for s in chunks if 'Attempted to call a temporary Client Reference' in s]
 assert len(matches)==1 and all(x in matches[0] for x in ['Cannot handle action key','Cannot transport a detached buffer'])
