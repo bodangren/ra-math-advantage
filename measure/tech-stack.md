@@ -71,7 +71,7 @@ custom JWT auth in the math app and in BM2 (planned: math-app-base_20261114)
 
 ## AI Layer
 
-On 31 December 2026 Daniel selected OpenRouter for Business Math and high school math. Use Daniel’s own OpenAI key in OpenRouter (bring your own key, BYOK). Select an approved alias from `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Set only the OpenRouter key on the server. Keep Business Math grading manual. See the [test and feature settings](./tracks/graph-node-practice-program_20260907/bm2-grading-test.md).
+On 31 December 2026 Daniel selected OpenRouter for Business Math and high school math. Use Daniel’s own OpenAI key in OpenRouter (bring your own key, BYOK). Select an approved alias from `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Set only the OpenRouter key on the server. Daniel approved Luna for Business Math preliminary grades. A teacher approves or changes each grade. See the [test and feature settings](./tracks/graph-node-practice-program_20260907/bm2-grading-test.md).
 
 | Layer | Technology | Notes |
 |-------|-----------|-------|
@@ -85,10 +85,10 @@ structured output. Free text can contain personal details.
 
 ### Roles
 
-| Role key | Variable | Feature | Structured output | PII flag | Initial value |
+| Role key | Variable | Feature | Structured output | PII flag | Role setting |
 |----------|----------|---------|-------------------|----------|---------------|
 | `studentTutor` | `OPENROUTER_MODEL_STUDENT_TUTOR` | IM3 and BM2 lesson chatbots | No | `false` | Unset. |
-| `spreadsheetEval` | `OPENROUTER_MODEL_SPREADSHEET_EVAL` | BM2 proposals and optional spreadsheet feedback | Yes | `false` | Unset. |
+| `spreadsheetEval` | `OPENROUTER_MODEL_SPREADSHEET_EVAL` | BM2 proposals and optional spreadsheet feedback | Yes | `false` | `~openai/gpt-luna-latest` for proposals only. |
 | `accountingEval` | `OPENROUTER_MODEL_ACCOUNTING_EVAL` | BM2 teacher AI error summary | Yes | `false` | Unset. |
 | (reserved) | `OPENROUTER_MODEL_MATH_EVAL` | A later track. This track documents it only, with no code. | — | — | Unset. |
 

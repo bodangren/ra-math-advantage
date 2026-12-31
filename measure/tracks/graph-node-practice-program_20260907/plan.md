@@ -1747,16 +1747,23 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math password reset
+
+- [x] `1d96322ac` shows **Reset Password** on the dashboard and student details. Reactivation clears restrictive filters and finds the username. Both pages use the existing confirmation and password card.
+- [x] Verify `1d96322ac` with 30 synthetic students in local Chrome. All 30 buttons fit at 390, 640 and 1366 pixels. Keyboard resets from the dashboard, student details and the restored row each made one request. Each prior password failed. Each new password worked.
+- [x] The existing session check rejected the old session after the reset. The open dashboard kept its content until a new check. Reload opened sign-in. Session behavior did not change. This update needs only the Worker.
+
 ### Business Math preliminary grading test
 
-On 31 December Daniel selected OpenRouter with his own OpenAI key for both math apps. Compare `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Manual grading stays on. Daniel has not approved spending.
+On 31 December 2026 Daniel approved OpenRouter with his own OpenAI key for both math apps. Business Math uses `~openai/gpt-luna-latest` for preliminary workbook grades. A teacher must approve or change each grade. Convex runs `41833bb3a`. The Worker runs `5cc766c26`. Daniel stored the OpenRouter key as a Worker secret.
 
 - [x] `f5b9f593c` prepares the [comparison](./bm2-grading-test.md) for three models and three Unit 1 workbooks. The public prices required 45 cents of the US$1 limit. Simulated responses verified the request limits, strict output, billing checks and stop conditions.
-- [x] The local Worker rejected the Fetch redirect mode `error` before sending a request. Use `manual` for grading requests. Verify that a redirect stops the trial after one request. Leave the Node catalog check unchanged.
+- [x] The local Worker rejected the Fetch redirect mode `error` before sending a request. Use Fetch redirect mode `manual` for grading requests. Verify that a redirect stops the trial after one request. Leave the Node catalog check unchanged.
 - [x] Prepare the [independent scoring sheet](./bm2-grading-sheet.md). Check teacher failure messages. Require separate approval settings for legacy feedback. Keep all other AI roles off.
-- [x] `f5b9f593c` saves the served model on each new proposal. Older attempts remain readable. Wait for the next Convex version before classroom use.
-- [x] `e1749d2c8` reads the published phases concurrently and reads the activity sections once. The curriculum query already reads lesson versions concurrently. Verify hosted timing after the next approved Convex update.
-- [ ] Daniel scores the three workbooks independently. Wait for spending approval and private key setup. Check the actual cost and quality before a separate classroom decision.
+- [x] `f5b9f593c` saves the served model on each new proposal. Older attempts remain readable. Convex includes this change.
+- [x] `e1749d2c8` reads the published phases concurrently and reads the activity sections once. The curriculum query already reads lesson versions concurrently. Convex includes the change. Hosted timing remains unverified.
+- [x] All nine paid requests completed with bring your own key (BYOK). The teacher marks were placeholders. Exclude them from scoring comparisons.
+- [ ] Obtain independent teacher scores for the [three Unit 1 workbooks](./bm2-grading-sheet.md) to assess grading quality.
 
 ### Business Math after release
 
@@ -1798,8 +1805,9 @@ Claude Code approved `9204597fa`. Claude Code owns the release. Daniel authorize
 | `CONVEX_DEPLOY_KEY` | Worker secret | New production key scoped to `quiet-swan-141`. Get it from the Convex project settings. | Internal server calls fail without the correct key. Revoke the March key only after verification. |
 | `CONVEX_DEPLOYMENT` | Operator shell, public selector | `prod:quiet-swan-141`. The March Worker secret with this name is unused. | The command can select the wrong project. Never use a Worker setting to select the command target. |
 | `DATABASE_URL`, `DIRECT_URL` | Obsolete Worker secrets | No value required. No PostgreSQL connection is used. | No effect. Retire obsolete bindings separately after checking ownership. |
-| `BM2_WORKBOOK_PROVIDER` | Worker, public | Explicit `manual` | The live version can select OpenRouter if unset. The next version defaults to manual. |
-| `OPENAI_API_KEY`, `OPENROUTER_API_KEY` | Worker secrets | Leave both absent. Use only the OpenRouter secret after approval. | Model calls are unavailable. An OpenRouter key can enable other feedback features. |
+| `BM2_WORKBOOK_PROVIDER` | Worker, public | `openrouter` | If unset, grading defaults to manual. |
+| `OPENROUTER_MODEL_SPREADSHEET_EVAL` | Worker, public | `~openai/gpt-luna-latest` | A missing model prevents preliminary grading. |
+| `OPENROUTER_API_KEY` | Worker secret | Daniel set this secret. Keep the OpenAI key in OpenRouter. | Without the secret, the teacher grades manually. |
 | `BM2_SKILL_REVIEWS`, `BM2_PRACTICE_TESTS` | Worker, public | Leave absent. Never set to `enabled` for this release. | Both optional features stay off. Ordinary progress and grades remain available. |
 | `NODE_ENV` | Production build, public | Production, set by the build. Do not override in the Worker. | A development build can enable demo features. |
 | `NEXT_PUBLIC_SITE_URL` | Planned Worker setting, public | The app does not consume it. Verify the actual address in Cloudflare. | No effect on the current Worker. The address comes from the account subdomain and Worker name. |
@@ -2025,11 +2033,11 @@ See the [local tests and live Worker procedure](./bm2-classroom.md#package-1-rev
   - [x] Commits `a4c95d6d7` and `8227de37e`. Check BMP-29 as a student. Wait for both submissions before updating progress. Retry the failed update without another submission.
   - [x] Commit `e2d2b3e6c`. Verify [all 11 phases](./bm2-classroom.md#progress-after-multiple-activities-on-26-december-2026) with multiple activities. Check both reflection journals and all ten limited quizzes with workbooks on the built app.
   - [x] Commit `8f8efec4b`. Verify lesson navigation, teacher previews and standards reports in [local Chrome](./bm2-classroom.md#published-teacher-plans-and-standards-on-26-december-2026).
-- [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
+- [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare proposals with independent teacher decisions. Exclude the placeholder marks from the [31 December test](./bm2-grading-test.md).
   - [x] Commit `2b0fe87b1`. Verify [the proposed trial budget](./bm2-classroom.md#grading-trial-budget-on-27-december-2026) before the first request. Test the full batch, an offset, an unknown model and invalid amounts. Use simulated calls only.
   - [x] Commit `b669b2ccd`. Verify [the three source models and disclosure in Week 13](./bm2-classroom.md#source-evidence-in-the-final-plan). Compare both roles, the saved assignment, retries and all 27 offline cases.
   - [x] Commit `bc1795a35`. Align [weekly reflection prompts](./bm2-classroom.md#weekly-journal-questions) with the evidence sent for grading. Verify the public score scale, partial credit, blank responses and teacher review. Preserve prior submissions.
-  - [x] Commit `b56d9aaf4`. Verify [the three-case grading command](./bm2-classroom.md#openai-trial-preparation-on-26-december-2026), standard pricing and six stop conditions with simulated responses. Keep live testing open.
+  - [x] Commit `b56d9aaf4`. Verify [the three-case grading command](./bm2-classroom.md#openai-trial-preparation-on-26-december-2026), standard pricing and six stop conditions with simulated responses.
   - [x] Commit `2a96a04dd`. Check [three submissions for each of 99 workbooks](./bm2-classroom.md#full-year-grading-evidence-on-26-december-2026). Verify the teacher warning in Chrome. Keep the live presentation out of both providers.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
   - [x] Compare the [offline teacher sheet](./bm2-classroom.md#offline-grading-comparison-on-26-december-2026) with the current 27 cases. Check the submitted work, task text, failed checks and all 234 criteria.
@@ -2037,7 +2045,7 @@ See the [local tests and live Worker procedure](./bm2-classroom.md#package-1-rev
   - [x] Commits `a700516f3` and `176c955b7`. Show teachers the original task with the submitted work. Keep manual review available if the original task is missing. Prevent a new model request without that task.
   - [x] Commit `48d4bb11f`. Check student skill criteria after a confirmed workbook grade. Use the public descriptions. Keep worked solutions private during retakes and preserve teacher evidence.
   - [x] Commit `176c955b7`. Verify the student receipt before the model responds. Preserve manual grading, replay protection and teacher authority when a proposal arrives late. Check for a saved grade without a second model request.
-  - [x] Commit `176c955b7`. Rehearse simultaneous workbook submissions, a delayed proposal, a timeout and retries on the built Worker with synthetic accounts and a [local simulator](./bm2-classroom.md#delayed-workbook-grades-on-26-december-2026). Keep the live comparison open.
+  - [x] Commit `176c955b7`. Rehearse simultaneous workbook submissions, a delayed proposal, a timeout and retries on the built Worker with synthetic accounts and a [local simulator](./bm2-classroom.md#delayed-workbook-grades-on-26-december-2026).
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
   - [x] Commit `78528a1e5`. Publish [revised project phases](./bm2-classroom.md#project-publication) over the previous full-year versions on an isolated database. Verify continuity of student progress, grades and drafts.
   - [x] Commit `f00c98df5`. Match [project work time](./bm2-classroom.md#project-timing-and-release-checks-on-26-december-2026) to the workbook phase. Remove conflicting Excel instructions. Keep saved activity links.
@@ -2055,7 +2063,7 @@ See the [local tests and live Worker procedure](./bm2-classroom.md#package-1-rev
   - [x] Recover the original 13 milestone pages, assessment plan, feedback and weekly requirements. Preserve workbook history and the final defense.
   - [x] Adapt Weeks 1 to 6 and Weeks 7 to 12 to in-app workbooks with server checks and teacher review.
   - [x] Publish each week as a separate learning sequence. Connect individual skill review without awarding group or automatic mastery credit.
-  - [x] Verify [navigation, teacher review, saved work, planned pacing, the presentation and migration](./bm2-classroom.md#full-year-verification-on-26-december-2026) locally. Continue school checks in BM-F, live grading in BM-G and release work in BM-H.
+  - [x] Verify [navigation, teacher review, saved work, planned pacing, the presentation and migration](./bm2-classroom.md#full-year-verification-on-26-december-2026) locally. Continue school checks in BM-F, grading quality checks in BM-G and release work in BM-H.
 
 - [ ] Task 6.1: Verify every accepted row against the real app registry and server grading path.
   Execute real seed/projection consumers in suitable tests. Assert rendered behavior and stored results. Do not rely on source-text searches alone.

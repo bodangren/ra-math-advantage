@@ -28,7 +28,7 @@ The previous capstone was one 72-minute lesson. The new capstone has 13 weekly e
 
 ## Acceptance criteria
 
-1. Save each attempt before grading. Send only relevant evidence to the selected provider. Reject invalid responses. Keep manual review available during an outage. Use simulated responses first. Request a replacement key by secure secret card and approval of the test cost before live use. Compare synthetic cases with teacher scores for all units and the capstone. Check privacy, latency, cost and scoring errors.
+1. Save each attempt before grading. Send only relevant evidence to the selected provider. Reject invalid responses. Keep manual review available during an outage. Use simulated responses first. Obtain separate approval before another paid test. Compare synthetic cases with teacher scores for all units and the capstone. Check privacy, latency, cost and scoring errors.
 2. Restrict class results to the assigned teacher. Test transfers and inactive accounts. Show pending attempts. Support approval, individual criterion changes, a manual score, corrections and revisions. Record the observed defense separately from its plan.
 3. Review the five required links and the evidence for 56 skills. Require event analysis in Lesson 1.1. Verify individual skills before enabling mastery. Record the introduction separately. Use eligible independent work after instruction. Require a teacher decision for graded workbooks. Exclude drafts, preliminary proposals, completion, aggregate grades and group results. Prevent duplicate credit.
 4. Show students and teachers which skill needs work and why. Check prerequisite decisions, targeted practice, retention and spaced review. Verify a correction and a later independent success. Check keyboard access, school devices, timing and concurrent submissions.
@@ -36,9 +36,9 @@ The previous capstone was one 72-minute lesson. The new capstone has 13 weekly e
 
 ## Workbook model settings
 
-Keep `BM2_WORKBOOK_PROVIDER=manual`. See the [31 December test procedure](./bm2-grading-test.md) for OpenRouter settings and approvals. Previous direct provider tests are historical.
+The live Worker uses `BM2_WORKBOOK_PROVIDER=openrouter` and `OPENROUTER_MODEL_SPREADSHEET_EVAL=~openai/gpt-luna-latest`. Daniel approved preliminary grades on 31 December. A teacher approves or changes each grade. See the [test result and settings](./bm2-grading-test.md).
 
-The server sends the assignment, locked values, rubric cells and their checks. It omits profile fields. Student explanations can still contain personal details. Use synthetic responses until the school has reviewed data handling. Test configuration, provider refusal, missing cells and the 15-second time limit before use.
+The server sends the assignment, locked values, rubric cells and their checks. It omits profile fields. Student explanations can still contain personal details. Use synthetic responses for tests. Follow school rules for personal data. Test configuration, provider refusal, missing cells and the 15-second time limit before use.
 
 ## Local results on 21 December 2026
 
@@ -127,7 +127,7 @@ The local tests used 25 synthetic students. This is a test size. The actual clas
 
 Run `node --import tsx scripts/check-workbook-grading.ts` in `apps/bus-math-v2` for the offline check. The 27 cases cover complete, incorrect and incomplete work for each unit assessment and the capstone. The 234 draft criterion scores need independent teacher review. Case numbers start at 1.
 
-Use the [independent scoring sheet](./bm2-grading-sheet.md) before reading offline results. The [current test](./bm2-grading-test.md) compares three models on three Unit 1 cases only.
+Use the [independent scoring sheet](./bm2-grading-sheet.md) before reading offline results. The [31 December test](./bm2-grading-test.md) used three models and three Unit 1 cases. Exclude the placeholder marks from all quality checks.
 
 ## Built Worker checks
 
@@ -675,7 +675,7 @@ The offline benchmark prepared all 27 synthetic cases.
 The teacher sheet matched 2,490 cells and 234 criteria, including the task text, cell references,
 point limits and failed checks. This comparison checked the fixtures only.
 The first three Unit 1 samples need independent teacher scores for 12 criteria.
-No paid request ran. Keep the live comparison, school network test and release checks open.
+No paid request ran during this check. The live comparison, school network test and release checks were open at that time.
 
 ## Full class gradebooks and printing on 26 December 2026
 
@@ -1019,8 +1019,8 @@ with statement start positions. The Business Math build passed. The root format,
 type, build and Doctor checks passed.
 
 The local test measured receipt delivery with a simulator. It cannot establish model accuracy,
-live latency, cost or capacity on the school network. Compare teacher scores with live results
-only after secure setup and approval of the test budget. Keep production acceptance open.
+live latency, cost or capacity on the school network. Compare live results only with independent teacher scores.
+Exclude placeholder marks. Keep production acceptance open.
 
 ## Full-year verification on 26 December 2026
 
@@ -1034,7 +1034,7 @@ An isolated test loaded the earlier 89-entry course. Two updates kept the origin
 
 The Business Math run passed 3,658 tests in 446 suites. The selected files had 92.51 percent line coverage. A later run passed 222 tests in 19 suites. It included the test for a partial list of published weeks. Two Chrome tests passed with synthetic accounts. The first attempt to test the Week 1 grade checked too soon. The repeat used the teacher control to check the saved proposal without another model request. It verified the weekly approval, final model, defense correction and retake. The local Worker used simulated proposals. It made no paid model request.
 
-Keep BM-F, BM-G and BM-H open. The school timetable, defense capacity, teacher workload, approval of skill mappings, live model comparison, school devices and production release still need verification.
+Keep BM-F, BM-G and BM-H open. The school timetable, defense capacity, teacher workload, approval of skill mappings, independent scoring and school devices still need verification. The [live test](./bm2-grading-test.md) used placeholder marks.
 
 ## Full-year database recovery on 26 December 2026
 
@@ -1064,7 +1064,7 @@ Set `BM2_E2E_CAPSTONE=1` for the local browser rehearsal in [the development gui
 
 Chrome showed 142 of 142 for the weekly work, 25 of 25 for the plan and 15 of 15 for the presentation. The final grade stayed pending until the teacher scored the earlier attempt. A revised defense returned the grade to pending. A successful defense restored 100 percent. The new student still had 56 unseen skills and no practice history. These synthetic scores test grade calculations. They do not measure teaching quality or agreement with a live model.
 
-The focused run passed 157 tests in six suites. Line coverage in the gradebook module was 90.55 percent. The local Worker used manual grading. The classroom trial, live model comparison and release checks remain open.
+The focused run passed 157 tests in six suites. Line coverage in the gradebook module was 90.55 percent. The local Worker used manual grading. The classroom trial and independent score comparison remain open.
 
 ## Full-year class reporting and review on 26 December 2026
 
@@ -1134,7 +1134,7 @@ Two Chrome tests passed on a local Worker with synthetic accounts and simulated 
 
 ## OpenAI trial preparation on 26 December 2026
 
-The [31 December OpenRouter test](./bm2-grading-test.md) replaces this proposal. No spending was approved.
+The [31 December OpenRouter test](./bm2-grading-test.md) replaces this proposal. All nine requests in the replacement test completed with BYOK.
 
 ## Project timing and release checks on 26 December 2026
 
@@ -1267,7 +1267,7 @@ The local run passed 409 tests in 60 files. The measured routes and components h
 
 ## Grading trial budget on 27 December 2026
 
-The [31 December OpenRouter test](./bm2-grading-test.md) replaces this proposal. No spending was approved.
+The [31 December OpenRouter test](./bm2-grading-test.md) replaces this proposal. All nine requests in the replacement test completed with BYOK.
 
 ## Full-width quiz input
 

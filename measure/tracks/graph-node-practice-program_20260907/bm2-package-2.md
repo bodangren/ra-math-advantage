@@ -71,6 +71,8 @@ Keep two attempts for each of the three Unit 1 test tiers and each Unit 2 to 4 t
 
 ## Teacher rehearsal and approval
 
+**Historical rehearsal.** The [31 December grading decision](./bm2-grading-test.md) supersedes the provider and payment instructions below. Luna now proposes workbook grades. The teacher approves or changes each grade.
+
 1. The operator must identify the correct deployment. Use secure settings for the school and first teacher. Clear the settings immediately. The synthetic starting state had 89 lessons, three demo profiles, two progress rows and no classes, enrollments or submissions. The local update preserved 1,219 phase and section references.
 2. The first roster creates the class. Select Accounts, then Bulk Import. Paste one name per line. Review the usernames. Check 25 cards and print before closing. The app does not redisplay the original passwords.
 3. Sign in from a card. Work through 1.1 and 1.2. The first workbook is in 1.3. Submit it for teacher review. Use the two criterion fields for 4 and 2 points. A total alone omits skill evidence. Check 6/6 in the unit gradebook.

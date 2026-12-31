@@ -1,8 +1,10 @@
 # Business Math preliminary grading test
 
-**Hold for Daniel’s approval.** Keep classroom grading manual. No key is needed to score the [three Unit 1 workbooks](./bm2-grading-sheet.md). Daniel must supply 12 independent scores before he sees any comparison.
+**Live since 31 December 2026.** Daniel approved `~openai/gpt-luna-latest` for Business Math preliminary grades. A teacher approves or changes each grade. Convex runs `41833bb3a`. The Worker runs `5cc766c26` with the OpenRouter secret Daniel supplied.
 
-## Before a paid test
+All nine paid requests completed with bring your own key (BYOK). The teacher marks were placeholders. Exclude them from all grading comparisons. To assess grading quality, score the [three Unit 1 workbooks](./bm2-grading-sheet.md) independently before reading model results.
+
+## Before another paid test
 
 1. Obtain approval for one run of up to US$1. This covers all nine requests together. Use only synthetic cases. Do not change a Worker or Convex setting.
 2. In OpenRouter, configure only Daniel’s new OpenAI key for these models. Use standard pricing. Set **Shared capacity fallback** to **Never use any other provider or key for this key’s models**. Include BYOK (bring your own key) usage in the budget guardrail. Check the limits at both providers. [OpenRouter BYOK guide](https://openrouter.ai/docs/guides/overview/auth/byok)
@@ -48,15 +50,15 @@ The benchmark uses the same `spreadsheetEval` provider as the classroom. The app
 
 The server saves the workbook first. A failure leaves it pending for manual grading. In AI mode the teacher sees **No preliminary grade is available.** Checking for a saved grade is free. A retry can cost money. The wait period is 30 seconds from the request. After a failed retry the teacher can enter a grade or try later. Manual mode hides these controls. The teacher must approve or override every proposal. Grade the live defense manually.
 
-## Feature settings for the next version
+## Current feature settings
 
-Every model feature needs the server secret `OPENROUTER_API_KEY`. A key and spreadsheet model alone enable none of them. Leave all roles unset for the manual release. Do not add a key to the current live Worker. The older version has no separate switch for legacy feedback.
+Every model feature needs the server secret `OPENROUTER_API_KEY`. Daniel enabled preliminary grading only. Leave the other Business Math features off.
 
 | Feature | Additional settings |
 | --- | --- |
-| Business Math preliminary grade and teacher retry | `BM2_WORKBOOK_PROVIDER=openrouter` and `OPENROUTER_MODEL_SPREADSHEET_EVAL` with one approved alias |
+| Business Math preliminary grade and teacher retry | `BM2_WORKBOOK_PROVIDER=openrouter` and `OPENROUTER_MODEL_SPREADSHEET_EVAL=~openai/gpt-luna-latest` |
 | Legacy spreadsheet feedback | `BM2_SPREADSHEET_AI_FEEDBACK=true` and `OPENROUTER_MODEL_SPREADSHEET_EVAL` |
 | Lesson chat in either app | `OPENROUTER_MODEL_STUDENT_TUTOR` in that app |
 | Business Math teacher error summary | `OPENROUTER_MODEL_ACCOUNTING_EVAL` |
 
-The reserved math evaluation setting has no caller. Classroom use needs a separate decision on privacy, model, spending and quality. Update Convex before enabling proposals. Each new proposal stores the served model on the existing workbook attempt. Earlier proposals can omit the field. The separate home page change also waits for the next Convex version.
+The reserved math evaluation setting has no caller. Each new proposal stores the served model on the existing workbook attempt. Earlier proposals can omit the field.

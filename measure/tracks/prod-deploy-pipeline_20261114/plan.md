@@ -142,7 +142,7 @@ _Story ref: spec.md#story-s3_
 - [ ] Task: S3 Deploy — the first BM2 deploy through the pipeline
     - [ ] Run `git merge-base --is-ancestor 472fd719 HEAD`. Confirm exit code 0 (spec D13). If it fails, stop.
     - [ ] Confirm the production data recovery procedure. Verify that the current Business Math update preserves prior work on an isolated copy. Keep the Worker offline during setup.
-    - [ ] Check the Business Math variables in the spec. Set `BM2_WORKBOOK_PROVIDER=manual` until Daniel approves classroom grading. After the Convex update and approval, use `openrouter` and the approved `OPENROUTER_MODEL_SPREADSHEET_EVAL`. Keep other OpenRouter roles separate.
+    - [ ] Verify the live Business Math settings. Keep `BM2_WORKBOOK_PROVIDER=openrouter` and `OPENROUTER_MODEL_SPREADSHEET_EVAL=~openai/gpt-luna-latest`. Leave the other roles unset.
     - [ ] Keep `BM2_SKILL_REVIEWS` unset until the teacher approves the review content and skill mappings. Verify the prerequisite links. Set `enabled` only after approval.
     - [ ] Set `NEXT_PUBLIC_SITE_URL` in `apps/bus-math-v2/wrangler.jsonc` to the workers.dev URL of `bus-math-v2` that S1 recorded. Commit: `chore(bm2): set the site URL of the Worker`.
     - [ ] Follow [D7](./spec.md) for both apps. Keep Daniel’s OpenAI key in OpenRouter. Set `OPENROUTER_API_KEY` only for approved roles. Check the secret names without reading the values.

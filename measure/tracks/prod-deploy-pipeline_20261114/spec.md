@@ -90,11 +90,12 @@ production deploy of each app to the PM orchestrator as a deploy gate record.
 | math | `CONVEX_DEPLOY_KEY` | secret | `npx convex deployment token create --prod`, piped into `wrangler secret put`; only when the base track evidence keeps a no-user server call |
 | bm2 | `NEXT_PUBLIC_CONVEX_URL` | var (build and run) | `https://quiet-swan-141.convex.cloud` |
 | bm2 | `NEXT_PUBLIC_SITE_URL` | var | the workers.dev URL of the Worker |
-| bm2 | `BM2_WORKBOOK_PROVIDER` | var | Keep `manual`. Use `openrouter` only after the next Convex version and classroom approval. |
+| bm2 | `BM2_WORKBOOK_PROVIDER` | var | Use `openrouter`. Daniel approved preliminary grades on 31 December 2026. |
 | bm2 | `BM2_SPREADSHEET_AI_FEEDBACK` | var | Leave unset. Only `true` permits legacy feedback in the new version. |
 | bm2 | `BM2_SKILL_REVIEWS` | var | Leave unset until the teacher approves the skill mappings, prerequisites, questions and answers. Then set `enabled`. |
-| bm2 | `OPENROUTER_API_KEY` | secret | Daniel supplies this key through a secret card for approved OpenRouter roles only. |
-| bm2 | `OPENROUTER_MODEL_STUDENT_TUTOR`, `OPENROUTER_MODEL_SPREADSHEET_EVAL`, `OPENROUTER_MODEL_ACCOUNTING_EVAL` | var | Leave unset until Daniel approves each role and the cost (D7). |
+| bm2 | `OPENROUTER_API_KEY` | secret | Daniel set this Worker secret for preliminary grades. |
+| bm2 | `OPENROUTER_MODEL_SPREADSHEET_EVAL` | var | `~openai/gpt-luna-latest` |
+| bm2 | `OPENROUTER_MODEL_STUDENT_TUTOR`, `OPENROUTER_MODEL_ACCOUNTING_EVAL` | var | Leave unset until Daniel approves each role and the cost (D7). |
 | bm2 | `CONVEX_DEPLOY_KEY` | secret | as for the math app; only when the BM2 auth track evidence keeps a no-user server call |
 | danielson | none | — | static app |
 
