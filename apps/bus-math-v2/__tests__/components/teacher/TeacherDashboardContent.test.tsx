@@ -123,10 +123,14 @@ describe("TeacherDashboardContent", () => {
   });
   it("searches name and username within a class without changing the full queue count", () => {
     dashboard();
+    expect(
+      screen.getByRole("button", { name: "Reset Password for Demo Student (@demo_student)" }),
+    ).toBeVisible();
     const search = screen.getByRole("searchbox", { name: "Find a student" });
     fireEvent.change(search, { target: { value: " QUIET " } });
     expect(screen.queryByText("Demo Student")).toBeNull();
     expect(screen.getByText("quiet_student")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Reset Password for quiet_student" })).toBeVisible();
     fireEvent.change(screen.getByRole("combobox", { name: "Class" }), { target: { value: "b" } });
     expect(screen.getByText("No students match these filters.")).toBeVisible();
     expect(screen.getByRole("link", { name: "3 workbooks to review" })).toBeVisible();
@@ -197,6 +201,42 @@ describe("Restoring student access", () => {
       }),
     );
     expect(refresh).toHaveBeenCalledOnce();
+  });
+  it("finds the restored account even when the filters would hide it", async () => {
+    const student = {
+      ...sampleStudents[0],
+      id: "a",
+      username: "user_a",
+      displayName: "Alex",
+      classes: [],
+    };
+    const teacher = { username: "teacher", organizationName: "School" };
+    const view = render(
+      <TeacherDashboardContent
+        teacher={teacher}
+        students={sampleStudents}
+        deactivated={[student]}
+      />,
+    );
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "quiet" } });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "a" } });
+    fireEvent.click(screen.getByRole("button", { name: /All phases complete/ }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(Response.json({ studentId: "a", deactivated: false })),
+    );
+    fireEvent.click(screen.getByText(/Deactivated students/));
+    fireEvent.click(screen.getByRole("button", { name: "Reactivate Alex" }));
+    expect(screen.queryByRole("button", { name: /Reset Password for Alex/ })).toBeNull();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Restore access" }));
+    });
+    view.rerender(
+      <TeacherDashboardContent teacher={teacher} students={[...sampleStudents, student]} />,
+    );
+    expect(search).toHaveValue("user_a");
+    expect(screen.getByRole("button", { name: "Reset Password for Alex (@user_a)" })).toBeVisible();
   });
   it("keeps the record available after a failed restore", async () => {
     vi.stubGlobal(

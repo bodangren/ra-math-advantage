@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { MoreHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ interface TeacherStudentActionsProps {
   studentId: string;
   username: string;
   displayName: string;
-  onStudentUpdated: (update: StudentAccountUpdate) => void;
+  onStudentUpdated?: (update: StudentAccountUpdate) => void;
 }
 
 interface ResetPasswordResponse extends Credential {
@@ -88,15 +88,14 @@ function DialogShell({
 }
 
 /**
- * Renders a dropdown menu with student management actions (reset password,
- * edit details and deactivate) and their associated dialog workflows.
+ * Show a password reset button. Grids that handle account updates get the full menu.
  *
  * @param props - Component props.
  * @param props.studentId - The student’s unique ID.
  * @param props.username - The student’s username.
  * @param props.displayName - The student’s display name.
  * @param props.onStudentUpdated - Callback when a student is updated.
- * @returns A dropdown menu with action items and dialogs.
+ * @returns The account controls and confirmation dialogs.
  */
 export function TeacherStudentActions({
   studentId,
@@ -122,6 +121,20 @@ export function TeacherStudentActions({
   const [editError, setEditError] = useState<string | null>(null);
 
   useProtectStudentCredentials((isReset && editLoading) || !!credentials);
+
+  function showConfirmation() {
+    confirmation.current?.showModal();
+    cancel.current?.focus();
+  }
+
+  useLayoutEffect(() => {
+    if (!onStudentUpdated && isReset) showConfirmation();
+  }, [onStudentUpdated, isReset]);
+
+  function startReset() {
+    setEditError(null);
+    setAction("reset");
+  }
 
   async function performResetPassword() {
     if (editLoading || credentials) return;
@@ -190,7 +203,7 @@ export function TeacherStudentActions({
       }
 
       if (update.deactivate) closeConfirmation();
-      onStudentUpdated({
+      onStudentUpdated?.({
         studentId: payload.studentId,
         displayName: payload.displayName,
         deactivated: payload.deactivated,
@@ -206,57 +219,63 @@ export function TeacherStudentActions({
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            ref={trigger}
-            type="button"
-            variant="outline"
-            size="sm"
-            aria-label={`Actions for ${name}`}
-            className="h-8 px-2"
-          >
-            <MoreHorizontal className="size-4" aria-hidden="true" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          onCloseAutoFocus={(event) => {
-            // Wait until the menu releases focus before opening the modal.
-            if (!confirmation.current) return;
-            event.preventDefault();
-            confirmation.current.showModal();
-            cancel.current?.focus();
-          }}
+      {!onStudentUpdated ? (
+        <Button
+          ref={trigger}
+          type="button"
+          variant="outline"
+          className="min-h-11"
+          aria-haspopup="dialog"
+          aria-label={`Reset Password for ${name}${name === username ? "" : " (@" + username + ")"}`}
+          onClick={startReset}
         >
-          <DropdownMenuItem
-            onSelect={() => {
-              setEditError(null);
-              setAction("reset");
+          Reset Password
+        </Button>
+      ) : (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              ref={trigger}
+              type="button"
+              variant="outline"
+              size="sm"
+              aria-label={`Actions for ${name}`}
+              className="h-8 px-2"
+            >
+              <MoreHorizontal className="size-4" aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            onCloseAutoFocus={(event) => {
+              // Wait until the menu releases focus before opening the modal.
+              if (!confirmation.current) return;
+              event.preventDefault();
+              showConfirmation();
             }}
           >
-            Reset Password
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() => {
-              setEditDisplayName(displayName);
-              setEditError(null);
-              setIsEditDialogOpen(true);
-            }}
-          >
-            Edit Details
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onSelect={() => {
-              setEditError(null);
-              setAction("deactivate");
-            }}
-            className="text-destructive"
-          >
-            Deactivate Student
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <DropdownMenuItem onSelect={startReset}>Reset Password</DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => {
+                setEditDisplayName(displayName);
+                setEditError(null);
+                setIsEditDialogOpen(true);
+              }}
+            >
+              Edit Details
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() => {
+                setEditError(null);
+                setAction("deactivate");
+              }}
+              className="text-destructive"
+            >
+              Deactivate Student
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
 
       {action && (
         <dialog

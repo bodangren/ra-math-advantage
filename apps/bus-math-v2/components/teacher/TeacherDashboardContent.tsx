@@ -1,7 +1,8 @@
 "use client";
 
+import { TeacherStudentActions } from "./TeacherStudentActions";
 import { TeacherLastActive } from "./TeacherLastActive";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -41,7 +42,8 @@ export function TeacherDashboardContent({
   const [restoreError, setRestoreError] = useState(false);
   const [notice, setNotice] = useState("");
 
-  async function restore(studentId: string, name: string) {
+  const searchInput = useRef<HTMLInputElement>(null);
+  async function restore(studentId: string, name: string, username: string) {
     if (restoring) return;
     setRestoreError(false);
     setRestoring(true);
@@ -56,6 +58,10 @@ export function TeacherDashboardContent({
       if (result.studentId !== studentId || result.deactivated !== false) throw new Error();
       setSelected(null);
       setNotice("Restored access for " + name + ".");
+      setFilter("all");
+      setClassId("");
+      setSearch(username);
+      searchInput.current?.focus();
       router.refresh();
     } catch {
       setRestoreError(true);
@@ -153,7 +159,10 @@ export function TeacherDashboardContent({
                         >
                           Cancel
                         </Button>
-                        <Button disabled={restoring} onClick={() => void restore(student.id, name)}>
+                        <Button
+                          disabled={restoring}
+                          onClick={() => void restore(student.id, name, student.username)}
+                        >
                           {restoring ? "Restoring…" : "Restore access"}
                         </Button>
                       </div>
@@ -205,6 +214,7 @@ export function TeacherDashboardContent({
               <label className="grid gap-1 text-sm font-medium">
                 Find a student
                 <Input
+                  ref={searchInput}
                   type="search"
                   placeholder="Name or username"
                   value={search}
@@ -266,7 +276,7 @@ export function TeacherDashboardContent({
               {visible.map((s) => (
                 <li
                   key={s.id}
-                  className="grid items-center gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+                  className="grid items-center gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]"
                 >
                   <div className="min-w-0 [overflow-wrap:anywhere]">
                     <Link
@@ -299,6 +309,11 @@ export function TeacherDashboardContent({
                       </p>
                     )}
                   </div>
+                  <TeacherStudentActions
+                    studentId={s.id}
+                    username={s.username}
+                    displayName={s.displayName ?? ""}
+                  />
                 </li>
               ))}
             </ul>

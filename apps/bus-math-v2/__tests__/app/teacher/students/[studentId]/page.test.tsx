@@ -11,6 +11,7 @@ const mockRequireTeacherSessionClaims = vi.fn();
 const mockFetchInternalQuery = vi.fn();
 
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
   redirect: (path: string) => mockRedirect(path),
   notFound: () => mockNotFound(),
 }));
@@ -118,6 +119,9 @@ describe("Teacher student detail page", () => {
     expect(screen.getByText("Demo School")).toBeInTheDocument();
     expect(screen.getByText("Demo Student")).toBeInTheDocument();
     expect(screen.getByText("@demo_student")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Reset Password for Demo Student (@demo_student)" }),
+    ).toBeVisible();
     expect(screen.getAllByText("1 / 2").length).toBeGreaterThan(0);
     expect(screen.getByText("50%")).toBeInTheDocument();
     expect(screen.getByText("No progress in 7 days")).toBeInTheDocument();

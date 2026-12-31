@@ -1,3 +1,4 @@
+import { TeacherStudentActions } from "@/components/teacher/TeacherStudentActions";
 import { TeacherLastActive } from "@/components/teacher/TeacherLastActive";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -89,9 +90,16 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
                 <CardTitle>{viewModel.studentLabel}</CardTitle>
                 <CardDescription>@{student.username}</CardDescription>
               </div>
-              <Badge variant="outline" className={viewModel.status.emphasisClassName}>
-                {viewModel.status.label}
-              </Badge>
+              <div className="flex flex-wrap items-center gap-3">
+                <Badge variant="outline" className={viewModel.status.emphasisClassName}>
+                  {viewModel.status.label}
+                </Badge>
+                <TeacherStudentActions
+                  studentId={student.id}
+                  username={student.username}
+                  displayName={student.displayName ?? ""}
+                />
+              </div>
             </div>
             <CardDescription>{viewModel.guidance}</CardDescription>
             <nav aria-label="Student reports" className="flex flex-wrap gap-x-5">

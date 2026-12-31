@@ -25,6 +25,24 @@ describe("TeacherStudentActions", () => {
     vi.stubGlobal("fetch", vi.fn());
   });
 
+  it("opens the same confirmation by keyboard from the visible reset button", async () => {
+    const user = userEvent.setup();
+    render(
+      <TeacherStudentActions studentId="student-1" username="alex.lee" displayName="Alex Lee" />,
+    );
+    const button = screen.getByRole("button", { name: "Reset Password for Alex Lee (@alex.lee)" });
+    expect(button).toHaveTextContent("Reset Password");
+    await user.tab();
+    expect(button).toHaveFocus();
+    await user.keyboard("{Enter}");
+    const dialog = screen.getByRole("dialog", { name: "Reset the password for Alex Lee?" });
+    expect(dialog).toHaveTextContent("@alex.lee");
+    expect(within(dialog).getByRole("button", { name: "Cancel" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(button).toHaveFocus();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it.each(["Escape", "Cancel"])("keeps the old password after %s", async (method) => {
     const { user, trigger, dialog, onStudentUpdated } = await openConfirmation("Reset Password");
     if (method === "Cancel") await user.keyboard("{Enter}");
