@@ -68,11 +68,6 @@ export function watchSession(onReturn: () => void, onChange = onReturn) {
 function leaveSession(path: string) {
   if (document.documentElement.hidden) return;
   document.documentElement.hidden = true;
-  // The user already confirmed unsaved work, or signed out in another tab.
-  window.addEventListener("beforeunload", (event) => event.stopImmediatePropagation(), {
-    capture: true,
-    once: true,
-  });
   window.location.replace(path);
 }
 
@@ -132,6 +127,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const time = Number(marker?.slice(signedOutAt.length));
       if (time >= performance.timeOrigin && time <= Date.now()) leaveSession("/");
     };
+    // Chrome runs window unload handlers in registration order. Register
+    // before the lesson can become dirty. Only suppress a second warning
+    // after the session has already ended.
+    const leaving = (event: BeforeUnloadEvent) => {
+      if (document.documentElement.hidden) event.stopImmediatePropagation();
+    };
     const hide = (event: PageTransitionEvent) => {
       if (event.persisted) document.documentElement.hidden = true;
     };
@@ -143,10 +144,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
     check();
     const stop = watchSession(check);
+    window.addEventListener("beforeunload", leaving, true);
     window.addEventListener("pagehide", hide);
     window.addEventListener("pageshow", restore);
     return () => {
       stop();
+      window.removeEventListener("beforeunload", leaving, true);
       window.removeEventListener("pagehide", hide);
       window.removeEventListener("pageshow", restore);
     };

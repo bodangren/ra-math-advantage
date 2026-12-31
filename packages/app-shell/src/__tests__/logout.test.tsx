@@ -101,3 +101,22 @@ it("covers a late private page even when session lookup fails and storage is ful
   await vi.waitFor(() => expect(replace).toHaveBeenCalledExactlyOnceWith("/"));
   expect(document.documentElement.hidden).toBe(true);
 });
+
+it("asks once before sign-out and does not ask again after the cookie clears", async () => {
+  const send = await setup();
+  const confirm = vi.fn(() => true);
+  const replace = vi.fn();
+  vi.stubGlobal("location", { replace });
+  vi.stubGlobal("confirm", confirm);
+  send.mockResolvedValueOnce(Response.json({ ok: true }));
+  const warn = (event: Event) => event.preventDefault();
+  window.addEventListener("beforeunload", warn);
+  try {
+    fireEvent.click(screen.getByRole("button"));
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledExactlyOnceWith("/"));
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
+  } finally {
+    window.removeEventListener("beforeunload", warn);
+  }
+});

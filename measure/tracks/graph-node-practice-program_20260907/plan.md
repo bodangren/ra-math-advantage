@@ -1755,7 +1755,7 @@ Claude Code reported that all 101 lessons went live on 30 December at `3e598539e
 - [x] `753522a28` uses browser dates for teacher and student reports and CSV files. Inactivity remains seven elapsed days. The separate practice schedule still uses its published UTC cutoff.
 - [x] `accc869c3` omits gradebook fractions without possible points.
 - [x] `a7d4408af` hides preliminary grading controls in manual mode.
-- [~] Verify the Worker and shared shell locally. See the Git note on this checkpoint for final results. No Convex change is necessary. Keep all publication steps out of this update.
+- [x] Local Chrome verified both roles and browser history. It showed a second warning after confirmation. Register the shared handler before editable work loads. See the Git note on the correction for the final checks. No Convex change is necessary. Keep all publication steps out of this update.
 - [ ] Claude Code reviews the update. After any approved Worker update, close or reload all older tabs before students share computers.
 
 ### Business Math publication timeout
