@@ -79,7 +79,7 @@ function simulated(data: unknown = models, patch: Record<string, unknown> = {}, 
       expect(req.headers.get("authorization")).toBeNull();
       return Response.json({ data });
     }
-    expect(req.redirect).toBe("error");
+    expect(req.redirect).toBe("manual");
     expect(req.url).toBe("https://openrouter.ai/api/v1/chat/completions");
     const body = await req.json();
     bodies.push(body);
@@ -292,4 +292,16 @@ it("parses the twelve chat marks and checks all limits offline", async () => {
   ])
     await expect(runBenchmark(live, bad)).rejects.toThrow();
   expect(wire).not.toHaveBeenCalled();
+});
+
+it("stops at a temporary redirect without replaying a paid request", async () => {
+  wire
+    .mockResolvedValueOnce(Response.json({ data: models }))
+    .mockResolvedValue(
+      new Response(null, { status: 307, headers: { location: "https://invalid.invalid/never" } }),
+    );
+  const result = await runBenchmark(live, grades);
+  expect(result).toMatchObject({ complete: false, cases: [{ scores: null }] });
+  expect(wire).toHaveBeenCalledTimes(2);
+  expect(new Request(...wire.mock.calls[1]).redirect).toBe("manual");
 });

@@ -224,7 +224,7 @@ export function resolveStructuredProviderFromEnv(role: AiRole): StructuredProvid
                 },
               } as unknown as Parameters<typeof client.chat.send>[0],
               request.maxRetries === 0
-                ? { signal: request.abortSignal, redirect: "error", retries: { strategy: "none" } }
+                ? { signal: request.abortSignal, redirect: "manual", retries: { strategy: "none" } }
                 : request.abortSignal
                   ? { signal: request.abortSignal }
                   : undefined,

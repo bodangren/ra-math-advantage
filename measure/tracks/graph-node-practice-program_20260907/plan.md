@@ -1752,6 +1752,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 On 31 December Daniel selected OpenRouter with his own OpenAI key for both math apps. Compare `~openai/gpt-luna-latest`, `~openai/gpt-terra-latest` and `~openai/gpt-sol-latest`. Manual grading stays on. Daniel has not approved spending.
 
 - [x] `f5b9f593c` prepares the [comparison](./bm2-grading-test.md) for three models and three Unit 1 workbooks. The public prices required 45 cents of the US$1 limit. Simulated responses verified the request limits, strict output, billing checks and stop conditions.
+- [x] The local Worker rejected the Fetch redirect mode `error` before sending a request. Use `manual` for grading requests. Verify that a redirect stops the trial after one request. Leave the Node catalog check unchanged.
 - [x] Prepare the [independent scoring sheet](./bm2-grading-sheet.md). Check teacher failure messages. Require separate approval settings for legacy feedback. Keep all other AI roles off.
 - [x] `f5b9f593c` saves the served model on each new proposal. Older attempts remain readable. Wait for the next Convex version before classroom use.
 - [x] `e1749d2c8` reads the published phases concurrently and reads the activity sections once. The curriculum query already reads lesson versions concurrently. Verify hosted timing after the next approved Convex update.
