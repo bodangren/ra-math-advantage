@@ -55,6 +55,28 @@ const twoStudents: GradebookRow[] = [
 // ---------------------------------------------------------------------------
 
 describe("GradebookGrid rendering", () => {
+  it("shows completion without a fraction for work with no points and keeps a real zero", () => {
+    const row = makeRow("s1", "Ada", "ada", [makeCell(8), makeCell(9)]);
+    const peer = { completed: true, score: 0, maxScore: 0 };
+    row.cells[0].independentPractice = peer;
+    row.cells[0].assessments = [
+      { ...peer, title: "Peer review", activityId: "peer", status: "graded", isWorkbook: false },
+      {
+        ...peer,
+        title: "Quiz",
+        activityId: "quiz",
+        status: "graded",
+        isWorkbook: false,
+        maxScore: 5,
+      },
+    ];
+    row.cells[1].assessment = peer;
+    render(<GradebookGrid rows={[row]} lessons={[makeLesson(8), makeLesson(9)]} unitNumber={1} />);
+    expect(screen.queryAllByText("0/0")).toHaveLength(0);
+    expect(screen.getByText("IP")).toBeVisible();
+    expect(screen.getByText("0/5")).toBeVisible();
+  });
+
   it("prints all 11 lessons with the student name and marks outside the control layout", () => {
     render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
     const table = screen.getByRole("table");

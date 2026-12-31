@@ -103,7 +103,7 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
             </>
           ) : (
             independentPractice.score != null &&
-            independentPractice.maxScore != null && (
+            (independentPractice.maxScore ?? 0) > 0 && (
               <span>
                 {independentPractice.score}/{independentPractice.maxScore}
               </span>
@@ -125,7 +125,7 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
               </>
             )}
             {!pending &&
-              (item.status === "graded" && item.score != null && item.maxScore != null ? (
+              (item.status === "graded" && item.score != null && (item.maxScore ?? 0) > 0 ? (
                 <span>
                   {item.score}/{item.maxScore}
                 </span>
@@ -153,7 +153,7 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
       })}
       {mark && (
         <span>
-          {assessment.score != null && assessment.maxScore != null
+          {assessment.score != null && (assessment.maxScore ?? 0) > 0
             ? assessment.score + "/" + assessment.maxScore
             : "Submitted"}
         </span>
