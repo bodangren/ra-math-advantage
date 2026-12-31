@@ -149,3 +149,38 @@ describe("S3 adversarial wire", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
+it("can restrict a grading request to one charged attempt and capture usage before validation", async () => {
+  const onUsage = vi.fn();
+  const bodies: Record<string, unknown>[] = [];
+  fetchMock.mockImplementation(async (req, init) => {
+    const b = await new Request(req, init).json();
+    bodies.push(b);
+    return completion("", "openai/gpt-6-luna");
+  });
+  const result = await spreadsheetProvider()({
+    ...REQUEST,
+    maxTokens: 4096,
+    onUsage,
+    maxRetries: 0,
+    provider: {
+      only: ["openai"],
+      allowFallbacks: false,
+      maxPrice: { prompt: "1", completion: "2", request: "0" },
+    },
+  });
+  expect(result).toMatchObject({ ok: false });
+  expect(bodies).toHaveLength(1);
+  expect(bodies[0]).toMatchObject({
+    provider: {
+      only: ["openai"],
+      allow_fallbacks: false,
+      require_parameters: true,
+      max_price: { prompt: "1", completion: "2", request: "0" },
+    },
+    max_tokens: 4096,
+  });
+  expect(onUsage).toHaveBeenCalledExactlyOnceWith({
+    model: "openai/gpt-6-luna",
+    usage: expect.objectContaining({ promptTokens: 7, completionTokens: 3 }),
+  });
+});

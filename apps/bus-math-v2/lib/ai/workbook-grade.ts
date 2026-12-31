@@ -6,9 +6,14 @@ import type { SpreadsheetData } from "@/components/activities/spreadsheet";
 import { coordinatesToA1 } from "@/components/activities/spreadsheet/SpreadsheetHelpers";
 import type { SpreadsheetEvaluatorActivityProps } from "@/lib/schemas/activity-props";
 
+export const workbookModels = [
+  "~openai/gpt-luna-latest",
+  "~openai/gpt-terra-latest",
+  "~openai/gpt-sol-latest",
+];
 export const workbookMaxOutputTokens = 4096;
 
-const proposalSchema = z.strictObject({
+export const proposalSchema = z.strictObject({
   criteria: z.array(
     z.strictObject({
       id: z.string(),
@@ -20,47 +25,17 @@ const proposalSchema = z.strictObject({
   ),
 });
 
-// A benchmark may record token counts. Never forward provider text or request metadata.
-const count = z.number().int().nonnegative();
-const usageSchema = z
-  .object({
-    input_tokens: count,
-    output_tokens: count,
-    input_tokens_details: z.object({
-      cached_tokens: count,
-      cache_write_tokens: count.optional(),
-      cache_write_tokens_details: z
-        .object({ ttl_30m_tokens: count, ttl_12h_tokens: count })
-        .optional(),
-    }),
-    output_tokens_details: z.object({ reasoning_tokens: count }).optional(),
-  })
-  .refine((value) => {
-    const details = value.input_tokens_details;
-    const writes = details.cache_write_tokens ?? 0;
-    const split = details.cache_write_tokens_details;
-    return (
-      details.cached_tokens + writes <= value.input_tokens &&
-      (!split || split.ttl_30m_tokens + split.ttl_12h_tokens === writes) &&
-      (value.output_tokens_details?.reasoning_tokens ?? 0) <= value.output_tokens
-    );
-  });
-export type WorkbookUsage = z.infer<typeof usageSchema>;
-type RecordUsage = (usage: WorkbookUsage, standardModelMatched: boolean) => void;
+export type WorkbookInput = {
+  instructions: string;
+  initialData: SpreadsheetData;
+  rubric: NonNullable<SpreadsheetEvaluatorActivityProps["rubric"]>;
+  sheets?: SpreadsheetEvaluatorActivityProps["sheets"];
+  spreadsheetData: SpreadsheetData;
+  validationResult: ValidationResult;
+};
 
-export async function proposeWorkbookGrade(
-  input: {
-    instructions: string;
-    initialData: SpreadsheetData;
-    rubric: NonNullable<SpreadsheetEvaluatorActivityProps["rubric"]>;
-    sheets?: SpreadsheetEvaluatorActivityProps["sheets"];
-    spreadsheetData: SpreadsheetData;
-    validationResult: ValidationResult;
-  },
-  recordUsage?: RecordUsage,
-) {
+export function workbookMessages(input: WorkbookInput) {
   const { instructions, initialData, rubric, spreadsheetData, validationResult } = input;
-  if (requiresObservation(rubric)) return null;
   const lockedCells: Record<string, string | number> = {};
   initialData.forEach((row, r) => {
     row.forEach((cell, c) => {
@@ -90,6 +65,25 @@ export async function proposeWorkbookGrade(
       }),
     },
   ];
+  return messages;
+}
+
+type Trial = {
+  maxPrice: { prompt: string; completion: string; request: string };
+  record: (model: string | null, usage: unknown) => void;
+};
+
+export async function proposeWorkbookGrade(input: WorkbookInput, trial?: Trial) {
+  const { rubric, spreadsheetData } = input;
+  if (
+    requiresObservation(rubric) ||
+    process.env.BM2_WORKBOOK_PROVIDER !== "openrouter" ||
+    !workbookModels.includes(process.env.OPENROUTER_MODEL_SPREADSHEET_EVAL ?? "")
+  )
+    return null;
+  const provider = resolveStructuredProviderFromEnv("spreadsheetEval");
+  if (!provider) return null;
+  const messages = workbookMessages(input);
   const controller = new AbortController();
   let timeout: ReturnType<typeof setTimeout> | undefined;
   const deadline = new Promise<null>((resolve) => {
@@ -99,11 +93,33 @@ export async function proposeWorkbookGrade(
     }, 15_000);
   });
   let data: unknown;
+  let servedModel: string | undefined;
   try {
-    data = await Promise.race([
-      requestProposal(messages, controller.signal, recordUsage),
+    const response = await Promise.race([
+      provider({
+        schemaName: "workbook_grade",
+        schema: proposalSchema,
+        messages,
+        abortSignal: controller.signal,
+        maxTokens: workbookMaxOutputTokens,
+        maxRetries: 0,
+        provider: { only: ["openai"], allowFallbacks: false, maxPrice: trial?.maxPrice },
+        onUsage: ({ model, usage }) => {
+          if (controller.signal.aborted) return;
+          const served =
+            model &&
+            /^openai\/[a-z0-9][a-z0-9._-]{0,100}$/i.test(model) &&
+            !/-latest$|sk-/i.test(model)
+              ? model
+              : null;
+          if (served) servedModel = served;
+          trial?.record(served, usage);
+        },
+      }),
       deadline,
     ]);
+    if (!response?.ok || !servedModel) return null;
+    data = response.data;
   } catch {
     return null;
   } finally {
@@ -120,7 +136,9 @@ export async function proposeWorkbookGrade(
       result.cells.some((cell) => !rule.cells.includes(cell))
     )
       return null;
-    const blank = rule.cells.some((cell) => String(cells[cell]).trim() === "");
+    const blank = rule.cells.some(
+      (cell) => String(getCellValue(spreadsheetData, cell)).trim() === "",
+    );
     if (
       rule.id === "reflection" &&
       (![0, 0.5, 1].includes(result.points) || (blank && result.points !== 0))
@@ -128,82 +146,5 @@ export async function proposeWorkbookGrade(
       return null;
     if (blank) result.missingEvidence = true;
   }
-  return parsed.data.criteria;
-}
-
-async function requestProposal(
-  messages: Array<{ role: "system" | "user"; content: string }>,
-  signal: AbortSignal,
-  recordUsage?: RecordUsage,
-): Promise<unknown> {
-  const selected = process.env.BM2_WORKBOOK_PROVIDER ?? "openrouter";
-  const name = "workbook_grade";
-  if (selected === "openrouter") {
-    const provider = resolveStructuredProviderFromEnv("spreadsheetEval");
-    if (!provider) return null;
-    const response = await provider({
-      schemaName: name,
-      schema: proposalSchema,
-      messages,
-      abortSignal: signal,
-    });
-    return response.ok ? response.data : null;
-  }
-  if (selected !== "openai") return null;
-  const key = process.env.OPENAI_API_KEY?.trim();
-  const model = process.env.BM2_OPENAI_GRADING_MODEL?.trim();
-  if (!key || !model) return null;
-
-  const response = await fetch("https://api.openai.com/v1/responses", {
-    method: "POST",
-    // Workers supports manual redirects. The status check below rejects all 3xx responses.
-    redirect: "manual",
-    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-    signal,
-    body: JSON.stringify({
-      model,
-      input: messages,
-      store: false,
-      max_output_tokens: workbookMaxOutputTokens,
-      // Keep the benchmark on standard pricing even if the project defaults to Fast.
-      ...(recordUsage && { service_tier: "default" }),
-      text: {
-        format: { type: "json_schema", name, strict: true, schema: z.toJSONSchema(proposalSchema) },
-      },
-    }),
-  });
-  if (!response.ok) return null;
-  const body: unknown = await response.json();
-  if (recordUsage && !signal.aborted) {
-    const result = z
-      .object({
-        usage: usageSchema,
-        model: z.unknown().optional(),
-        service_tier: z.unknown().optional(),
-      })
-      .safeParse(body);
-    if (result.success) {
-      const data = result.data;
-      recordUsage(data.usage, data.model === model && data.service_tier === "default");
-    }
-  }
-  const result = z
-    .object({
-      status: z.literal("completed"),
-      output: z.array(
-        z.union([
-          z.object({ type: z.literal("reasoning") }),
-          z.object({
-            type: z.literal("message"),
-            role: z.literal("assistant"),
-            status: z.literal("completed"),
-            content: z.tuple([z.object({ type: z.literal("output_text"), text: z.string() })]),
-          }),
-        ]),
-      ),
-    })
-    .safeParse(body);
-  if (!result.success) return null;
-  const answers = result.data.output.filter((item) => item.type === "message");
-  return answers.length === 1 ? JSON.parse(answers[0].content[0].text) : null;
+  return { criteria: parsed.data.criteria, servedModel };
 }

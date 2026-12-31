@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockRequireActiveRequestSessionClaims = vi.fn();
 const mockRequireActiveStudentRequestClaims = vi.fn();
@@ -79,6 +79,8 @@ function buildPostRequest(body: unknown) {
   });
 }
 
+afterEach(() => vi.unstubAllEnvs());
+
 describe("POST submit no-PII", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -133,6 +135,7 @@ describe("POST submit no-PII", () => {
   });
 
   it("captures a structured prompt with no fixture value", async () => {
+    vi.stubEnv("BM2_SPREADSHEET_AI_FEEDBACK", "true");
     const response = await POST(buildPostRequest({ spreadsheetData: [[{ value: 100 }]] }), {
       params: Promise.resolve({ activityId: "activity_123" }),
     });
@@ -164,6 +167,8 @@ describe("reviewed workbook", () => {
   const review = { status: "pending", maxScore: 5 };
   const result = { attemptId: "attempt", attemptNumber: 1, review };
   beforeEach(() => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openrouter");
+    vi.stubEnv("OPENROUTER_MODEL_SPREADSHEET_EVAL", "~openai/gpt-luna-latest");
     vi.clearAllMocks();
     mockRequireActiveStudentRequestClaims.mockResolvedValue({ sub: "student", role: "student" });
     mockFetchInternalQuery.mockResolvedValue({
@@ -281,7 +286,7 @@ describe("reviewed workbook", () => {
     expect(mockFetchInternalMutation).not.toHaveBeenCalled();
   });
 
-  it("stores the validated proposal on the exact saved attempt", async () => {
+  function mockProposal(servedModel: string | null) {
     const criteria = [
       {
         id: "cost",
@@ -291,7 +296,30 @@ describe("reviewed workbook", () => {
         missingEvidence: false,
       },
     ];
-    mockStructuredProvider.mockResolvedValue({ ok: true, data: { criteria }, raw: "private" });
+    mockStructuredProvider.mockImplementationOnce(async (request) => {
+      request.onUsage?.({ model: servedModel, usage: {} });
+      return { ok: true, data: { criteria }, raw: "private" };
+    });
+    return criteria;
+  }
+
+  it.each([
+    null,
+    "~openai/gpt-luna-latest",
+    "openai/gpt-luna-latest",
+    "openai/sk-not-a-model",
+    "openai/response details",
+  ])("does not save a model alias or invalid model ID %j", async (model) => {
+    mockProposal(model);
+    await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+      params: Promise.resolve({ activityId: "a" }),
+    });
+    await afterResponse.mock.calls[0][0]();
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+  });
+
+  it("stores the validated proposal on the exact saved attempt", async () => {
+    const criteria = mockProposal("openai/test-snapshot");
     const response = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
       params: Promise.resolve({ activityId: "a" }),
     });
@@ -301,7 +329,7 @@ describe("reviewed workbook", () => {
     await afterResponse.mock.calls[0][0]();
     expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
       "internal.activities.saveWorkbookProposal",
-      { attemptId: "attempt", criteria },
+      { attemptId: "attempt", criteria, servedModel: "openai/test-snapshot" },
     );
   });
 
@@ -318,16 +346,7 @@ describe("reviewed workbook", () => {
     expect(mockStructuredProvider).not.toHaveBeenCalled();
   });
   it("keeps the workbook pending if the proposal cannot be saved", async () => {
-    const criteria = [
-      {
-        id: "cost",
-        points: 5,
-        explanation: "The student used the inputs.",
-        cells: ["B1"],
-        missingEvidence: false,
-      },
-    ];
-    mockStructuredProvider.mockResolvedValue({ ok: true, data: { criteria } });
+    mockProposal("openai/test-snapshot");
     const response = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
       params: Promise.resolve({ activityId: "a" }),
     });

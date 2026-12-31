@@ -19,7 +19,7 @@ vi.mock("@/lib/convex/server", () => ({
 const { default: Page } = await import("@/app/teacher/workbooks/page");
 
 beforeEach(() => {
-  vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+  vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openrouter");
 });
 
 afterEach(() => {
@@ -88,9 +88,10 @@ it("checks the same attempt without a paid request and keeps manual edits across
 });
 
 it.each([
-  ["openai", undefined],
-  ["openai", "   "],
+  ["openrouter", undefined],
+  ["openrouter", "   "],
   ["manual", "Calculate the cost."],
+  [undefined, "Calculate the cost."],
 ] as const)(
   "keeps grading available without AI controls for provider %s and instructions %s",
   async (provider, instructions) => {

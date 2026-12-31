@@ -79,7 +79,7 @@ export default async function PendingWorkbooksPage({
             <PendingWorkbookReview
               key={selected.attemptId}
               evidence={selected}
-              manual={process.env.BM2_WORKBOOK_PROVIDER === "manual"}
+              manual={process.env.BM2_WORKBOOK_PROVIDER !== "openrouter"}
             />
           </div>
         </div>

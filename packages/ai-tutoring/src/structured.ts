@@ -28,7 +28,7 @@ export type StructuredFailureReason =
 
 /** The SDK fields the helper reads from a chat result. */
 interface StructuredSendResult {
-  choices?: Array<{ message?: { content?: unknown } }>;
+  choices?: Array<{ message?: { content?: unknown }; finishReason?: string }>;
   model?: string;
   usage?: unknown;
 }
@@ -51,6 +51,14 @@ export interface StructuredRequest<TSchema extends z.ZodType> {
   abortSignal?: AbortSignal;
   temperature?: number;
   maxTokens?: number;
+  maxRetries?: 0;
+  provider?: {
+    only: string[];
+    allowFallbacks: false;
+    maxPrice?: { prompt: string; completion: string; request: string };
+  };
+  /** Capture the billed response even if there is no usable grade. */
+  onUsage?: (record: { model: string | null; usage: unknown }) => void;
 }
 
 /** A bound structured provider for one role. */
@@ -166,7 +174,7 @@ export function resolveStructuredProviderFromEnv(role: AiRole): StructuredProvid
     // is non-enumerable: the boundary object keeps only the outbound key, and
     // the SDK still remaps the preference onto the wire body.
     const providerPreference = Object.defineProperty(
-      { require_parameters: true },
+      { ...request.provider, require_parameters: true },
       "requireParameters",
       { value: true, enumerable: false },
     );
@@ -181,6 +189,8 @@ export function resolveStructuredProviderFromEnv(role: AiRole): StructuredProvid
       },
       provider: providerPreference,
     };
+    // The price-capped benchmark writes its own report. Keep stdout clear for it.
+    const logRequest = !request.provider?.maxPrice;
     let outcome: "ok" | "error" = "error";
     let status: number | null = null;
     let servedModel: string | null = null;
@@ -213,20 +223,31 @@ export function resolveStructuredProviderFromEnv(role: AiRole): StructuredProvid
                   ...contractFields,
                 },
               } as unknown as Parameters<typeof client.chat.send>[0],
-              request.abortSignal ? { signal: request.abortSignal } : undefined,
+              request.maxRetries === 0
+                ? { signal: request.abortSignal, redirect: "error", retries: { strategy: "none" } }
+                : request.abortSignal
+                  ? { signal: request.abortSignal }
+                  : undefined,
             )) as unknown as StructuredSendResult;
           } catch (error) {
             throw mapSdkError(error);
+          }
+          servedModel = safeModel(result.model);
+          request.onUsage?.({ model: servedModel, usage: result.usage });
+          if (
+            request.onUsage &&
+            (result.choices?.length !== 1 || result.choices[0].finishReason !== "stop")
+          ) {
+            throw new EmptyResponseError();
           }
           const answer = extractContent(result.choices?.[0]?.message?.content);
           if (answer === null || answer.trim().length === 0) {
             throw new EmptyResponseError();
           }
-          servedModel = safeModel(result.model);
           usage = readUsage(result.usage);
           return answer.trim();
         },
-        { maxRetries: MAX_RETRIES, signal: request.abortSignal },
+        { maxRetries: request.maxRetries ?? MAX_RETRIES, signal: request.abortSignal },
       );
       content = text;
       outcome = "ok";
@@ -237,27 +258,29 @@ export function resolveStructuredProviderFromEnv(role: AiRole): StructuredProvid
         status = mappedStatus;
       }
       const reason = reasonFor(mapped);
-      logAiRequest({
-        role,
-        model: safeModel(model),
-        latencyMs: Date.now() - startedAt,
-        promptTokens: 0,
-        completionTokens: 0,
-        totalTokens: 0,
-        outcome,
-        status,
-      });
+      if (logRequest)
+        logAiRequest({
+          role,
+          model: safeModel(model),
+          latencyMs: Date.now() - startedAt,
+          promptTokens: 0,
+          completionTokens: 0,
+          totalTokens: 0,
+          outcome,
+          status,
+        });
       return { ok: false, reason };
     }
 
-    logAiRequest({
-      role,
-      model: servedModel,
-      latencyMs: Date.now() - startedAt,
-      ...usage,
-      outcome,
-      status,
-    });
+    if (logRequest)
+      logAiRequest({
+        role,
+        model: servedModel,
+        latencyMs: Date.now() - startedAt,
+        ...usage,
+        outcome,
+        status,
+      });
 
     if (content === null) {
       return { ok: false, reason: "empty_response" };

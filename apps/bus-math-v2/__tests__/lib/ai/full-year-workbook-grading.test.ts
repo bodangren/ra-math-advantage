@@ -21,9 +21,8 @@ describe("Published workbook grading", () => {
   beforeEach(() => {
     send.mockReset();
     router.mockReset();
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "test-model");
-    vi.stubEnv("OPENAI_API_KEY", "test-only");
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openrouter");
+    vi.stubEnv("OPENROUTER_MODEL_SPREADSHEET_EVAL", "~openai/gpt-luna-latest");
     vi.stubGlobal("fetch", send);
   });
   afterEach(() => {
@@ -31,7 +30,7 @@ describe("Published workbook grading", () => {
     vi.unstubAllEnvs();
   });
 
-  it.each(["openai", "openrouter"])(
+  it.each(["manual", "openrouter"])(
     "keeps the observed presentation out of %s",
     async (provider) => {
       expect(books).toHaveLength(100);
@@ -99,19 +98,10 @@ describe("Published workbook grading", () => {
             isCorrect: false,
             actualValue: target.expectedValue,
           });
-        send.mockResolvedValueOnce(
-          Response.json({
-            status: "completed",
-            output: [
-              {
-                type: "message",
-                role: "assistant",
-                status: "completed",
-                content: [{ type: "output_text", text: JSON.stringify({ criteria }) }],
-              },
-            ],
-          }),
-        );
+        router.mockImplementationOnce(async ({ onUsage }) => {
+          onUsage({ model: "openai/gpt-6-luna" });
+          return { ok: true, data: { criteria: structuredClone(criteria) } };
+        });
         const proposal = await proposeWorkbookGrade({
           ...config,
           instructions,
@@ -120,21 +110,22 @@ describe("Published workbook grading", () => {
           spreadsheetData,
           validationResult,
         });
-        expect(proposal).toEqual(
+        expect(proposal?.servedModel).toBe("openai/gpt-6-luna");
+        expect(proposal?.criteria).toEqual(
           criteria.map((entry, i) => ({
             ...entry,
             missingEvidence: value === "" && rubric[i].cells.includes(target.cell),
           })),
         );
-        const request = JSON.parse(send.mock.calls.at(-1)![1].body);
-        expect(request.store).toBe(false);
+        const request = router.mock.calls.at(-1)![0];
+        expect(send).not.toHaveBeenCalled();
         const cells = Object.fromEntries(
           [...addresses].map((address) => {
             const pos = a1ToCoordinates(address);
             return [address, spreadsheetData[pos.row][pos.col].value];
           }),
         );
-        expect(JSON.parse(request.input[1].content)).toEqual({
+        expect(JSON.parse(request.messages[1].content)).toEqual({
           instructions,
           lockedCells,
           rubric,

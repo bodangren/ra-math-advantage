@@ -419,6 +419,7 @@ export default defineSchema({
         retryRequestedAt: v.optional(v.number()),
         sheets: v.optional(v.array(v.object({ name: v.string(), rows: v.number() }))),
         criteria: v.optional(workbookCriteria),
+        servedModel: v.optional(v.string()),
         decision: v.optional(workbookDecision),
         finalCriteria: v.optional(workbookFinalCriteria),
         studentFeedback: v.optional(v.string()),

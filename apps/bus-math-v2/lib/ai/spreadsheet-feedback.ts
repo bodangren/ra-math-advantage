@@ -117,7 +117,11 @@ function deterministicFeedback(
  * @throws Error if the structured provider fails for a transport reason
  */
 export async function generateAiFeedback(options: GenerateAiFeedbackOptions): Promise<AiFeedback> {
-  const provider = resolveStructuredProviderFromEnv("spreadsheetEval");
+  // A grading model alone must not enable feedback on older spreadsheets.
+  const provider =
+    process.env.BM2_SPREADSHEET_AI_FEEDBACK === "true"
+      ? resolveStructuredProviderFromEnv("spreadsheetEval")
+      : null;
 
   if (!provider) {
     return deterministicFeedback(

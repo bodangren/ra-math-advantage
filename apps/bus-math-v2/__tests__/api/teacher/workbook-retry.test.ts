@@ -41,11 +41,11 @@ describe("teacher workbook proposal retry", () => {
     expect((await response.json()).error).toContain("Enter a grade manually.");
     expect(propose).not.toHaveBeenCalled();
   });
-  it("reserves a retry before asking the provider and saves only the returned criteria", async () => {
+  it("saves the served model with the returned criteria on a reserved retry", async () => {
     const input = { rubric: [], spreadsheetData: [[{ value: "A" }]] };
     const criteria = [{ id: "cash", points: 1 }];
     mutate.mockResolvedValueOnce({ input, requestedAt: 123 }).mockResolvedValueOnce(true);
-    propose.mockResolvedValueOnce(criteria);
+    propose.mockResolvedValueOnce({ criteria: criteria, servedModel: "openai/test-snapshot" });
     expect((await retry()).status).toBe(200);
     expect(mutate).toHaveBeenNthCalledWith(1, "reserve", { teacherId: "t", attemptId: "a" });
     expect(propose).toHaveBeenCalledWith({ ...input, initialData: input.spreadsheetData });
@@ -54,12 +54,14 @@ describe("teacher workbook proposal retry", () => {
       attemptId: "a",
       requestedAt: 123,
       criteria,
+      servedModel: "openai/test-snapshot",
     });
   });
   it("rejects outside data and concurrent requests before provider use", async () => {
     auth.mockResolvedValueOnce(new Response(null, { status: 403 }));
     expect((await retry()).status).toBe(403);
     expect((await retry({ teacherId: "other", attemptId: "a" })).status).toBe(400);
+    expect((await retry({ attemptId: "a", servedModel: "forged" })).status).toBe(400);
     expect(mutate).not.toHaveBeenCalled();
     for (const [error, status] of [
       ["forbidden", 403],
@@ -73,6 +75,12 @@ describe("teacher workbook proposal retry", () => {
     }
     expect(propose).not.toHaveBeenCalled();
   });
+  it("does not save an unattributed proposal", async () => {
+    mutate.mockResolvedValueOnce({ input: {}, requestedAt: 123 });
+    propose.mockResolvedValueOnce({ criteria: [{ id: "cost", points: 1 }], servedModel: null });
+    expect((await retry()).status).toBe(503);
+    expect(mutate).toHaveBeenCalledTimes(1);
+  });
   it("keeps manual grading available after a failed or stale proposal", async () => {
     const clock = vi.spyOn(Date, "now").mockReturnValue(50_000);
     mutate.mockResolvedValueOnce({ input: {}, requestedAt: 40_000 });
@@ -83,7 +91,7 @@ describe("teacher workbook proposal retry", () => {
     expect(response.headers.get("Retry-After")).toBe("20");
     expect(mutate).toHaveBeenCalledTimes(1);
     mutate.mockResolvedValueOnce({ input: {}, requestedAt: 456 }).mockResolvedValueOnce(false);
-    propose.mockResolvedValueOnce([]);
+    propose.mockResolvedValueOnce({ criteria: [], servedModel: "openai/test-snapshot" });
     expect((await retry()).status).toBe(409);
   });
 });

@@ -17,6 +17,13 @@ vi.mock("@math-platform/ai-tutoring", () => ({
 
 describe("spreadsheet-feedback", () => {
   describe("generateAiFeedback", () => {
+    beforeEach(() => {
+      vi.stubEnv("BM2_SPREADSHEET_AI_FEEDBACK", "true");
+      mockResolveStructuredProviderFromEnv.mockClear();
+    });
+
+    afterEach(() => vi.unstubAllEnvs());
+
     const mockTargetCells = [
       { cell: "B2", expectedValue: 100 },
       { cell: "B3", expectedValue: 200 },
@@ -63,6 +70,23 @@ describe("spreadsheet-feedback", () => {
         targetCells: mockTargetCells,
       };
     }
+
+    it.each([undefined, "false", "1", "TRUE"])(
+      "keeps legacy feedback local with a grading model and feedback setting %s",
+      async (setting) => {
+        vi.stubEnv("BM2_SPREADSHEET_AI_FEEDBACK", setting);
+        vi.stubEnv("OPENROUTER_API_KEY", "fixture");
+        vi.stubEnv("OPENROUTER_MODEL_SPREADSHEET_EVAL", "vendor/sheet");
+        const provider = vi.fn().mockResolvedValue({ ok: true, data: validFeedbackData });
+        mockResolveStructuredProviderFromEnv.mockReturnValue(provider);
+
+        const feedback = await generateAiFeedback(optionsWith(mockValidationResult));
+
+        expect(mockResolveStructuredProviderFromEnv).not.toHaveBeenCalled();
+        expect(provider).not.toHaveBeenCalled();
+        expect(feedback.preliminaryScore).toBe(13);
+      },
+    );
 
     it("should return deterministic feedback when AI provider is not configured", async () => {
       mockResolveOpenRouterProviderFromEnv.mockReturnValue(null);
@@ -233,7 +257,6 @@ describe("spreadsheet-feedback", () => {
       afterEach(() => {
         mockResolveStructuredProviderFromEnv.mockReset();
         vi.unstubAllGlobals();
-        vi.unstubAllEnvs();
       });
 
       function returnAnswer(raw: string) {

@@ -724,6 +724,7 @@ export const saveWorkbookProposal = internalMutation({
   args: {
     attemptId: v.id("spreadsheet_submission_attempts"),
     criteria: workbookCriteria,
+    servedModel: v.string(),
     teacherId: v.optional(v.id("profiles")),
     requestedAt: v.optional(v.number()),
   },
@@ -745,7 +746,9 @@ export const saveWorkbookProposal = internalMutation({
         !(await canReviewWorkbook(ctx, args.teacherId, attempt.studentId, attempt.submittedAt)))
     )
       return false;
-    await ctx.db.patch(args.attemptId, { workbook: { ...workbook, criteria: args.criteria } });
+    await ctx.db.patch(args.attemptId, {
+      workbook: { ...workbook, criteria: args.criteria, servedModel: args.servedModel },
+    });
     return true;
   },
 });

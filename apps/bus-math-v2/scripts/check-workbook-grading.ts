@@ -1,8 +1,6 @@
 // In apps/bus-math-v2, run "node --import tsx scripts/check-workbook-grading.ts" for offline checks.
-// After spending approval, set BM2_WORKBOOK_PROVIDER=openai. Append "--live --limit N [--offset N]".
-// For a budgeted trial, append "--budget-cents N" with the approved remaining US cents.
-// Supply teacher scores on standard input. Use --check-scores instead of --live to verify them offline.
-// The offset starts at zero. Stop at the first mismatch, failure or unavailable usage report.
+// After approval, supply the independent marks on stdin. Use --check-scores --limit 3
+// offline first. Only --live --limit 3 --budget-cents N can send the nine requests.
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { fileURLToPath } from "node:url";
@@ -14,7 +12,7 @@ import {
   validateSubmission,
 } from "@/lib/activities/spreadsheet-validation";
 import { spreadsheetActivityPropsSchemas } from "@/lib/schemas/activities-spreadsheet";
-import type { proposeWorkbookGrade, WorkbookUsage } from "@/lib/ai/workbook-grade";
+import type { proposeWorkbookGrade } from "@/lib/ai/workbook-grade";
 
 type Input = Parameters<typeof proposeWorkbookGrade>[0];
 type Example = {
@@ -232,54 +230,179 @@ const marks = z
   )
   .max(examples.length * variants.length);
 
-// Standard USD per million tokens. Recheck before each approved trial.
-// https://developers.openai.com/api/docs/models/gpt-5.4-mini
-function trialPriceUsd(input: number, output: number, cached = 0) {
-  return ((input - cached) * 0.75 + cached * 0.075 + output * 4.5) / 1_000_000;
+const noCharge = z
+  .string()
+  .regex(/^0(?:\.0+)?$/)
+  .optional();
+const promptLimit = 16_384;
+const price = z
+  .string()
+  .regex(/^\d+(?:\.\d+)?(?:e-\d+)?$/i)
+  .transform(Number)
+  .pipe(z.number().positive());
+const modelEntry = z.object({
+  alias_target: z.object({ slug: z.string().regex(/^openai\/gpt-[a-z0-9.-]+$/) }),
+  supported_parameters: z.array(z.string()),
+  pricing: z.object({
+    prompt: price,
+    completion: price,
+    input_cache_write: price.optional(),
+    input_cache_read: price.optional(),
+    request: noCharge,
+    internal_reasoning: noCharge,
+    input_cache_write_1h: price.optional(),
+    overrides: z
+      .array(z.object({ min_prompt_tokens: z.number().int().gt(promptLimit) }))
+      .optional(),
+  }),
+});
+
+// Shift the decimal point without rounding Luna's 0.10 cap down to 0.09999999999999999.
+function perMillion(rate: number) {
+  const [mantissa, exponent] = String(rate).split("e");
+  return String(Number(mantissa + "e" + (Number(exponent ?? 0) + 6)));
+}
+
+async function trialPrices(aliases: string[], outputLimit: number) {
+  const response = await fetch("https://openrouter.ai/api/v1/models", {
+    redirect: "error",
+    cache: "no-store",
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error("No model list.");
+  const catalog = z
+    .object({ data: z.array(z.object({ id: z.string() }).passthrough()) })
+    .parse(await response.json());
+  return aliases.map((requestedModel) => {
+    const matches = catalog.data.filter((row) => row.id === requestedModel);
+    const entry = modelEntry.safeParse(matches[0]);
+    if (matches.length !== 1 || !entry.success) throw new Error("No verified price.");
+    const { pricing, alias_target, supported_parameters } = entry.data;
+    if (
+      !alias_target.slug.endsWith("-" + requestedModel.split("-")[1]) ||
+      !["structured_outputs", "max_tokens", "response_format"].every((p) =>
+        supported_parameters.includes(p),
+      )
+    )
+      throw new Error("Missing grading support.");
+    // Charge every input byte at the highest relevant text rate. Allow the
+    // full output cap, including reasoning, and the possible 5% BYOK fee.
+    const inputRate = Math.max(
+      pricing.prompt,
+      pricing.input_cache_write ?? 0,
+      pricing.input_cache_write_1h ?? 0,
+      pricing.input_cache_read ?? 0,
+    );
+    const cents = Math.ceil(105 * (promptLimit * inputRate + outputLimit * pricing.completion));
+    if (!Number.isSafeInteger(cents) || cents <= 0) throw new Error("Invalid reservation.");
+    return {
+      requestedModel,
+      target: alias_target.slug,
+      cents,
+      maxPrice: {
+        prompt: perMillion(pricing.prompt),
+        completion: perMillion(pricing.completion),
+        request: "0",
+      },
+    };
+  });
+}
+
+const tokenCount = z.number().int().nonnegative();
+const cost = z.number().nonnegative();
+const usageSchema = z
+  .object({
+    promptTokens: tokenCount.nullish(),
+    completionTokens: tokenCount.nullish(),
+    totalTokens: tokenCount.nullish(),
+    completionTokensDetails: z.object({ reasoningTokens: tokenCount.nullish() }).nullish(),
+    cost: cost.nullish(),
+    isByok: z.boolean().nullish(),
+    costDetails: z.object({ upstreamInferenceCost: cost.nullish() }).nullish(),
+  })
+  .transform((u) => ({
+    promptTokens: u.promptTokens,
+    completionTokens: u.completionTokens,
+    totalTokens: u.totalTokens,
+    reasoningTokens: u.completionTokensDetails?.reasoningTokens ?? null,
+    byok: u.isByok ?? null,
+    openRouterUsd: u.cost ?? null,
+    upstreamUsd: u.costDetails?.upstreamInferenceCost ?? null,
+  }));
+
+function parseScores(text: string) {
+  if (text.startsWith("[")) return JSON.parse(text);
+  const entries = text.split(",").map((pair) => {
+    const match = /^([1-3])([a-d])\s+(\d+(?:\.\d+)?)\s*(M)?$/i.exec(pair.trim());
+    if (!match) throw new Error("Invalid mark.");
+    return {
+      caseNumber: Number(match[1]),
+      score: {
+        id: ["accounts", "totals", "chart", "transfer"]["abcd".indexOf(match[2].toLowerCase())],
+        points: Number(match[3]),
+        missingEvidence: !!match[4],
+      },
+    };
+  });
+  return [...new Set(entries.map((e) => e.caseNumber))].map((caseNumber) => ({
+    caseNumber,
+    criteria: entries.filter((e) => e.caseNumber === caseNumber).map((e) => e.score),
+  }));
 }
 
 export async function runBenchmark(args: string[], teacherScores?: unknown) {
   const total = examples.length * variants.length;
   const live = args[0] === "--live";
   const offline = args.length === 0;
-  let budgetCents: number | undefined;
-  if (live && args.at(-2) === "--budget-cents") {
-    const amount = args.at(-1)!;
-    budgetCents = Number(amount);
-    if (!/^[1-9]\d*$/.test(amount) || !Number.isSafeInteger(budgetCents))
-      throw new Error("Specify the budget in whole US cents.");
-    args = args.slice(0, -2);
-  }
-  let limit = total;
-  let offset = 0;
-  if (!offline) {
-    const valid =
-      (live || args[0] === "--check-scores") &&
-      (args.length === 3 ||
-        (args.length === 5 && args[3] === "--offset" && /^\d+$/.test(args[4]))) &&
-      args[1] === "--limit" &&
-      /^[1-9]\d*$/.test(args[2]);
-    limit = Number(args[2]);
-    offset = Number(args[4] ?? 0);
-    if (!valid || offset + limit > total)
-      throw new Error("Specify a case limit and an optional offset within the case count.");
-    if (live && process.env.BM2_WORKBOOK_PROVIDER !== "openai")
-      throw new Error("Select the openai provider.");
-  }
-  const lessons = buildPublishedCurriculumManifest().lessons;
+  const limit = offline ? total : Number(args[2]);
+  const offset = args[3] === "--offset" ? Number(args[4]) : 0;
+  const budgetCents = Number(args[4]);
+  if (!offline && (args[1] !== "--limit" || !/^[1-9]\d*$/.test(args[2]) || limit > total))
+    throw new Error("Invalid limit.");
+  if (live) {
+    if (
+      args.length !== 5 ||
+      limit !== 3 ||
+      args[3] !== "--budget-cents" ||
+      !/^[1-9]\d*$/.test(args[4]) ||
+      budgetCents > 100
+    )
+      throw new Error("Use three cases and a budget of 1 to 100 US cents.");
+    if (
+      process.env.BM2_WORKBOOK_PROVIDER !== "openrouter" ||
+      !process.env.OPENROUTER_API_KEY?.trim() ||
+      process.env.OPENROUTER_API_BASE ||
+      process.env.OPENROUTER_DEBUG
+    )
+      throw new Error("Check provider settings.");
+  } else if (
+    !offline &&
+    (args[0] !== "--check-scores" ||
+      !(
+        args.length === 3 ||
+        (args.length === 5 &&
+          args[3] === "--offset" &&
+          /^\d+$/.test(args[4]) &&
+          offset + limit <= total)
+      ))
+  )
+    throw new Error("Invalid score check.");
+  const lessons = buildPublishedCurriculumManifest(live ? 1 : undefined).lessons;
   const cases = Array.from({ length: limit }, (_, i) => prepareGradingCase(offset + i, lessons));
   if (offline)
     return {
       mode: "offline" as const,
       cases: cases.map(({ summary, reference }) => ({ ...summary, reference })),
     };
-  const parsed = marks.safeParse(teacherScores);
+  const parsed = marks.safeParse(
+    typeof teacherScores === "string" ? parseScores(teacherScores.trim()) : teacherScores,
+  );
   if (
     !parsed.success ||
-    new Set(parsed.data.map((row) => row.caseNumber)).size !== parsed.data.length
+    parsed.data.length !== limit ||
+    new Set(parsed.data.map((row) => row.caseNumber)).size !== limit
   )
     throw new Error("Supply teacher scores with distinct case numbers.");
-  // Validate the entire requested set before importing the live grading client.
   for (const item of cases) {
     const { summary, input } = item;
     const criteria = parsed.data.find((row) => row.caseNumber === summary.caseNumber)?.criteria;
@@ -300,80 +423,102 @@ export async function runBenchmark(args: string[], teacherScores?: unknown) {
       cases: cases.map(({ summary, reference }) => ({ ...summary, reference })),
     };
   const grader = await import("@/lib/ai/workbook-grade");
-  const trial = process.env.BM2_OPENAI_GRADING_MODEL?.trim() === "gpt-5.4-mini-2026-03-17";
-  let allowance;
-  if (budgetCents !== undefined) {
-    if (!trial) throw new Error("The model has no verified trial price.");
-    // Reserve the entire context as uncached input, plus the output limit, for every case.
-    const reservedCents = Math.ceil(
-      100 * limit * trialPriceUsd(400_000, grader.workbookMaxOutputTokens),
-    );
-    if (!Number.isSafeInteger(reservedCents) || reservedCents > budgetCents)
-      throw new Error("The trial exceeds the remaining budget.");
-    allowance = { budgetCents, reservedCents };
-  }
-  const results = [];
-  for (const { summary, input, reference } of cases) {
-    const start = performance.now();
-    let usage: WorkbookUsage | null = null;
-    let estimatedCostUsd: number | null | undefined = trial ? null : undefined;
-    const proposal = await grader
-      .proposeWorkbookGrade(input, (value, standardModelMatched) => {
-        usage = value;
-        const { cached_tokens, cache_write_tokens } = value.input_tokens_details;
-        if (trial && standardModelMatched && !cache_write_tokens) {
-          estimatedCostUsd = trialPriceUsd(value.input_tokens, value.output_tokens, cached_tokens);
-        }
-      })
-      .catch(() => null);
-    const durationMs = Math.round(performance.now() - start);
-    const differences = [];
-    if (proposal)
-      for (const rule of reference) {
-        const proposed = proposal.find((item) => item.id === rule.id);
-        if (proposed?.points !== rule.points || proposed.missingEvidence !== rule.missingEvidence)
-          differences.push({
-            id: rule.id,
-            expectedPoints: rule.points,
-            actualPoints: proposed?.points,
-            expectedMissingEvidence: rule.missingEvidence,
-            actualMissingEvidence: proposed?.missingEvidence,
-          });
-      }
-    results.push({
-      ...summary,
-      durationMs,
-      usage,
-      estimatedCostUsd,
-      proposedScore: proposal?.reduce((sum, item) => sum + item.points, 0) ?? null,
-      differences,
+  // These fixed text cases use at most one token per UTF-8 byte. Leave half
+  // the input allowance for provider message framing and schema conversion.
+  for (const { input } of cases) {
+    const text = JSON.stringify({
+      messages: grader.workbookMessages(input),
+      schema: z.toJSONSchema(grader.proposalSchema),
     });
-    if (!proposal || !usage || estimatedCostUsd === null || differences.length) break;
+    if (Buffer.byteLength(text) > promptLimit / 2) throw new Error("Trial input too large.");
   }
-  return { mode: "live" as const, ...allowance, cases: results };
+  const models = await trialPrices(grader.workbookModels, grader.workbookMaxOutputTokens);
+  const reservedCents = models.reduce((sum, m) => sum + m.cents * limit, 0);
+  if (reservedCents > budgetCents) throw new Error("The trial exceeds the budget.");
+  const results = [];
+  const previous = process.env.OPENROUTER_MODEL_SPREADSHEET_EVAL;
+  try {
+    for (const { requestedModel, target, cents, maxPrice } of models) {
+      process.env.OPENROUTER_MODEL_SPREADSHEET_EVAL = requestedModel;
+      for (const { summary, input, reference } of cases) {
+        const start = performance.now();
+        const observed: { servedModel: string | null; usage: z.infer<typeof usageSchema> | null } =
+          { servedModel: null, usage: null };
+        const proposal = await grader
+          .proposeWorkbookGrade(input, {
+            maxPrice,
+            record(model, value) {
+              observed.servedModel = model;
+              const parsedUsage = usageSchema.safeParse(value);
+              if (parsedUsage.success) observed.usage = parsedUsage.data;
+            },
+          })
+          .catch(() => null);
+        const { servedModel, usage } = observed;
+        const scores =
+          proposal?.criteria.map(({ id, points, missingEvidence }) => ({
+            id,
+            points,
+            missingEvidence,
+          })) ?? null;
+        const differences = reference
+          .filter((rule) => {
+            const actual = scores?.find((c) => c.id === rule.id);
+            return (
+              actual?.points !== rule.points || actual.missingEvidence !== rule.missingEvidence
+            );
+          })
+          .map((rule) => rule.id);
+        results.push({
+          caseNumber: summary.caseNumber,
+          requestedModel,
+          servedModel,
+          durationMs: Math.round(performance.now() - start),
+          reservedCents: cents,
+          usage,
+          scores,
+          differences,
+        });
+        if (
+          !proposal ||
+          servedModel !== target ||
+          !usage?.byok ||
+          usage.openRouterUsd == null ||
+          usage.upstreamUsd == null ||
+          usage.promptTokens == null ||
+          usage.completionTokens == null ||
+          usage.totalTokens !== usage.promptTokens + usage.completionTokens ||
+          usage.promptTokens > promptLimit ||
+          usage.completionTokens > grader.workbookMaxOutputTokens ||
+          (usage.reasoningTokens ?? 0) > usage.completionTokens ||
+          usage.openRouterUsd + usage.upstreamUsd > cents / 100
+        )
+          return {
+            mode: "live" as const,
+            budgetCents,
+            reservedCents,
+            complete: false,
+            cases: results,
+          };
+      }
+    }
+    return { mode: "live" as const, budgetCents, reservedCents, complete: true, cases: results };
+  } finally {
+    if (previous === undefined) delete process.env.OPENROUTER_MODEL_SPREADSHEET_EVAL;
+    else process.env.OPENROUTER_MODEL_SPREADSHEET_EVAL = previous;
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const args = process.argv.slice(2);
-    const scores =
-      args.length && !process.stdin.isTTY ? JSON.parse(readFileSync(0, "utf8")) : undefined;
+    const scores = args.length && !process.stdin.isTTY ? readFileSync(0, "utf8") : undefined;
     const report = await runBenchmark(args, scores);
     console.log(JSON.stringify(report, null, 2));
-    if (
-      report.mode === "live" &&
-      report.cases.some(
-        (item) =>
-          item.proposedScore === null ||
-          !item.usage ||
-          item.estimatedCostUsd === null ||
-          item.differences.length > 0,
-      )
-    )
-      process.exitCode = 1;
+    if (report.mode === "live" && !report.complete) process.exitCode = 1;
   } catch {
     console.error(
-      "Benchmark failed. Check the teacher scores, course fixtures, provider, model, budget and case limit.",
+      "Benchmark stopped. Check the scores, provider, catalog prices, case limit and budget.",
     );
     process.exitCode = 1;
   }

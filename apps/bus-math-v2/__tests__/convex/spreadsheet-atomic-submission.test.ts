@@ -180,7 +180,12 @@ describe("spreadsheet attempt transaction", async () => {
       attemptNumber = tables.spreadsheet_submission_attempts.length,
     ) => handler(ctx, { ...args, rubric, attemptNumber, idempotencyKey: key });
     const attemptId = "spreadsheet_submission_attempts:0";
-    const preliminary = () => source.saveWorkbookProposal._handler(ctx, { attemptId, criteria });
+    const preliminary = () =>
+      source.saveWorkbookProposal._handler(ctx, {
+        attemptId,
+        criteria,
+        servedModel: "openai/test-snapshot",
+      });
     const grade = (decision = "approve", score?: number, teacherId = "teacher", id = attemptId) =>
       source.finalizeWorkbook._handler(ctx, { attemptId: id, teacherId, decision, score });
     const replay = (requesterId = "student") =>
@@ -414,6 +419,16 @@ describe("spreadsheet attempt transaction", async () => {
     expect(response.maxAttempts).toBe(5);
   });
 
+  it("keeps an earlier proposal with no model readable and available for approval", async () => {
+    const { submit, grade, replay, tables } = await workbookFixture();
+    await submit();
+    const attempt = tables.spreadsheet_submission_attempts[0];
+    Object.assign(attempt.workbook as object, { criteria });
+    expect(await replay("teacher")).toMatchObject({ review: { preliminary: { criteria } } });
+    expect(await grade()).toMatchObject({ review: { status: "final", score: 4 } });
+    expect(attempt.workbook).not.toHaveProperty("servedModel");
+  });
+
   it("keeps the grade pending on retry, hides proposals from students and records approval once", async () => {
     const { submit, preliminary, grade, replay, tables } = await workbookFixture();
     expect(await submit()).toMatchObject({ review: { status: "pending", maxScore: 5 } });
@@ -426,7 +441,7 @@ describe("spreadsheet attempt transaction", async () => {
     expect(tables.spreadsheet_submission_attempts).toHaveLength(1);
     expect(await replay()).toMatchObject({ review: { status: "pending" }, isCompleted: false });
     expect(JSON.stringify(await replay())).not.toMatch(
-      /rubric|preliminary|validationResult|Link costs/,
+      /rubric|preliminary|validationResult|Link costs|servedModel|test-snapshot/,
     );
     expect(await replay("teacher")).toMatchObject({
       attemptHistory: [{ review: { preliminary: { score: 4, criteria }, rubric } }],
@@ -442,6 +457,10 @@ describe("spreadsheet attempt transaction", async () => {
       },
     });
     expect(await replay()).toMatchObject({ review, isCompleted: true });
+    expect(tables.spreadsheet_submission_attempts[0].workbook).toMatchObject({
+      criteria,
+      servedModel: "openai/test-snapshot",
+    });
     expect(tables.activity_submissions[0]).toMatchObject({
       gradedBy: "teacher",
       score: 4,
@@ -1032,9 +1051,15 @@ describe("spreadsheet attempt transaction", async () => {
       requestedAt: number;
     };
     const save = () =>
-      source.saveWorkbookProposal._handler(ctx, { ...args, requestedAt, criteria });
+      source.saveWorkbookProposal._handler(ctx, {
+        ...args,
+        requestedAt,
+        criteria,
+        servedModel: "openai/retry-snapshot",
+      });
     expect(await save()).toBe(true);
     expect(await save()).toBe(false);
+    expect(attempt.workbook).toMatchObject({ criteria, servedModel: "openai/retry-snapshot" });
     expect(await source.retryWorkbookProposal._handler(ctx, args)).toMatchObject({
       error: "conflict",
     });
@@ -1113,6 +1138,7 @@ describe("spreadsheet attempt transaction", async () => {
         source.saveWorkbookProposal._handler(ctx, {
           attemptId,
           criteria,
+          servedModel: "openai/retry-snapshot",
           teacherId: "teacher",
           requestedAt: reserved.requestedAt,
         });
@@ -1128,6 +1154,7 @@ describe("spreadsheet attempt transaction", async () => {
         await source.saveWorkbookProposal._handler(ctx, {
           attemptId,
           criteria,
+          servedModel: "openai/retry-snapshot",
           teacherId: "teacher",
           requestedAt: Date.now(),
         }),

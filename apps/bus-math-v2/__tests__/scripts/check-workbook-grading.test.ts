@@ -1,19 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runBenchmark } from "../../scripts/check-workbook-grading";
-
-const propose = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/ai/workbook-grade", () => ({ proposeWorkbookGrade: propose }));
-
-afterEach(() => {
-  vi.unstubAllEnvs();
-  propose.mockReset();
-});
-
-const usage = {
-  input_tokens: 600,
-  output_tokens: 121,
-  input_tokens_details: { cached_tokens: 50 },
-};
+afterEach(() => vi.unstubAllEnvs());
 const scores = (caseNumber: number) => ({
   caseNumber,
   criteria: ["accounts", "totals", "chart", "transfer"].map((id, i) => ({
@@ -25,8 +12,9 @@ const scores = (caseNumber: number) => ({
 describe("synthetic workbook reference grades", () => {
   it("verifies three examples per unit and capstone locally", async () => {
     const report = await runBenchmark([]);
-    expect(propose).not.toHaveBeenCalled();
+
     expect(report.mode).toBe("offline");
+    if (report.mode !== "offline") throw Error();
     expect(report.cases).toHaveLength(27);
     const expected = [
       [14, 10, 10],
@@ -68,202 +56,240 @@ describe("synthetic workbook reference grades", () => {
       /spreadsheetData|instructions|student|initialData|explanation":|Sarah|=SUM/,
     );
   }, 60000);
-
-  it("rejects missing provider selection, invalid limits, offsets and implicit live runs", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openrouter");
-    await expect(runBenchmark(["--live", "--limit", "1"])).rejects.toThrow(/openai/);
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    for (const args of [
-      ["--limit", "1"],
-      ["--live"],
-      ...["0", "-1", "1.5", "28", "1e2"].map((n) => ["--live", "--limit", n]),
-      ["--live", "--limit", "2", "--offset", "26"],
-      ["--live", "--limit", "1", "--budget-cents"],
-      ["--live", "--limit", "1", "--budget-cents", "100", "--budget-cents", "100"],
-      ...["0", "1.5", "-10", "1e2", "Infinity", "9007199254740992"].map((n) => [
-        "--live",
-        "--limit",
-        "1",
-        "--budget-cents",
-        n,
-      ]),
-    ]) {
-      await expect(runBenchmark(args, [scores(1)])).rejects.toThrow(/case limit|whole US cents/);
+});
+const models = ["luna", "terra", "sol"].map((family, i) => ({
+  id: "~openai/gpt-" + family + "-latest",
+  alias_target: { slug: "openai/gpt-6-" + family },
+  pricing: {
+    prompt: i === 0 ? "0.0000001" : String((i + 1) / 1e6),
+    completion: "0.00001",
+    input_cache_write: "0.000003",
+  },
+  supported_parameters: ["structured_outputs", "max_tokens", "response_format"],
+}));
+const live = ["--live", "--limit", "3", "--budget-cents", "100"];
+const grades = [1, 2, 3].map(scores);
+const wire = vi.fn<typeof fetch>();
+let count = 0;
+let bodies: { model: string; messages: { content: string }[] }[] = [];
+function simulated(data: unknown = models, patch: Record<string, unknown> = {}, finish = "stop") {
+  wire.mockImplementation(async (input, init) => {
+    const req = new Request(input, init);
+    if (req.url === "https://openrouter.ai/api/v1/models") {
+      expect(req.headers.get("authorization")).toBeNull();
+      return Response.json({ data });
     }
-    expect(propose).not.toHaveBeenCalled();
-  });
-
-  it("uses the actual Unit 8 interest change and a fully attempted wrong model tour", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    const offline = await runBenchmark([]);
-    if (offline.mode !== "offline") throw new Error("Expected draft cases.");
-    const marks = offline.cases
-      .slice(-3)
-      .map((item, i) => ({ caseNumber: 25 + i, criteria: item.reference }));
-    for (const row of marks)
-      propose.mockImplementationOnce(async (_input, record) => {
-        record(usage);
-        return row.criteria;
-      });
-    await runBenchmark(["--live", "--limit", "3", "--offset", "24"], marks);
-    const values = propose.mock.calls.map((call) => call[0].spreadsheetData);
-    for (const [input] of propose.mock.calls) {
-      expect(input.instructions).toMatch(/three earlier unit models.*cells.*sources.*assistance/i);
-      const evidence = input.spreadsheetData[43][1].value;
-      expect(evidence).toMatch(/Unit 3.*CashFlow!B8.*3,445/);
-      expect(evidence).toMatch(/Unit 5.*Statements!B4.*9,345/);
-      expect(evidence).toMatch(/Unit 8.*Dashboard!B4.*190.*191/);
-      expect(evidence).toMatch(/assistance/);
-    }
-    expect(values[0][43][1].value).toMatch(/190.*191/);
-    expect(values[0][43][1].value).not.toContain("changed Income!B4");
-    expect(values[1][46][1].value).toMatch(/seconds.*150.*cash.*investor/i);
-    expect(values[2][46][1].value).toBe("");
-  });
-  it("requires all requested teacher cases before a paid call and rejects invalid or extra evidence", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    const row = scores(1);
-    const bad = scores(2);
-    bad.criteria[0].points = 4;
-    const twice = scores(2);
-    twice.criteria[1].id = "accounts";
-    for (const input of [
-      undefined,
-      [],
-      [row],
-      [row, row],
-      [row, bad],
-      [row, twice],
-      [row, { ...scores(2), studentName: "private" }],
-      [row, { ...scores(2), criteria: [] }],
-      [row, { ...scores(2), caseNumber: 28 }],
-    ]) {
-      await expect(runBenchmark(["--live", "--limit", "2"], input)).rejects.toThrow();
-    }
-    expect(propose).not.toHaveBeenCalled();
-  }, 30000);
-  it("validates teacher points locally without any request or draft substitutions", async () => {
-    const first = scores(1);
-    first.criteria[0].points = 2.5;
-    first.criteria[3].missingEvidence = true;
-    const report = await runBenchmark(["--check-scores", "--limit", "1"], [first]);
-    expect(report).toMatchObject({
-      mode: "teacher",
-      cases: [{ caseNumber: 1, referenceScore: 13.5, missingEvidence: ["transfer"] }],
-    });
-    expect(propose).not.toHaveBeenCalled();
-  });
-  it("checks score and evidence separately and omits answers and provider text", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    propose.mockImplementation(
-      async (
-        { rubric }: { rubric: { id: string; points: number; cells: string[] }[] },
-        capture: (u: unknown) => void,
-      ) => {
-        capture(usage);
-        return rubric.map((rule) => ({
-          ...rule,
-          points: rule.id === "accounts" ? 1 : rule.points,
-          missingEvidence: rule.id === "totals",
-          explanation: "Private provider text",
-        }));
-      },
-    );
-    const first = scores(1);
-    first.criteria[0].points = 2;
-    const report = await runBenchmark(["--live", "--limit", "2"], [scores(2), first]);
-    expect(propose).toHaveBeenCalledOnce();
-    expect(propose.mock.calls[0][0].validationResult.isComplete).toBe(true);
-    expect(report.cases[0]).toMatchObject({
-      id: "unit-1-complete",
-      durationMs: expect.any(Number),
-      referenceScore: 13,
-      usage,
-      proposedScore: 12,
-      differences: [
-        { id: "accounts", expectedPoints: 2, actualPoints: 1 },
-        { id: "totals", expectedMissingEvidence: false, actualMissingEvidence: true },
+    expect(req.redirect).toBe("error");
+    expect(req.url).toBe("https://openrouter.ai/api/v1/chat/completions");
+    const body = await req.json();
+    bodies.push(body);
+    count++;
+    const item = models.find((x) => x.id === body.model)!;
+    const rubric = JSON.parse(body.messages[1].content).rubric;
+    const criteria = rubric.map((r: { id: string; cells: string[] }) => ({
+      id: r.id,
+      points: 1,
+      cells: [r.cells[0]],
+      explanation: "private text",
+      missingEvidence: false,
+    }));
+    return Response.json({
+      id: "gen-private",
+      system_fingerprint: null,
+      object: "chat.completion",
+      created: 1,
+      model: item.alias_target.slug,
+      choices: [
+        {
+          index: 0,
+          finish_reason: finish,
+          message: { role: "assistant", content: JSON.stringify({ criteria }) },
+        },
       ],
+      usage: {
+        prompt_tokens: 800,
+        completion_tokens: 500,
+        total_tokens: 1300,
+        completion_tokens_details: { reasoning_tokens: 220 },
+        cost: 0.0002,
+        is_byok: true,
+        cost_details: {
+          upstream_inference_cost: 0.004,
+          upstream_inference_prompt_cost: 0.001,
+          upstream_inference_completions_cost: 0.003,
+        },
+        ...patch,
+      },
     });
-    expect(JSON.stringify(report)).not.toMatch(
-      /Private provider text|spreadsheetData|=SUM|receivable/i,
-    );
   });
-  it("prices the pinned trial using cached inputs and all output, including a billed failure", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "gpt-5.4-mini-2026-03-17");
-    for (const n of [1, 2, 3])
-      propose.mockImplementationOnce(async (_input, record) => {
-        record({ ...usage, output_tokens_details: { reasoning_tokens: 50 } }, true);
-        return n === 2 ? null : scores(n).criteria;
-      });
-    const report = await runBenchmark(
-      ["--live", "--limit", "3"],
-      [scores(1), scores(2), scores(3)],
-    );
-    // 550 regular input, 50 cached input, 121 output. Reasoning is part of output.
-    expect(report.cases).toMatchObject([
-      { caseNumber: 1, estimatedCostUsd: 0.00096075 },
-      { caseNumber: 2, estimatedCostUsd: 0.00096075, proposedScore: null },
-    ]);
-    expect(propose).toHaveBeenCalledTimes(2);
+}
+beforeEach(() => {
+  bodies = [];
+  count = 0;
+  wire.mockReset();
+  vi.stubGlobal("fetch", wire);
+  vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openrouter");
+  vi.stubEnv("OPENROUTER_API_KEY", "test-only-private");
+  vi.stubEnv("OPENROUTER_MODEL_SPREADSHEET_EVAL", "unchanged");
+  vi.stubEnv("OPENROUTER_API_BASE", undefined);
+  vi.stubEnv("OPENROUTER_DEBUG", undefined);
+  simulated();
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+it("compares all three models with identical inputs even when marks differ", async () => {
+  const log = vi.spyOn(console, "info").mockImplementation(() => {});
+  const report = await runBenchmark(live, grades);
+  expect(report.mode).toBe("live");
+  if (report.mode !== "live") throw Error();
+  expect(count).toBe(9);
+  expect(report.cases).toHaveLength(9);
+  expect(report.reservedCents).toBeGreaterThan(0);
+  expect(report.reservedCents).toBeLessThanOrEqual(100);
+  expect(process.env.OPENROUTER_MODEL_SPREADSHEET_EVAL).toBe("unchanged");
+  expect(report.cases[0]).toMatchObject({
+    requestedModel: models[0].id,
+    servedModel: models[0].alias_target.slug,
+    durationMs: expect.any(Number),
+    usage: {
+      promptTokens: 800,
+      completionTokens: 500,
+      reasoningTokens: 220,
+      byok: true,
+      openRouterUsd: 0.0002,
+      upstreamUsd: 0.004,
+    },
+    scores: grades[0].criteria.map((c) => expect.objectContaining({ id: c.id, points: 1 })),
   });
-
-  it("stops the pinned trial when pricing cannot be verified", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "gpt-5.4-mini-2026-03-17");
-    for (const [matched, writes] of [
-      [false, 0],
-      [true, 10],
-    ] as const) {
-      propose.mockImplementationOnce(async (_input, record) => {
-        record(
-          { ...usage, input_tokens_details: { cached_tokens: 50, cache_write_tokens: writes } },
-          matched,
-        );
-        return scores(1).criteria;
+  expect(JSON.stringify(report)).not.toMatch(
+    /private|spreadsheetData|explanation|=SUM|metadata|gen-/,
+  );
+  expect(log).not.toHaveBeenCalled();
+  for (const m of models) {
+    const group = bodies.filter((b) => b.model === m.id);
+    expect(group).toHaveLength(3);
+    expect(group.map((b) => b.messages)).toEqual(bodies.slice(0, 3).map((b) => b.messages));
+    for (const b of group) {
+      expect(b).toMatchObject({
+        max_tokens: 4096,
+        provider: {
+          only: ["openai"],
+          allow_fallbacks: false,
+          require_parameters: true,
+          max_price: {
+            prompt: m === models[0] ? "0.1" : String(Number(m.pricing.prompt) * 1e6),
+            completion: "10",
+            request: "0",
+          },
+        },
+        response_format: { type: "json_schema", json_schema: { strict: true } },
       });
-      const report = await runBenchmark(["--live", "--limit", "2"], [scores(1), scores(2)]);
-      expect(report.cases).toMatchObject([
-        { caseNumber: 1, estimatedCostUsd: null, proposedScore: 14 },
-      ]);
+      expect(b.messages[1].content).not.toMatch(
+        /referenceScore|expectedPoints|caseNumber|missingEvidence/,
+      );
     }
-    expect(propose).toHaveBeenCalledTimes(2);
-  });
-  it("stops on a missing proposal, error or missing usage", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    propose
-      .mockResolvedValueOnce(null)
-      .mockRejectedValueOnce(new Error("confidential"))
-      .mockResolvedValueOnce(scores(1).criteria);
-    for (let i = 0; i < 3; i++) {
-      const report = await runBenchmark(["--live", "--limit", "2"], [scores(1), scores(2)]);
-      expect(report.cases).toHaveLength(1);
-      expect(report.cases[0]).toMatchObject({
-        id: "unit-1-complete",
-        usage: null,
-        proposedScore: i === 2 ? 14 : null,
-      });
-      expect(JSON.stringify(report)).not.toMatch(/confidential|Sarah|investor/i);
-    }
-    expect(propose).toHaveBeenCalledTimes(3);
-  }, 15000);
-  it("handles case offsets, shuffled teacher rows and successful comparisons", async () => {
-    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
-    for (const n of [2, 3])
-      propose.mockImplementationOnce(async (_input, record) => {
-        record(usage);
-        return scores(n).criteria;
-      });
-    const report = await runBenchmark(
-      ["--live", "--limit", "2", "--offset", "1"],
-      [scores(3), scores(2), scores(1)],
-    );
-    expect(report.cases).toMatchObject([
-      { caseNumber: 2, proposedScore: 10, differences: [] },
-      { caseNumber: 3, proposedScore: 10, differences: [] },
+  }
+}, 30000);
+it("refuses implicit or excessive spending and alternate endpoints before network access", async () => {
+  for (const args of [
+    ["--limit", "3"],
+    live.slice(0, 3),
+    ...["0", "-1", "1.5", "101", "1e2", "NaN"].map((n) => [...live.slice(0, 4), n]),
+    ["--live", "--limit", "4", "--budget-cents", "100"],
+    ["--live", "--limit", "3", "--offset", "3", "--budget-cents", "100"],
+  ]) {
+    await expect(runBenchmark(args, grades)).rejects.toThrow();
+  }
+  for (const [key, value] of [
+    ["OPENROUTER_API_KEY", ""],
+    ["OPENROUTER_DEBUG", "1"],
+    ["OPENROUTER_API_BASE", "https://invalid.invalid"],
+    ["BM2_WORKBOOK_PROVIDER", "manual"],
+  ]) {
+    const prior = process.env[key];
+    vi.stubEnv(key, value);
+    await expect(runBenchmark(live, grades)).rejects.toThrow();
+    vi.stubEnv(key, prior);
+  }
+  expect(wire).not.toHaveBeenCalled();
+});
+it("prices the entire run first and rejects invalid, omitted or excessive prices", async () => {
+  for (const v of ["", undefined, "-0.01", "Infinity", "1.4", "0", "NaN"]) {
+    simulated([
+      ...models.slice(0, 2),
+      { ...models[2], pricing: { prompt: "0.000001", completion: v } },
     ]);
-    expect(propose).toHaveBeenCalledTimes(2);
-    expect(propose.mock.calls[0][0]).not.toHaveProperty("reference");
-  });
+    await expect(runBenchmark(live, grades)).rejects.toThrow();
+  }
+  for (const extra of [
+    { internal_reasoning: "1" },
+    { input_cache_write_1h: "1" },
+    { request: "1" },
+    { overrides: [{ min_prompt_tokens: 4000 }] },
+  ]) {
+    simulated([{ ...models[0], pricing: { ...models[0].pricing, ...extra } }, ...models.slice(1)]);
+    await expect(runBenchmark(live, grades)).rejects.toThrow();
+  }
+  simulated([{ ...models[0], alias_target: models[1].alias_target }, ...models.slice(1)]);
+  await expect(runBenchmark(live, grades)).rejects.toThrow();
+  simulated(models.slice(1));
+  await expect(runBenchmark(live, grades)).rejects.toThrow();
+  simulated();
+  await expect(runBenchmark([...live.slice(0, 4), "1"], grades)).rejects.toThrow();
+  expect(count).toBe(0);
+}, 30000);
+it.each([
+  { is_byok: false },
+  { is_byok: undefined },
+  { cost: 2 },
+  { cost: undefined },
+  { cost_details: undefined },
+  { total_tokens: 1 },
+])("stops on missing or unsafe billing data %j", async (patch) => {
+  simulated(models, patch);
+  const report = await runBenchmark(live, grades);
+  expect(report.cases).toHaveLength(1);
+  expect(count).toBe(1);
+  expect(report).toMatchObject({ complete: false });
+});
+it("records the cost on a truncated result without retrying", async () => {
+  simulated(models, {}, "length");
+  const result = await runBenchmark(live, grades);
+  expect(count).toBe(1);
+  expect(result.cases[0]).toMatchObject({ scores: null, usage: { upstreamUsd: 0.004 } });
+});
+it("never retries a provider error or prints its details", async () => {
+  wire
+    .mockResolvedValueOnce(Response.json({ data: models }))
+    .mockResolvedValue(
+      Response.json({ error: { message: "private error", code: 503 } }, { status: 503 }),
+    );
+  const result = await runBenchmark(live, grades);
+  expect(wire).toHaveBeenCalledTimes(2);
+  expect(result).toMatchObject({ complete: false, cases: [{ scores: null }] });
+  expect(JSON.stringify(result)).not.toContain("private");
+});
+it("parses the twelve chat marks and checks all limits offline", async () => {
+  const line = grades
+    .flatMap((g, i) =>
+      g.criteria.map(
+        (c, j) => String(i + 1) + "abcd"[j] + " " + c.points + (c.missingEvidence ? "M" : ""),
+      ),
+    )
+    .join(", ");
+  const checked = await runBenchmark(["--check-scores", "--limit", "3"], line);
+  expect(checked.cases[2]).toMatchObject({ missingEvidence: ["transfer"] });
+  for (const bad of [
+    undefined,
+    line.slice(5),
+    line.replace("1a", "2a"),
+    line.replace("1a 3", "1a 5"),
+    [grades[0]],
+    [...grades, grades[0]],
+    grades.map((g) => ({ ...g, name: "private" })),
+  ])
+    await expect(runBenchmark(live, bad)).rejects.toThrow();
+  expect(wire).not.toHaveBeenCalled();
 });

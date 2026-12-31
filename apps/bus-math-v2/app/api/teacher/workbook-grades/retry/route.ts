@@ -42,15 +42,15 @@ export async function POST(request: Request) {
     if (!result.input) return changed();
     requestedAt = result.requestedAt;
     // The submission preserves the assigned read-only cells. Ignore later edits to the activity.
-    const criteria = await proposeWorkbookGrade({
+    const proposal = await proposeWorkbookGrade({
       ...result.input,
       initialData: result.input.spreadsheetData,
     });
-    if (criteria) {
+    if (proposal?.servedModel) {
       const saved = await fetchInternalMutation(internal.activities.saveWorkbookProposal, {
         ...args,
         requestedAt: result.requestedAt,
-        criteria,
+        ...proposal,
       });
       return saved ? NextResponse.json({ success: true }) : changed();
     }

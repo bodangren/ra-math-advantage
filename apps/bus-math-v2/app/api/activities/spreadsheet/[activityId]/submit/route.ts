@@ -256,7 +256,7 @@ export async function POST(
         try {
           after(async () => {
             try {
-              const criteria = await proposeWorkbookGrade({
+              const proposal = await proposeWorkbookGrade({
                 instructions: gradingInstructions ?? parsedEvaluatorProps.data.instructions,
                 initialData,
                 rubric,
@@ -264,10 +264,10 @@ export async function POST(
                 spreadsheetData: payload.spreadsheetData,
                 validationResult,
               });
-              if (criteria)
+              if (proposal?.servedModel)
                 await fetchInternalMutation(internal.activities.saveWorkbookProposal, {
                   attemptId,
-                  criteria,
+                  ...proposal,
                 });
             } catch {
               // A failed proposal leaves the saved attempt available for manual grading.
