@@ -122,6 +122,17 @@ describe("UserMenu", () => {
       mockAuthContext.loading = false;
     });
 
+    it("shows the sign-out error in the open account menu", async () => {
+      mockSignOut.mockRejectedValueOnce(new Error("offline"));
+      render(<HeaderSimple />);
+      await userEvent.click(screen.getByLabelText("Account menu, SN"));
+      await userEvent.click(screen.getByTestId("logout-button"));
+      const error = await screen.findByRole("alert");
+      expect(error).toHaveTextContent("Could not sign out");
+      expect(error.closest("details")).toHaveAttribute("open");
+      expect(mockPush).not.toHaveBeenCalled();
+    });
+
     it("links the student dashboard and study hub in both course menus", async () => {
       const user = userEvent.setup();
       render(<HeaderSimple />);

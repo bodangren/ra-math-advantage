@@ -188,8 +188,14 @@ export function ReviewedWorkbook({ studentId, activity, onComplete, onCheck, onR
         }),
       }).catch(() => {});
     }
+    // A pagehide save is too late after the session cookie has been cleared.
+    const warn = (event: BeforeUnloadEvent) => {
+      if (dirty.current) event.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
     window.addEventListener("pagehide", flush);
     return () => {
+      window.removeEventListener("beforeunload", warn);
       window.removeEventListener("pagehide", flush);
       flush();
     };

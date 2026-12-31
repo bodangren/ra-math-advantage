@@ -22,6 +22,7 @@ import {
 } from "@/lib/student/navigation";
 
 import { LessonChatbot } from "@/components/student/LessonChatbot";
+import { watchSession } from "@math-platform/app-shell/auth";
 import { useAuth } from "@/components/auth/AuthProvider";
 import type { ContentBlock, LessonMetadata, PhaseMetadata } from "@/types/curriculum";
 
@@ -130,14 +131,10 @@ function StudentLesson(props: LessonRendererProps & { studentId: string }) {
     const checkWindow = () => {
       if (verified.current !== signIn()) void checkStudent();
     };
-    window.addEventListener("focus", checkWindow);
-    window.cookieStore?.addEventListener("change", checkWindow);
-    document.addEventListener("visibilitychange", checkStudent);
+    const stop = watchSession(checkStudent, checkWindow);
     return () => {
       request.current?.abort();
-      window.removeEventListener("focus", checkWindow);
-      window.cookieStore?.removeEventListener("change", checkWindow);
-      document.removeEventListener("visibilitychange", checkStudent);
+      stop();
     };
   }, [checkStudent, changed]);
 

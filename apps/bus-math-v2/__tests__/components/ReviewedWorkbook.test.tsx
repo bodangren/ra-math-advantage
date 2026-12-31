@@ -201,8 +201,10 @@ describe("Student workbook", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Select Save draft");
     fireEvent.focus(get("B1"));
     expect(get("B1")).toHaveValue("=4*2");
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
     fireEvent.click(save);
     await screen.findByText("Draft saved");
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
     expect(request.mock.calls[2]).toEqual(request.mock.calls[1]);
     expect(request.mock.calls[2][0]).toMatch(/\/draft$/);
     expect(screen.queryByRole("alert")).toBeNull();

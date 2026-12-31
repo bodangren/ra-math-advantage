@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 export interface User {
   id: string;
@@ -24,7 +31,7 @@ export interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   signIn: (username: string, password: string) => Promise<void>;
-  signOut: () => Promise<void>;
+  signOut: (redirectTo?: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -36,6 +43,37 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
  */
 export function usernameToEmail(username: string): string {
   return `${username}@internal.domain`;
+}
+
+async function readSession() {
+  const response = await fetch("/api/auth/session", { method: "GET", cache: "no-store" });
+  if (!response.ok) throw new Error("Unable to load auth session");
+  return response.json();
+}
+
+const signedOutAt = "app-signed-out-at=";
+
+export function watchSession(onReturn: () => void, onChange = onReturn) {
+  window.addEventListener("focus", onChange);
+  window.cookieStore?.addEventListener("change", onChange);
+  document.addEventListener("visibilitychange", onReturn);
+  return () => {
+    window.removeEventListener("focus", onChange);
+    window.cookieStore?.removeEventListener("change", onChange);
+    document.removeEventListener("visibilitychange", onReturn);
+  };
+}
+
+// Remove the old page immediately, even if the next document loads slowly.
+function leaveSession(path: string) {
+  if (document.documentElement.hidden) return;
+  document.documentElement.hidden = true;
+  // The user already confirmed unsaved work, or signed out in another tab.
+  window.addEventListener("beforeunload", (event) => event.stopImmediatePropagation(), {
+    capture: true,
+    once: true,
+  });
+  window.location.replace(path);
 }
 
 interface AuthProviderProps {
@@ -57,12 +95,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const loadSession = async () => {
       setLoading(true);
       try {
-        const response = await fetch("/api/auth/session", { method: "GET" });
-        if (!response.ok) {
-          throw new Error("Unable to load auth session");
-        }
-
-        const payload = await response.json();
+        const payload = await readSession();
         if (cancelled) return;
 
         if (payload?.authenticated && payload?.user && payload?.profile) {
@@ -91,6 +124,34 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    // A frozen or still-loading tab can miss the sign-out event. The cookie
+    // contains only the time, so a later sign-in cannot revive an old document.
+    const check = () => {
+      const marker = document.cookie.split("; ").find((c) => c.startsWith(signedOutAt));
+      const time = Number(marker?.slice(signedOutAt.length));
+      if (time >= performance.timeOrigin && time <= Date.now()) leaveSession("/");
+    };
+    const hide = (event: PageTransitionEvent) => {
+      if (event.persisted) document.documentElement.hidden = true;
+    };
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        document.documentElement.hidden = false;
+        check();
+      }
+    };
+    check();
+    const stop = watchSession(check);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", restore);
+    return () => {
+      stop();
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", restore);
+    };
+  }, []);
+
   const signIn = async (username: string, password: string) => {
     setLoading(true);
     try {
@@ -105,12 +166,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         throw new Error(payload?.error ?? "Invalid login credentials");
       }
 
-      const sessionResponse = await fetch("/api/auth/session", { method: "GET" });
-      if (!sessionResponse.ok) {
-        throw new Error("Unable to load auth session");
-      }
-
-      const sessionPayload = await sessionResponse.json();
+      const sessionPayload = await readSession();
       if (!sessionPayload?.authenticated || !sessionPayload?.user || !sessionPayload?.profile) {
         throw new Error("Invalid login credentials");
       }
@@ -122,10 +178,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   };
 
-  const signOut = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    setUser(null);
-    setProfile(null);
+  const signOut = async (redirectTo = "/") => {
+    const response = await fetch("/api/auth/logout", { method: "POST", redirect: "error" });
+    if (!response.ok || (await response.json())?.ok !== true) throw new Error("Sign-out failed");
+    document.cookie = signedOutAt + Date.now() + "; Path=/; SameSite=Lax";
+    leaveSession(redirectTo);
   };
 
   return (

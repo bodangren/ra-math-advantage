@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "../auth/AuthProvider";
-import { useRouter } from "next/navigation";
+import { LogoutButton } from "./LogoutButton";
 import Link from "next/link";
 
 interface UserMenuProps {
@@ -23,14 +23,7 @@ export function UserMenu({
   settingsHref = "/settings",
   dashboardHref: dashboardHrefProp,
 }: UserMenuProps) {
-  const { user, profile, signOut, loading } = useAuth();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await signOut();
-    router.push(logoutRedirectTo);
-  };
-
+  const { user, profile, loading } = useAuth();
   if (loading) {
     return <div className="h-8 w-8 rounded-full bg-muted animate-pulse" />;
   }
@@ -109,13 +102,12 @@ export function UserMenu({
               <div className="h-px bg-border my-1" />
             </>
           )}
-          <button
-            onClick={handleLogout}
-            data-testid="logout-button"
+          <LogoutButton
+            redirectTo={logoutRedirectTo}
             className="w-full flex min-h-11 items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent text-left"
           >
             Log out
-          </button>
+          </LogoutButton>
         </div>
       </details>
     </div>
