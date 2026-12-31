@@ -22,15 +22,16 @@ const tables: Record<string, Record<string, unknown>[]> = {
   phase_versions: [
     { _id: "p1", lessonVersionId: "v1" },
     { _id: "p2", lessonVersionId: "v2" },
+    { _id: "p3", lessonVersionId: "v1" },
   ],
   phase_sections: [
     { phaseVersionId: "p1", sectionType: "activity", content: { activityId: "a1" } },
-    { phaseVersionId: "p1", sectionType: "activity", content: { activityId: "a1" } },
+    { phaseVersionId: "p3", sectionType: "activity", content: { activityId: "a1" } },
     { phaseVersionId: "p2", sectionType: "activity", content: { activityId: "a2" } },
   ],
   activities: [{ _id: "a1" }, { _id: "a2" }, { _id: "orphan" }],
 };
-function context(): QueryCtx {
+function context(sectionReads: string[] = []): QueryCtx {
   return {
     db: {
       normalizeId: (table: string, id: string) =>
@@ -50,7 +51,8 @@ function context(): QueryCtx {
         const query = {
           collect: async () => rows,
           unique: async () => rows[0] ?? null,
-          withIndex: (_name: string, configure: (q: typeof index) => unknown) => {
+          withIndex: (name: string, configure: (q: typeof index) => unknown) => {
+            if (table === "phase_sections") sectionReads.push(name);
             configure(index);
             return query;
           },
@@ -61,20 +63,22 @@ function context(): QueryCtx {
     },
   } as unknown as QueryCtx;
 }
-async function run(name: string) {
+async function run(name: string, ctx = context()) {
   const source =
     await vi.importActual<
       Record<string, { _handler: (ctx: QueryCtx, args: object) => Promise<unknown> }>
     >("@/convex/public");
-  return source[name]._handler(context(), {});
+  return source[name]._handler(ctx, {});
 }
 describe("public curriculum publication boundary", () => {
-  it("counts only published lessons and linked unique activities", async () => {
-    expect(await run("getCurriculumStats")).toEqual({
+  it("counts unique published activities with a single indexed read across phases", async () => {
+    const sectionReads: string[] = [];
+    expect(await run("getCurriculumStats", context(sectionReads))).toEqual({
       unitCount: 1,
       lessonCount: 1,
       activityCount: 1,
     });
+    expect(sectionReads).toEqual(["by_section_type"]);
   });
   it.each(["getUnits", "getUnitSummaries", "getCurriculum"])(
     "%s hides draft-only units",
@@ -95,6 +99,8 @@ describe("public curriculum publication boundary", () => {
     expect(query.mock.calls.filter(([table]) => table === "lesson_versions")).toHaveLength(
       tables.lessons.length,
     );
+    expect(query).not.toHaveBeenCalledWith("phase_versions");
+    expect(query).not.toHaveBeenCalledWith("phase_sections");
   });
   it("does not publish draft capstone metadata", async () => {
     expect(await run("getCapstonePageData")).toMatchObject({

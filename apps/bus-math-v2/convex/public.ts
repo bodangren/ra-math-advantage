@@ -1,6 +1,6 @@
 import type { QueryCtx } from "./_generated/server";
 import { query } from "./_generated/server";
-import { coerceNullableString, getOrCreateMapEntry } from "./dashboardHelpers";
+import { coerceNullableString, getOrCreateMapEntry, publishedPhases } from "./dashboardHelpers";
 import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 
 interface PublicUnitSummary {
@@ -67,25 +67,21 @@ export const getCurriculumStats = query({
   handler: async (ctx) => {
     const published = await publishedLessons(ctx);
     const lessons = published.map(({ lesson }) => lesson);
+    const [phases, sections] = await Promise.all([
+      publishedPhases(
+        ctx,
+        published.map(({ version }) => version._id),
+      ),
+      ctx.db
+        .query("phase_sections")
+        .withIndex("by_section_type", (q) => q.eq("sectionType", "activity"))
+        .collect(),
+    ]);
+    const phaseIds = new Set(phases.map((phase) => phase._id));
     const activityIds = new Set<string>();
-    for (const { version } of published) {
-      const phases = await ctx.db
-        .query("phase_versions")
-        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
-        .collect();
-      for (const phase of phases) {
-        const sections = await ctx.db
-          .query("phase_sections")
-          .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
-          .collect();
-        for (const section of sections) {
-          if (
-            section.sectionType === "activity" &&
-            typeof section.content.activityId === "string"
-          ) {
-            activityIds.add(section.content.activityId);
-          }
-        }
+    for (const section of sections) {
+      if (phaseIds.has(section.phaseVersionId) && typeof section.content.activityId === "string") {
+        activityIds.add(section.content.activityId);
       }
     }
 
