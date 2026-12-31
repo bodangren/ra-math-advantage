@@ -1747,6 +1747,17 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 
+### Business Math after release
+
+Claude Code reported that all 101 lessons went live on 30 December at `3e598539e`. Work locally. Keep the curriculum unchanged.
+
+- [x] `837dfbcda` replaces the document after sign-out. An old document checks the sign-out time when it returns. Both independent reviewers checked suspended tabs and unavailable storage. A failed request keeps the account menu open. Pending workbook changes also trigger the warning.
+- [x] `753522a28` uses browser dates for teacher and student reports and CSV files. Inactivity remains seven elapsed days. The separate practice schedule still uses its published UTC cutoff.
+- [x] `accc869c3` omits gradebook fractions without possible points.
+- [x] `a7d4408af` hides preliminary grading controls in manual mode.
+- [~] Verify the Worker and shared shell locally. See the Git note on this checkpoint for final results. No Convex change is necessary. Keep all publication steps out of this update.
+- [ ] Claude Code reviews the update. After any approved Worker update, close or reload all older tabs before students share computers.
+
 ### Business Math publication timeout
 
 Claude Code reports four hosted timeouts after deployment of `8759c9f2a`. Keep the Worker off. Test only on local copies of the 20:31 backup.
@@ -1754,7 +1765,7 @@ Claude Code reports four hosted timeouts after deployment of `8759c9f2a`. Keep t
 - [x] `de378fa0c` bounds publication to nine transactions. Both setup orders passed. A restart after Unit 3 preserved those units. A repeat wrote no records. Independent checks covered all 101 plans, activity links, graded work and interrupted replies. The tests also reject duplicate phases and missing lesson IDs.
 - [x] The old mutation used 127 ms of local JavaScript time on first publication and 144 ms on a repeat. The first local trial of the correction used at most 62 ms per mutation. The old plan and full course reads together used 82 ms on a repeat. No classroom query or mutation reached 200 ms with 25 students and four units of work. No classroom change was necessary.
 - [x] `5823996b6` corrects the Convex type check. The [retry procedure](./bm2-release.md) links the installed compiler. It covers both account states and the time limit. See the checkpoint Git note for final local results.
-- [ ] Claude Code reviews the correction and controls the hosted retry. Keep the Worker off until all nine mutations pass.
+- [x] Claude Code approved the correction and reported a successful release at `3e598539e`.
 
 ### Business Math release rehearsal
 
